@@ -88,7 +88,11 @@
     .tree-node .core{fill:#101725;stroke:#8bdcf2;stroke-width:2}
     .tree-node text{fill:#f3f6fa;font:700 25px Manrope,sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}
     .tree-node .node-label{fill:#f4fbff;font:700 30px "DM Mono",monospace;letter-spacing:2px;paint-order:stroke;stroke:rgba(16,23,37,.9);stroke-width:7px;stroke-linejoin:round}
-    .tree-node:hover .halo,.tree-node[aria-pressed="true"] .halo{fill:rgba(102,201,232,.32);stroke:#b5efff;stroke-width:3}.tree-subnode{cursor:pointer;outline:none}.tree-subnode .hit{fill:transparent}.tree-subnode .sub-halo{fill:rgba(102,201,232,.12);stroke:rgba(102,201,232,.62);stroke-width:2}.tree-subnode .sub-core{fill:#101725;stroke:#8bdcf2;stroke-width:2}.tree-subnode text:not(.sub-label){fill:#f3f6fa;font:700 13px Manrope,sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}.tree-subnode .sub-label{fill:#e9f5fc;font:600 16px "DM Mono",monospace;letter-spacing:1px;paint-order:stroke;stroke:rgba(16,23,37,.92);stroke-width:5px;stroke-linejoin:round;pointer-events:none}.tree-subnode:hover .sub-halo,.tree-subnode[aria-pressed="true"] .sub-halo{fill:rgba(102,201,232,.32);stroke:#b5efff;stroke-width:3}.tree-subnode:focus-visible .sub-halo{stroke:#fff;stroke-width:4}
+    .tree-node .crown-label{font:400 58px "Instrument Serif",Georgia,serif;letter-spacing:0;fill:var(--text);stroke:var(--deep);stroke-width:8px;text-anchor:middle}
+    .tree-node:hover .halo,.tree-node[aria-pressed="true"] .halo{fill:rgba(102,201,232,.32);stroke:#b5efff;stroke-width:3}
+    .tree-thread{fill:none;stroke:var(--glow);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:3 13;opacity:.72;filter:drop-shadow(0 0 5px rgba(139,220,242,.28));pointer-events:none}
+    .tree-thread-root{stroke:var(--cyan);stroke-width:2;opacity:.62;stroke-dasharray:2 11}
+    .tree-subnode{cursor:pointer;outline:none}.tree-subnode .hit{fill:transparent}.tree-subnode .sub-halo{fill:rgba(102,201,232,.12);stroke:rgba(102,201,232,.72);stroke-width:2}.tree-subnode .sub-core{fill:var(--deep);stroke:var(--glow);stroke-width:2}.tree-subnode text:not(.sub-label){fill:var(--text);font:700 13px Manrope,sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}.tree-subnode .sub-label{fill:var(--text);font:600 16px "DM Mono",monospace;letter-spacing:1px;paint-order:stroke;stroke:var(--deep);stroke-width:6px;stroke-linejoin:round;pointer-events:none}.tree-subnode:hover .sub-halo,.tree-subnode[aria-pressed="true"] .sub-halo{fill:rgba(102,201,232,.32);stroke:#b5efff;stroke-width:3}.tree-subnode:focus-visible .sub-halo{stroke:#fff;stroke-width:4}
     .tree-hint{margin:10px 0 0;color:#9aa9bd;font-size:9px}
     .roadmap-sidebar{min-width:0;border-left:1px solid var(--line);padding-left:34px}
     .roadmap-menu{display:flex;flex-direction:column;border-top:1px solid var(--line)}
@@ -193,7 +197,14 @@
               
                 <path class="tree-route" d="M701 170 C700 360 700 560 701 720 C700 850 700 930 701 1015"/>
                 <path class="tree-route" d="M701 530 C570 470 420 400 225 447 M701 500 C620 410 540 340 478 305 M701 500 C790 410 850 340 912 305 M701 530 C830 470 1000 400 1185 447"/>
-                <g class="tree-node" data-area="crown" role="button" tabindex="0" aria-label="Working Digital Solution" aria-pressed="false"><circle class="hit" cx="703" cy="62" r="65"/><circle class="halo" cx="703" cy="62" r="36"/><circle class="core" cx="703" cy="62" r="25"/><text x="703" y="62">✦</text><text class="node-label" x="703" y="-78">THE OUTCOME</text></g>
+                <g class="tree-threads" aria-hidden="true">
+                  <path class="tree-thread" d="M701 500 C700 570 698 640 696 706 C695 738 693 766 692 792"/>
+                  <path class="tree-thread tree-thread-root" d="M701 1015 C610 1010 475 1000 300 985"/>
+                  <path class="tree-thread tree-thread-root" d="M701 1015 C645 1000 585 980 520 965"/>
+                  <path class="tree-thread tree-thread-root" d="M701 1015 C755 1000 805 985 850 975"/>
+                  <path class="tree-thread tree-thread-root" d="M701 1015 C825 1005 965 988 1115 975"/>
+                </g>
+                <g class="tree-node" data-area="crown" role="button" tabindex="0" aria-label="Working Digital Solutions" aria-pressed="false"><circle class="hit" cx="703" cy="62" r="65"/><circle class="halo" cx="703" cy="62" r="36"/><circle class="core" cx="703" cy="62" r="25"/><text x="703" y="62">✦</text><text class="node-label crown-label" x="703" y="-78">Working Digital Solutions</text></g>
                 <g class="tree-node" data-area="research" role="button" tabindex="0" aria-label="AI and Research" aria-pressed="false"><circle class="hit" cx="225" cy="447" r="58"/><circle class="halo" cx="225" cy="447" r="32"/><circle class="core" cx="225" cy="447" r="24"/><text x="225" y="447">A</text><text class="node-label" x="225" y="392">RESEARCH</text></g>
                 <g class="tree-node" data-area="design" role="button" tabindex="0" aria-label="Product Design" aria-pressed="false"><circle class="hit" cx="478" cy="305" r="58"/><circle class="halo" cx="478" cy="305" r="32"/><circle class="core" cx="478" cy="305" r="24"/><text x="478" y="305">B</text><text class="node-label" x="478" y="250">DESIGN</text></g>
                 <g class="tree-node" data-area="development" role="button" tabindex="0" aria-label="AI Development" aria-pressed="false"><circle class="hit" cx="912" cy="305" r="58"/><circle class="halo" cx="912" cy="305" r="32"/><circle class="core" cx="912" cy="305" r="24"/><text x="912" y="305">C</text><text class="node-label" x="912" y="250">DEVELOP</text></g>
