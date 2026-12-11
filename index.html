@@ -1,214 +1,244 @@
-
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090b0b">
-  <meta name="description" content="STRIALO builds forward-thinking technology, AI-powered solutions and digital products designed to move ideas forward.">
-  <meta property="og:title" content="STRIALO — Building what comes next.">
-  <meta property="og:description" content="Independent technology. Thoughtful products. A sharper future.">
+  <meta name="theme-color" content="#171c30">
+  <meta name="description" content="STRIALO builds intelligent products and practical AI solutions that help businesses accelerate, evolve and grow.">
+  <meta property="og:title" content="STRIALO — Accelerate what’s next.">
+  <meta property="og:description" content="Independent AI products and practical solutions for business.">
   <meta property="og:type" content="website">
-  <title>STRIALO — Building what comes next.</title>
+  <title>STRIALO — Accelerate what’s next.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root{--bg:#090b0b;--panel:#101414;--text:#f1f5ef;--muted:#9ba69d;--line:rgba(220,240,225,.13);--lime:#c6ff52;--lime2:#a8ed37;--max:1160px}
+    :root{color-scheme:dark;--bg:#171c30;--deep:#101725;--surface:#1d263b;--surface2:#222d45;--text:#f3f6fa;--muted:#aab5c5;--soft:#8291a8;--line:rgba(220,230,255,.13);--line-strong:rgba(220,230,255,.23);--cyan:#66c9e8;--glow:#8bdcf2;--blue:#5269e8;--max:1200px}
     *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif;line-height:1.55;overflow-x:hidden}
-    body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 78% 8%,rgba(166,255,67,.09),transparent 28%),radial-gradient(ellipse at 8% 42%,rgba(69,112,91,.11),transparent 32%),linear-gradient(180deg,#0a0d0c 0%,#090b0b 58%,#0c100e 100%)}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 82% 4%,rgba(82,105,232,.16),transparent 30%),radial-gradient(ellipse at 6% 38%,rgba(102,201,232,.08),transparent 34%),linear-gradient(180deg,#171c30 0%,#141a2b 58%,#101725 100%)}
     a{color:inherit;text-decoration:none}
-    .wrap{width:min(var(--max),calc(100% - 48px));margin:auto}
-    .mono{font-family:"DM Mono",monospace;text-transform:uppercase;letter-spacing:.14em}
-    header{height:86px;display:flex;align-items:center;border-bottom:1px solid var(--line);position:relative;z-index:2}
-    nav{display:flex;align-items:center;justify-content:space-between;width:100%}
-    .brand{font-weight:800;letter-spacing:.22em;font-size:18px}
-    .brand span{color:var(--lime)}
-    .navlinks{display:flex;gap:34px;align-items:center;color:#c1c9c1;font-size:12px}
-    .navlinks a{transition:color .2s}.navlinks a:hover{color:var(--lime)}
-    .nav-cta{border:1px solid rgba(198,255,82,.55);padding:11px 16px;color:var(--lime);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
-    .hero{min-height:690px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:30px;padding:80px 0 92px;position:relative}
-    .eyebrow{color:var(--lime);font-size:10px;margin-bottom:28px}
-    h1{font-size:clamp(54px,7.3vw,98px);line-height:.99;letter-spacing:-.075em;margin:0;max-width:720px;font-weight:700}
-    h1 em{font-style:normal;color:var(--lime)}
-    .hero-copy{font-size:16px;color:#aeb9af;max-width:475px;margin:30px 0 34px;line-height:1.8}
-    .actions{display:flex;align-items:center;gap:22px}
-    .button{display:inline-flex;align-items:center;gap:18px;padding:15px 19px;background:var(--lime);color:#10150b;font-size:11px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;transition:transform .2s,background .2s}
-    .button:hover{transform:translateY(-3px);background:#d6ff82}
-    .text-link{font-size:11px;color:#c7d0c7;letter-spacing:.1em;text-transform:uppercase}
-    .text-link span{color:var(--lime);padding-left:7px}
-    .visual{height:450px;position:relative;display:grid;place-items:center;isolation:isolate}
-    .orb{width:min(36vw,390px);aspect-ratio:1;border-radius:50%;position:relative;background:radial-gradient(circle at 34% 30%,rgba(224,255,173,.95) 0,rgba(174,242,80,.72) 8%,rgba(88,131,54,.34) 25%,rgba(19,35,23,.28) 48%,rgba(9,11,11,0) 70%);filter:drop-shadow(0 0 55px rgba(177,255,73,.12));animation:float 8s ease-in-out infinite}
-    .orb:before,.orb:after{content:"";position:absolute;inset:8%;border:1px solid rgba(198,255,82,.42);border-radius:50%;transform:rotate(-28deg) scaleY(.42)}
-    .orb:after{inset:-6%;transform:rotate(52deg) scaleY(.31);border-color:rgba(198,255,82,.22)}
-    .orbit{position:absolute;width:440px;height:170px;border:1px solid rgba(198,255,82,.22);border-radius:50%;transform:rotate(-31deg)}
-    .orbit.two{width:510px;height:230px;transform:rotate(53deg);border-color:rgba(190,215,191,.12)}
-    .cross{position:absolute;width:9px;height:9px;background:var(--lime);border-radius:50%;box-shadow:0 0 22px var(--lime);top:20%;right:15%}
-    .visual-label{position:absolute;bottom:12px;right:4px;color:#718074;font-size:9px}
-    .scroll-note{position:absolute;bottom:28px;left:0;color:#78847b;font-size:9px;display:flex;gap:14px;align-items:center}
-    .scroll-note:before{content:"";height:1px;width:42px;background:var(--lime)}
+    button{font:inherit}
+    .wrap{width:min(var(--max),calc(100% - 56px));margin-inline:auto}
+    .mono{font-family:"DM Mono",monospace;text-transform:uppercase;letter-spacing:.15em}
+    .serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+    header{height:82px;display:flex;align-items:center;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;background:rgba(20,26,43,.86);backdrop-filter:blur(18px)}
+    .nav{display:flex;align-items:center;justify-content:space-between}
+    .brand{font-size:18px;font-weight:800;letter-spacing:.23em}
+    .brand span,.footer-brand span{color:var(--cyan)}
+    .navlinks{display:flex;align-items:center;gap:32px;color:#c4cedd;font-size:12px}
+    .navlinks a{transition:color .2s}
+    .navlinks a:hover{color:var(--cyan)}
+    .nav-cta{padding:10px 15px;border:1px solid rgba(102,201,232,.5);color:var(--cyan);font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+    .hero{min-height:690px;display:grid;grid-template-columns:1.03fr .97fr;gap:36px;align-items:center;padding:90px 0 100px;position:relative}
+    .eyebrow,.section-index{font-size:10px;color:var(--cyan)}
+    .eyebrow{margin-bottom:26px}
+    h1{font-size:clamp(58px,7.3vw,100px);line-height:.98;letter-spacing:-.075em;margin:0;max-width:690px;font-weight:700}
+    h1 em{font-style:normal;color:var(--cyan)}
+    .hero-copy{font-size:15px;line-height:1.9;color:#b4c1d3;max-width:500px;margin:28px 0 34px}
+    .actions{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+    .button{display:inline-flex;align-items:center;gap:20px;padding:15px 19px;background:var(--cyan);color:#101a2b;font-size:10px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;transition:transform .2s,background .2s}
+    .button:hover{transform:translateY(-3px);background:#9be4f5}
+    .text-link{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#d0d9e7}
+    .text-link span{color:var(--cyan);padding-left:7px}
+    .hero-art{height:430px;position:relative;display:grid;place-items:center;isolation:isolate}
+    .hero-orb{width:min(34vw,370px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 36% 32%,rgba(139,220,242,.85),rgba(102,201,232,.34) 18%,rgba(82,105,232,.19) 42%,transparent 70%);filter:drop-shadow(0 0 65px rgba(102,201,232,.12));animation:float 9s ease-in-out infinite}
+    .hero-orbit{position:absolute;width:440px;height:165px;border:1px solid rgba(102,201,232,.3);border-radius:50%;transform:rotate(-29deg)}
+    .hero-orbit.two{width:500px;height:220px;transform:rotate(54deg);border-color:rgba(82,105,232,.28)}
+    .hero-orbit:after{content:"";position:absolute;width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 22px var(--cyan);top:22%;right:18%}
+    .hero-orbit.two:after{top:auto;right:auto;left:15%;bottom:22%;background:#8797ff;box-shadow:0 0 20px #8797ff}
+    .hero-art-label{position:absolute;bottom:8px;right:5px;color:#8191a9;font-size:9px}
+    .scroll-note{position:absolute;bottom:28px;left:0;color:#8291a8;font-size:9px;display:flex;align-items:center;gap:13px}
+    .scroll-note:before{content:"";height:1px;width:40px;background:var(--cyan)}
     section{padding:112px 0;border-top:1px solid var(--line)}
-    .section-top{display:flex;justify-content:space-between;align-items:flex-start;gap:30px;margin-bottom:55px}
-    .section-index{font-size:10px;color:var(--lime)}
-    h2{font-size:clamp(36px,5vw,62px);letter-spacing:-.06em;line-height:1.05;margin:15px 0 0;max-width:700px}
-    .section-intro{max-width:340px;color:var(--muted);font-size:13px;line-height:1.9;margin-top:22px}
+    .section-top{display:flex;justify-content:space-between;align-items:flex-start;gap:36px;margin-bottom:50px}
+    h2{font-size:clamp(38px,5vw,64px);letter-spacing:-.065em;line-height:1.04;margin:14px 0 0;max-width:700px}
+    .section-intro{max-width:380px;color:var(--muted);font-size:13px;line-height:1.9;margin:20px 0 0}
     .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-    .about-card{padding:34px;background:linear-gradient(145deg,rgba(24,32,27,.9),rgba(14,18,16,.8));border:1px solid var(--line);min-height:235px;position:relative;overflow:hidden}
-    .about-card:after{content:"";position:absolute;width:170px;height:170px;border:1px solid rgba(198,255,82,.12);border-radius:50%;right:-70px;bottom:-90px;box-shadow:0 0 0 25px rgba(198,255,82,.025),0 0 0 55px rgba(198,255,82,.018)}
-    .card-no{color:var(--lime);font-size:10px}
-    .about-card h3{font-size:23px;letter-spacing:-.04em;margin:36px 0 10px}
-    .about-card p{color:var(--muted);font-size:13px;max-width:420px;line-height:1.85;margin:0}
-    .venture{display:grid;grid-template-columns:1.1fr .9fr;border:1px solid var(--line);background:linear-gradient(120deg,#111714,#0d100f);min-height:300px}
+    .about-card,.service-card{position:relative;overflow:hidden;padding:32px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(35,47,72,.86),rgba(22,31,51,.88));min-height:225px}
+    .about-card:after,.service-card:after{content:"";position:absolute;width:170px;height:170px;border:1px solid rgba(102,201,232,.14);border-radius:50%;right:-75px;bottom:-100px;box-shadow:0 0 0 24px rgba(102,201,232,.035),0 0 0 52px rgba(82,105,232,.025);pointer-events:none}
+    .card-no{font-size:10px;color:var(--cyan)}
+    .about-card h3,.service-card h3{font-size:22px;letter-spacing:-.04em;margin:32px 0 10px}
+    .about-card p,.service-card p{color:var(--muted);font-size:12px;line-height:1.9;max-width:440px;margin:0}
+    .venture{display:grid;grid-template-columns:1.08fr .92fr;min-height:320px;border:1px solid var(--line);background:linear-gradient(120deg,#1d2940,#151f34)}
     .venture-copy{padding:42px}
-    .tag{display:inline-block;border:1px solid rgba(198,255,82,.4);color:var(--lime);padding:7px 10px;font-size:9px}
-    .venture h3{font-size:36px;letter-spacing:-.06em;margin:27px 0 12px}
-    .venture p{font-size:13px;color:var(--muted);max-width:450px;line-height:1.9}
-    .venture-art{display:grid;place-items:center;position:relative;overflow:hidden;border-left:1px solid var(--line);min-height:300px;background:radial-gradient(circle,rgba(174,255,77,.1),transparent 57%)}
-    .rings{width:210px;height:210px;border:1px solid rgba(198,255,82,.45);border-radius:50%;position:relative;display:grid;place-items:center;box-shadow:0 0 75px rgba(198,255,82,.08)}
-    .rings:before,.rings:after{content:"";position:absolute;inset:18px;border:1px solid rgba(198,255,82,.3);border-radius:50%}
-    .rings:after{inset:40px;border-color:rgba(198,255,82,.2)}
-    .rings span{font-size:12px;font-weight:800;letter-spacing:.22em;color:var(--lime)}
-    .contact{padding-bottom:130px}
-    .contact-panel{border:1px solid rgba(198,255,82,.26);padding:clamp(32px,6vw,72px);background:radial-gradient(ellipse at 90% 20%,rgba(178,255,79,.1),transparent 35%),#101512;position:relative;overflow:hidden}
-    .contact-panel h2{max-width:760px}
-    .contact-panel p{color:var(--muted);font-size:14px;max-width:490px;margin:22px 0 30px;line-height:1.9}
-    footer{border-top:1px solid var(--line);padding:27px 0;color:#79857c;font-size:10px}
+    .tag{display:inline-block;padding:7px 10px;border:1px solid rgba(102,201,232,.42);color:var(--cyan);font-size:9px}
+    .venture h3{font-size:clamp(34px,4vw,48px);letter-spacing:-.06em;margin:24px 0 10px}
+    .venture p{max-width:480px;color:var(--muted);font-size:13px;line-height:1.9}
+    .venture-meta{font-size:9px;color:#91a2ba;margin-top:26px}
+    .venture-art{display:grid;place-items:center;position:relative;overflow:hidden;border-left:1px solid var(--line);min-height:300px;background:radial-gradient(circle,rgba(102,201,232,.12),transparent 60%)}
+    .rings{width:210px;height:210px;border:1px solid rgba(102,201,232,.55);border-radius:50%;position:relative;display:grid;place-items:center;box-shadow:0 0 75px rgba(102,201,232,.1)}
+    .rings:before,.rings:after{content:"";position:absolute;inset:18px;border:1px solid rgba(102,201,232,.35);border-radius:50%}
+    .rings:after{inset:42px;border-color:rgba(82,105,232,.42)}
+    .rings span{font-size:12px;font-weight:800;letter-spacing:.22em;color:var(--cyan)}
+    .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .service-card{min-height:235px;padding:28px}
+    .service-card h3{margin-top:42px}
+    .service-card .card-no{font-size:10px}
+    .roadmap-intro{margin-bottom:38px}
+    .roadmap-layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(340px,.92fr);gap:46px;align-items:center}
+    .tree-stage{position:relative;min-width:0;isolation:isolate}
+    .tree-image{display:block;width:100%;height:auto;mix-blend-mode:screen;filter:brightness(1.05) saturate(1.04);mask-image:radial-gradient(ellipse 84% 82% at 50% 50%,#000 55%,rgba(0,0,0,.92) 68%,rgba(0,0,0,.48) 82%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 84% 82% at 50% 50%,#000 55%,rgba(0,0,0,.92) 68%,rgba(0,0,0,.48) 82%,transparent 100%)}
+    .tree-overlay{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+    .tree-route{fill:none;stroke:rgba(102,201,232,.6);stroke-width:3;stroke-linecap:round;stroke-dasharray:8 12;opacity:.8}
+    .tree-node{cursor:pointer;outline:none}
+    .tree-node .hit{fill:transparent}
+    .tree-node .halo{fill:rgba(102,201,232,.13);stroke:rgba(102,201,232,.7);stroke-width:2}
+    .tree-node .core{fill:#101725;stroke:#8bdcf2;stroke-width:2}
+    .tree-node text{fill:#f3f6fa;font:700 19px Manrope,sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+    .tree-node .node-label{fill:#e9f4fb;font:600 14px "DM Mono",monospace;letter-spacing:1px}
+    .tree-node:hover .halo,.tree-node[aria-pressed="true"] .halo{fill:rgba(102,201,232,.32);stroke:#b5efff;stroke-width:3}
+    .tree-hint{margin:10px 0 0;color:#9aa9bd;font-size:9px}
+    .roadmap-sidebar{min-width:0;border-left:1px solid var(--line);padding-left:34px}
+    .roadmap-menu{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+    .roadmap-menu button{display:grid;grid-template-columns:28px minmax(0,1fr) 22px;align-items:center;gap:14px;width:100%;padding:16px 0;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:#e4ebf5;cursor:pointer;transition:padding .2s,color .2s}
+    .roadmap-menu button:hover,.roadmap-menu button[aria-current="true"]{padding-left:5px;color:var(--cyan)}
+    .menu-index{font:10px "DM Mono",monospace;color:var(--cyan)}
+    .menu-copy{display:flex;flex-direction:column;gap:3px}
+    .menu-title{font:400 21px/1.15 "Instrument Serif",Georgia,serif;color:#f3f6fa}
+    .menu-summary{font-size:10px;line-height:1.5;color:#aab5c5}
+    .menu-arrow{font-size:18px;color:#91a2ba;justify-self:end;transition:transform .2s}
+    .roadmap-menu button:hover .menu-arrow,.roadmap-menu button[aria-current="true"] .menu-arrow{transform:translateX(4px);color:var(--cyan)}
+    .roadmap-detail{padding-top:24px}
+    .detail-label{font-size:9px;color:var(--cyan)}
+    .roadmap-detail h3{font-size:clamp(26px,3vw,36px);letter-spacing:-.05em;line-height:1.1;margin:10px 0}
+    .roadmap-detail>p{font-size:12px;color:var(--muted);line-height:1.85;margin:0}
+    .detail-items{list-style:none;padding:0;margin:20px 0 0;border-top:1px solid var(--line)}
+    .detail-items li{border-bottom:1px solid var(--line)}
+    .detail-item{display:flex;align-items:center;justify-content:space-between;gap:15px;width:100%;padding:12px 0;background:none;border:0;color:#dce7f3;text-align:left;font-size:11px;cursor:pointer}
+    .detail-item span:last-child{color:var(--cyan);font-size:16px}
+    .detail-copy{padding:0 24px 13px 0;margin:0;color:#aabbd0;font-size:11px;line-height:1.8}
+    .contact{padding-bottom:125px}
+    .contact-panel{padding:clamp(34px,6vw,72px);border:1px solid rgba(102,201,232,.28);background:radial-gradient(ellipse at 90% 15%,rgba(82,105,232,.14),transparent 38%),linear-gradient(130deg,#1d2940,#141d31);position:relative;overflow:hidden}
+    .contact-panel h2{max-width:780px}
+    .contact-panel p{max-width:500px;color:var(--muted);font-size:13px;line-height:1.9;margin:20px 0 28px}
+    footer{border-top:1px solid var(--line);padding:26px 0;color:#8291a8;font-size:10px}
     .footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px}
-    .footer-brand{color:#eaf0e9;font-weight:800;letter-spacing:.2em}
-    .footer-brand span{color:var(--lime)}
+    .footer-brand{font-weight:800;letter-spacing:.2em;color:#f3f6fa}
     .footer-right{display:flex;gap:24px;align-items:center}
-    .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+    .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
     .reveal.visible{opacity:1;transform:translateY(0)}
-    @keyframes float{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-16px) rotate(3deg)}}
-    @media(max-width:760px){
-      .wrap{width:min(100% - 36px,var(--max))}
-      header{height:72px}.navlinks{gap:16px}.navlinks a:not(.nav-cta){display:none}
-      .hero{grid-template-columns:1fr;padding:76px 0 90px;min-height:auto;gap:4px}
-      h1{font-size:clamp(54px,14vw,82px)}
-      .hero-copy{font-size:14px;max-width:390px}
-      .visual{height:300px;margin-top:0}.orb{width:245px}.orbit{width:300px;height:120px}.orbit.two{width:340px;height:150px}
-      .scroll-note{bottom:16px}
-      section{padding:78px 0}
-      .section-top{display:block;margin-bottom:35px}
-      .section-intro{margin-top:22px}
-      .about-grid{grid-template-columns:1fr}
-      .about-card{min-height:210px;padding:27px}
-      .venture{grid-template-columns:1fr}
-      .venture-copy{padding:30px}
-      .venture-art{min-height:230px;border-left:0;border-top:1px solid var(--line)}
-      .rings{width:170px;height:170px}
-      .footer-inner{align-items:flex-start;flex-direction:column}
-      .footer-right{flex-wrap:wrap;gap:14px}
-    }
+    @keyframes float{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-14px) rotate(3deg)}}
+    @media(max-width:900px){.hero{grid-template-columns:1fr;min-height:0;padding:76px 0 90px}.hero-art{height:350px}.hero-orb{width:280px}.hero-orbit{width:340px;height:130px}.hero-orbit.two{width:390px;height:170px}.roadmap-layout{grid-template-columns:1fr;gap:28px}.roadmap-sidebar{border-left:0;border-top:1px solid var(--line);padding:28px 0 0}.services-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:640px){.wrap{width:calc(100% - 36px)}header{height:70px}.navlinks{gap:14px}.navlinks a:not(.nav-cta){display:none}.brand{font-size:16px}h1{font-size:clamp(54px,14vw,82px)}.hero{padding:66px 0 78px}.hero-copy{font-size:13px}.hero-art{height:290px}.hero-orb{width:225px}.hero-orbit{width:280px;height:105px}.hero-orbit.two{width:320px;height:135px}.scroll-note{bottom:18px}section{padding:78px 0}.section-top{display:block;margin-bottom:34px}.section-intro{margin-top:18px}.about-grid,.services-grid{grid-template-columns:1fr}.about-card{min-height:190px;padding:26px}.venture{grid-template-columns:1fr}.venture-copy{padding:28px}.venture-art{min-height:220px;border-left:0;border-top:1px solid var(--line)}.rings{width:170px;height:170px}.roadmap-layout{gap:20px}.roadmap-menu button{padding:14px 0}.menu-title{font-size:19px}.roadmap-sidebar{padding-top:22px}.footer-inner{align-items:flex-start;flex-direction:column}.footer-right{flex-wrap:wrap;gap:14px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
   </style>
 </head>
 <body>
   <header>
-    <div class="wrap">
-      <nav aria-label="Main navigation">
-        <a class="brand" href="#top" aria-label="STRIALO home">STRIA<span>LO</span></a>
-        <div class="navlinks">
-          <a href="#about">About</a>
-          <a href="#ventures">Ventures</a>
-          <a class="nav-cta" href="#contact">Get in touch ↗</a>
-        </div>
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="STRIALO home">STRIA<span>LO</span></a>
+      <nav class="navlinks" aria-label="Main navigation">
+        <a href="#about">About</a><a href="#ventures">Ventures</a><a href="#services">Services</a><a href="#approach">Approach</a><a class="nav-cta" href="#contact">Get in touch ↗</a>
       </nav>
     </div>
   </header>
-
   <main id="top">
     <div class="wrap">
       <section class="hero" style="border:0">
         <div class="hero-content reveal">
-          <div class="eyebrow mono">Independent technology · Est. 2026</div>
-          <h1>Building<br>what comes <em>next.</em></h1>
-          <p class="hero-copy">We create technology and digital products designed to move ideas forward. Thoughtful by design. Built for what’s next.</p>
-          <div class="actions">
-            <a class="button" href="#ventures">Explore our work <span>↘</span></a>
-            <a class="text-link" href="#about">Discover STRIALO <span>↗</span></a>
-          </div>
+          <div class="eyebrow mono">Independent technology · Products & Services</div>
+          <h1>Accelerate<br>what’s <em>next.</em></h1>
+          <p class="hero-copy">We build intelligent products and practical AI solutions that help businesses accelerate, evolve and grow.</p>
+          <div class="actions"><a class="button" href="#ventures">Explore our work <span>↘</span></a><a class="text-link" href="#about">Discover STRIALO <span>↗</span></a></div>
         </div>
-        <div class="visual reveal" aria-label="Abstract luminous orbital graphic">
-          <div class="orbit"></div><div class="orbit two"></div><div class="orb"></div><div class="cross"></div>
-          <div class="visual-label mono">Ideas into impact / 01</div>
-        </div>
+        <div class="hero-art reveal" aria-hidden="true"><div class="hero-orbit"></div><div class="hero-orbit two"></div><div class="hero-orb"></div><div class="hero-art-label mono">Ideas into impact / 01</div></div>
         <div class="scroll-note mono">Scroll to explore</div>
       </section>
     </div>
-
     <section id="about">
       <div class="wrap">
-        <div class="section-top reveal">
-          <div><div class="section-index mono">01 / About</div><h2>Technology with<br>purpose.</h2></div>
-          <p class="section-intro">STRIALO is an independent technology company exploring the space between ambitious ideas and useful digital experiences.</p>
-        </div>
+        <div class="section-top reveal"><div><div class="section-index mono">01 / About</div><h2>Independent thinking.<br><span class="serif">Intelligent execution.</span></h2></div><p class="section-intro">STRIALO is a hybrid technology company combining the creation of our own digital products with practical AI development and solutions for businesses.</p></div>
         <div class="about-grid">
-          <article class="about-card reveal">
-            <div class="card-no mono">01 — THINK FORWARD</div>
-            <h3>Curiosity drives progress.</h3>
-            <p>We look beyond the obvious, question familiar patterns and explore how emerging technology can solve meaningful problems.</p>
-          </article>
-          <article class="about-card reveal">
-            <div class="card-no mono">02 — BUILD WITH INTENT</div>
-            <h3>Make every detail matter.</h3>
-            <p>From the first concept to the finished experience, we value clarity, usefulness and thoughtful execution.</p>
-          </article>
+          <article class="about-card reveal"><div class="card-no mono">01 — PRODUCTS</div><h3>Build what should exist.</h3><p>We develop focused digital products shaped by real needs, thoughtful product thinking and a commitment to continuous improvement.</p></article>
+          <article class="about-card reveal"><div class="card-no mono">02 — SERVICES</div><h3>Make technology useful.</h3><p>We help businesses identify where AI and automation can make a meaningful difference, then turn the right opportunities into working solutions.</p></article>
         </div>
       </div>
     </section>
-
     <section id="ventures">
       <div class="wrap">
-        <div class="section-top reveal">
-          <div><div class="section-index mono">02 / Ventures</div><h2>Ideas in motion.</h2></div>
-          <p class="section-intro">A growing portfolio of digital products and experiments. One direction: making technology more useful, capable and human.</p>
-        </div>
-        <article class="venture reveal">
-          <div class="venture-copy">
-            <span class="tag mono">In development</span>
-            <h3>GORIMAX</h3>
-            <p>An AI-powered training companion in development, designed to bring more intelligence and insight to the way people train.</p>
-            <div class="mono" style="font-size:9px;color:#829087;margin-top:28px">A STRIALO venture / 001</div>
-          </div>
-          <div class="venture-art" aria-hidden="true"><div class="rings"><span>G / 01</span></div></div>
-        </article>
+        <div class="section-top reveal"><div><div class="section-index mono">02 / Ventures</div><h2>Ideas in motion.</h2></div><p class="section-intro">A growing portfolio of digital products designed to solve practical problems and make everyday experiences smarter.</p></div>
+        <article class="venture reveal"><div class="venture-copy"><span class="tag mono">STRIALO venture · In development</span><h3>GORIMAX</h3><p>An AI-powered fitness coach designed to make training more intelligent, personal and consistent — bringing structured workouts and useful insight together in one experience.</p><div class="venture-meta mono">A STRIALO venture / 001</div></div><div class="venture-art" aria-hidden="true"><div class="rings"><span>G / 01</span></div></div></article>
       </div>
     </section>
-
-    <section class="contact" id="contact">
+    <section id="services">
       <div class="wrap">
-        <div class="contact-panel reveal">
-          <div class="section-index mono">03 / Contact</div>
-          <h2>Have an idea<br>worth building?</h2>
-          <p>We’re always interested in ambitious ideas, thoughtful collaborations and new perspectives.</p>
-          <a class="button" href="https://t.me/StrialoAI" target="_blank" rel="noopener noreferrer">Connect on Telegram <span>↗</span></a>
+        <div class="section-top reveal"><div><div class="section-index mono">03 / Services</div><h2>Practical AI.<br><span class="serif">Real business value.</span></h2></div><p class="section-intro">From identifying the right opportunity to delivering a working solution, we focus on outcomes rather than technology for its own sake.</p></div>
+        <div class="services-grid">
+          <article class="service-card reveal"><div class="card-no mono">01 / AI SOLUTIONS</div><h3>AI-powered workflows</h3><p>Bring intelligence into everyday business processes, reduce repetitive work and make information easier to use.</p></article>
+          <article class="service-card reveal"><div class="card-no mono">02 / AUTOMATION</div><h3>Connected operations</h3><p>Connect tools and systems, streamline handovers and build dependable automations around the way a business works.</p></article>
+          <article class="service-card reveal"><div class="card-no mono">03 / DEVELOPMENT</div><h3>Digital products</h3><p>Turn ideas into useful web applications and focused digital experiences through iterative, AI-assisted development.</p></article>
         </div>
       </div>
+    </section>
+    <section id="approach">
+      <div class="wrap">
+        <div class="section-top roadmap-intro reveal"><div><div class="section-index mono">04 / Approach</div><h2>The Living Roadmap.</h2></div><p class="section-intro">A practical way to move from an idea to a working solution. Explore the roots, process and four branches — different routes that connect to the same outcome.</p></div>
+        <div class="roadmap-layout">
+          <div class="tree-column reveal">
+            <div class="tree-stage">
+              <img class="tree-image" src="assets/living-tree.webp" alt="A luminous tree representing the foundations, process and branches of the STRIALO development approach">
+              <svg class="tree-overlay" viewBox="0 0 1402 1122" role="group" aria-label="Interactive roadmap tree">
+                <path class="tree-route" d="M701 170 C700 360 700 560 701 720 C700 850 700 930 701 1015"/>
+                <path class="tree-route" d="M701 530 C570 470 420 400 225 447 M701 500 C620 410 540 340 478 305 M701 500 C790 410 850 340 912 305 M701 530 C830 470 1000 400 1185 447"/>
+                <g class="tree-node" data-area="crown" role="button" tabindex="0" aria-label="Working Digital Solution" aria-pressed="false"><circle class="hit" cx="701" cy="170" r="65"/><circle class="halo" cx="701" cy="170" r="36"/><circle class="core" cx="701" cy="170" r="25"/><text x="701" y="170">✦</text><text class="node-label" x="701" y="104">THE OUTCOME</text></g>
+                <g class="tree-node" data-area="research" role="button" tabindex="0" aria-label="AI and Research" aria-pressed="false"><circle class="hit" cx="225" cy="447" r="58"/><circle class="halo" cx="225" cy="447" r="32"/><circle class="core" cx="225" cy="447" r="24"/><text x="225" y="447">A</text><text class="node-label" x="225" y="392">RESEARCH</text></g>
+                <g class="tree-node" data-area="design" role="button" tabindex="0" aria-label="Product Design" aria-pressed="false"><circle class="hit" cx="478" cy="305" r="58"/><circle class="halo" cx="478" cy="305" r="32"/><circle class="core" cx="478" cy="305" r="24"/><text x="478" y="305">B</text><text class="node-label" x="478" y="250">DESIGN</text></g>
+                <g class="tree-node" data-area="development" role="button" tabindex="0" aria-label="AI Development" aria-pressed="false"><circle class="hit" cx="912" cy="305" r="58"/><circle class="halo" cx="912" cy="305" r="32"/><circle class="core" cx="912" cy="305" r="24"/><text x="912" y="305">C</text><text class="node-label" x="912" y="250">DEVELOP</text></g>
+                <g class="tree-node" data-area="testing" role="button" tabindex="0" aria-label="Testing and QA" aria-pressed="false"><circle class="hit" cx="1185" cy="447" r="58"/><circle class="halo" cx="1185" cy="447" r="32"/><circle class="core" cx="1185" cy="447" r="24"/><text x="1185" y="447">D</text><text class="node-label" x="1185" y="392">TEST</text></g>
+                <g class="tree-node" data-area="trunk" role="button" tabindex="0" aria-label="Development Process" aria-pressed="false"><circle class="hit" cx="701" cy="720" r="58"/><circle class="halo" cx="701" cy="720" r="34"/><circle class="core" cx="701" cy="720" r="24"/><text x="701" y="720">↟</text><text class="node-label" x="760" y="730">PROCESS</text></g>
+                <g class="tree-node" data-area="roots" role="button" tabindex="0" aria-label="The Foundation" aria-pressed="false"><circle class="hit" cx="701" cy="1015" r="58"/><circle class="halo" cx="701" cy="1015" r="34"/><circle class="core" cx="701" cy="1015" r="24"/><text x="701" y="1015">∴</text><text class="node-label" x="701" y="1075">FOUNDATIONS</text></g>
+              </svg>
+            </div>
+            <p class="tree-hint mono">Select a glowing point to explore the roadmap</p>
+          </div>
+          <aside class="roadmap-sidebar">
+            <nav class="roadmap-menu" aria-label="Roadmap sections">
+              <button type="button" data-area="crown" aria-current="false"><span class="menu-index">01</span><span class="menu-copy"><span class="menu-title">Working Digital Solution</span><span class="menu-summary">Tested · Refined · Ready for users</span></span><span class="menu-arrow">→</span></button>
+              <button type="button" data-area="research" aria-current="false"><span class="menu-index">A</span><span class="menu-copy"><span class="menu-title">AI & Research</span><span class="menu-summary">Understand before building.</span></span><span class="menu-arrow">→</span></button>
+              <button type="button" data-area="design" aria-current="false"><span class="menu-index">B</span><span class="menu-copy"><span class="menu-title">Product Design</span><span class="menu-summary">Decide what to build, and for whom.</span></span><span class="menu-arrow">→</span></button>
+              <button type="button" data-area="development" aria-current="false"><span class="menu-index">C</span><span class="menu-copy"><span class="menu-title">AI Development</span><span class="menu-summary">Direct the build, review the result.</span></span><span class="menu-arrow">→</span></button>
+              <button type="button" data-area="testing" aria-current="false"><span class="menu-index">D</span><span class="menu-copy"><span class="menu-title">Testing & QA</span><span class="menu-summary">Trust what has been checked.</span></span><span class="menu-arrow">→</span></button>
+              <button type="button" data-area="trunk" aria-current="false"><span class="menu-index">↟</span><span class="menu-copy"><span class="menu-title">The Development Process</span><span class="menu-summary">Four steps that carry everything upward.</span></span><span class="menu-arrow">→</span></button>
+              <button type="button" data-area="roots" aria-current="false"><span class="menu-index">∴</span><span class="menu-copy"><span class="menu-title">The Foundation</span><span class="menu-summary">What successful solutions grow from.</span></span><span class="menu-arrow">→</span></button>
+            </nav>
+            <div class="roadmap-detail" id="roadmap-detail" aria-live="polite"><div class="detail-label mono">Explore the tree</div><h3>One connected process.</h3><p>Select a branch, the trunk, the roots or the crown to explore how each part contributes to a working solution.</p></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+    <section class="contact" id="contact">
+      <div class="wrap"><div class="contact-panel reveal"><div class="section-index mono">05 / Contact</div><h2>Have an idea<br>worth building?</h2><p>We work with ambitious people and businesses to turn promising ideas into useful technology. Tell us what you’re looking to move forward.</p><a class="button" href="https://t.me/StrialoAI" target="_blank" rel="noopener noreferrer">Connect on Telegram <span>↗</span></a></div></div>
     </section>
   </main>
-
-  <footer>
-    <div class="wrap footer-inner">
-      <a class="footer-brand" href="#top">STRIA<span>LO</span></a>
-      <div>© <span id="year"></span> STRIALO. All rights reserved.</div>
-      <div class="footer-right"><span class="mono">Independent technology</span><a href="#top">Back to top ↑</a></div>
-    </div>
-  </footer>
+  <footer><div class="wrap footer-inner"><a class="footer-brand" href="#top">STRIA<span>LO</span></a><div>© <span id="year"></span> STRIALO. All rights reserved.</div><div class="footer-right"><span class="mono">Products & Services</span><a href="#top">Back to top ↑</a></div></div></footer>
   <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, {threshold: .12});
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    document.getElementById("year").textContent=new Date().getFullYear();
+    const areas={
+      crown:{label:"The outcome",title:"Working Digital Solution",summary:"Whichever route the work takes, it ends in the same place: a solution that works for the people it was built for. The crown is reached through the branches, often more than once.",items:[["Tested","Checked on real devices and in the browser, with problems investigated rather than assumed away."],["Refined","Improved through repeated rounds of feedback, troubleshooting and re-testing."],["Ready for users","Understandable, usable and supported, so real people can start relying on it."]]},
+      research:{label:"Branch A",title:"AI & Research",summary:"Every solution starts with understanding the problem. Here AI works as a research partner: analysing the situation, exploring what is technically possible and comparing ways forward before anything is built.",items:[["Research and analysis","Gathering the facts: who has the problem, how it is handled today and what a good outcome looks like."],["Understanding problems","Breaking a vague business need down into concrete questions that can be answered and tested."],["Exploring AI capabilities","Finding out what AI can do reliably for this case, and where fixed rules or human decisions are better."],["Evaluating possible solutions","Comparing options on effort, risk and value instead of committing to the first idea."],["Feasibility and alternatives","Checking that the chosen direction can actually be built and run, while keeping a fallback route open."]]},
+      design:{label:"Branch B",title:"Product Design",summary:"Product design turns understanding into decisions: what the product must do, how it should feel to use and what comes first. Clear requirements are what make AI-directed development work.",items:[["Requirements","Writing down what the product must do in plain, testable terms."],["User experience","Deciding how the product should feel: few steps, clear language, no surprises."],["Feature definition","Describing each feature precisely enough that it can be built and checked."],["User flows","Mapping the path a person takes from opening the product to getting what they came for."],["Prioritisation","Choosing what matters most now and what can wait for a later round."]]},
+      development:{label:"Branch C",title:"AI Development",summary:"The implementation is generated by AI under product direction. The work is to describe precisely what is needed, interpret what comes back, request revisions and keep integrations and technical problems moving towards a working result.",items:[["AI-directed implementation","Giving AI clear, structured instructions and building the product in reviewable steps."],["Technical interpretation","Using AI to explain code and system behaviour so decisions rest on understanding, not guesswork."],["Code changes and revisions","Reviewing what changed, asking for corrections and keeping revisions small and traceable."],["Third-party integrations","Coordinating services for sign-in, data storage and payments, and configuring them correctly."],["Technical problem-solving","Investigating the cause of a problem before a fix is approved."]]},
+      testing:{label:"Branch D",title:"Testing & QA",summary:"Testing is where a build becomes a product. Expected behaviour is compared with actual behaviour, errors are investigated with AI assistance, and changes are re-tested until the result holds.",items:[["Automated testing","Repeatable checks that confirm the important rules still hold after each change."],["AI-assisted debugging","Tracing an error back to its cause instead of patching the symptom."],["Reviewing code changes","Reading what a change touched, with AI assistance, before accepting it."],["Analysing test results","Separating real failures from noise and deciding what to act on first."],["Validation and refinement","Confirming on real devices that the product behaves as intended, then improving it."]]},
+      trunk:{label:"Trunk · Process",title:"The Development Process",summary:"The trunk is the progression that every project follows in some form. It is not a one-way route: the last step feeds back into the first, and the branches can be entered from any point along it.",items:[["Define & Explore","Clarify the idea, the problem and what success looks like."],["Plan & Design","Decide what to build, in what order and how it should work for the user."],["Implement & Integrate","Direct the build and connect the services it depends on."],["Iterate & Improve","Test, learn and go round again until the solution holds."]]},
+      roots:{label:"Roots · Foundation",title:"The Foundation",summary:"The roots are the foundations that make the rest possible. Without them a product can be built, but it is unlikely to be the right product.",items:[["Business Understanding","Commercial experience from sales, support and business development: knowing what customers need and what creates value."],["AI & Technology","A practical grasp of what AI and modern platforms can do, and how to direct them."],["Product Thinking","Turning needs into clear requirements, priorities and user experiences."],["Execution & Iteration","Working in small steps, testing each one and improving on what is learned."]]}
+    };
+    const detail=document.getElementById("roadmap-detail");
+    function selectArea(id,openItem=-1){
+      const area=areas[id];if(!area)return;
+      document.querySelectorAll(".roadmap-menu button").forEach(b=>b.setAttribute("aria-current",String(b.dataset.area===id)));
+      document.querySelectorAll(".tree-node").forEach(n=>n.setAttribute("aria-pressed",String(n.dataset.area===id)));
+      const items=area.items.map((item,i)=>'<li><button class="detail-item" type="button" aria-expanded="'+(openItem===i)+'" data-item="'+i+'"><span>'+String(i+1).padStart(2,"0")+' &nbsp; '+item[0]+'</span><span>'+(openItem===i?"−":"+")+ '</span></button>'+(openItem===i?'<p class="detail-copy">'+item[1]+'</p>':"")+'</li>').join("");
+      detail.innerHTML='<div class="detail-label mono">'+area.label+'</div><h3>'+area.title+'</h3><p>'+area.summary+'</p><ul class="detail-items">'+items+'</ul>';
+      detail.querySelectorAll("[data-item]").forEach(b=>b.addEventListener("click",()=>selectArea(id,Number(b.dataset.item)===openItem?-1:Number(b.dataset.item))));
+    }
+    document.querySelectorAll(".roadmap-menu button,.tree-node").forEach(el=>{
+      el.addEventListener("click",()=>selectArea(el.dataset.area));
+      el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();selectArea(el.dataset.area)}});
+    });
+    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target)}}),{threshold:.12});
+    document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
   </script>
 </body>
 </html>
-
