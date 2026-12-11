@@ -119,13 +119,15 @@
     .tree-routes path{fill:none;stroke:#5ab7d0;stroke-width:2;stroke-dasharray:4 13;opacity:.5}
 
     .tree-subpoint{cursor:pointer;outline:none}
-    .tree-subpoint .sub-hit{fill:transparent;stroke:transparent;stroke-width:1}\n    @media(max-width:850px){.tree-subpoint .sub-hit{r:64px}}
+    .tree-subpoint .sub-hit{fill:transparent;stroke:transparent;stroke-width:1}
+    @media(max-width:850px){.tree-subpoint .sub-hit{r:64px}}
     .tree-subpoint .sub-dot{fill:#071b20;stroke:#7be9df;stroke-width:2.5;filter:drop-shadow(0 0 7px rgba(61,231,217,.72));transition:fill .2s,stroke-width .2s,r .2s}
     .tree-subpoint:hover .sub-dot,.tree-subpoint[aria-pressed="true"] .sub-dot{fill:#39cfc3;stroke:#e0fff8;stroke-width:4}
     .tree-subpoint:focus-visible .sub-hit{stroke:#fff;stroke-width:2;stroke-dasharray:3 3}
     .tree-subpoint text{fill:#e2fff7;font:600 13px 'DM Mono',monospace;text-anchor:middle;dominant-baseline:central;pointer-events:none}
     .tree-subpoint[aria-pressed="true"]{filter:drop-shadow(0 0 9px rgba(61,231,217,.9))}
-\n    .tree-node{cursor:pointer;outline:none}
+
+    .tree-node{cursor:pointer;outline:none}
     .tree-node circle{fill:#071b20;stroke:#4ce1d7;stroke-width:3;filter:drop-shadow(0 0 8px rgba(61,231,217,.6));transition:fill .2s,stroke-width .2s}
     .tree-node text{fill:#bafff5;font:600 23px 'DM Mono',monospace;text-anchor:middle;dominant-baseline:central;pointer-events:none}
     .tree-node:hover circle,.tree-node[aria-pressed="true"] circle{fill:#27b9ae;stroke:#d1fff6;stroke-width:5}
@@ -145,7 +147,8 @@
     @media(max-width:850px){.roadmap-layout{grid-template-columns:1fr}.roadmap-detail{position:relative;top:auto;min-height:0}.roadmap{padding:78px 0}}
     @media(max-width:520px){.tree-stage{padding:2px}.tree-node.main circle{r:30}.tree-node-label{font-size:15px}.roadmap-detail{padding:22px}}
     @media(prefers-reduced-motion:reduce){.tree-node circle{transition:none}}
-\n  </style>
+
+  </style>
 </head>
 <body>
   <header>
@@ -153,7 +156,8 @@
       <nav aria-label="Main navigation">
         <a class="brand" href="#top" aria-label="STRIALO home">STRIA<span>LO</span></a>
         <div class="navlinks">
-          <a href="#approach">Approach</a>\n          <a href="#about">About</a>
+          <a href="#approach">Approach</a>
+          <a href="#about">About</a>
           <a href="#ventures">Ventures</a>
           <a class="nav-cta" href="#contact">Get in touch ↗</a>
         </div>
@@ -231,7 +235,8 @@
         </div>
       </div>
     </section>
-\n    <section id="about">
+
+    <section id="about">
       <div class="wrap">
         <div class="section-top reveal">
           <div><div class="section-index mono">01 / About</div><h2>Technology with<br>purpose.</h2></div>
@@ -290,7 +295,8 @@
     </div>
   </footer>
   <script>
-    document.getElementById('year').textContent = new Date().getFullYear();\n
+    document.getElementById('year').textContent = new Date().getFullYear();
+
     const roadmapData = {
       crown:{label:"Destination",title:"Working Digital Solution",summary:"Whichever route the work takes, it ends in the same place: a solution that works for the people it was built for. The crown is reached through the branches, often more than once.",items:["Tested on real devices and in the browser","Refined through feedback and re-testing","Ready for people to use"]},
       research:{label:"Branch A / Research",title:"AI & Research",summary:"Every solution starts with understanding the problem. AI works as a research partner: analysing the situation, exploring what is technically possible and comparing ways forward before anything is built.",items:["Research and analysis","Understanding the real problem","Exploring AI capabilities","Evaluating possible solutions","Feasibility and alternatives"]},
@@ -354,11 +360,14 @@
       g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate();}});
       svg.appendChild(g);
     });
-\n    document.querySelectorAll('.tree-node').forEach(node=>{
+
+    document.querySelectorAll('.tree-node').forEach(node=>{
       const activate=()=>{
         const d=roadmapData[node.dataset.area]; if(!d)return;
         document.querySelectorAll('.tree-node').forEach(n=>n.setAttribute('aria-pressed',String(n===node)));
-        document.querySelectorAll('.tree-node,.tree-subpoint').forEach(n=>n.setAttribute('aria-pressed','false'));\n        node.setAttribute('aria-pressed','true');\n        detail.innerHTML='<div class="detail-label">'+d.label+'</div><h3>'+d.title+'</h3><p>'+d.summary+'</p><ul>'+d.items.map(item=>'<li>'+item+'</li>').join('')+'</ul>';
+        document.querySelectorAll('.tree-node,.tree-subpoint').forEach(n=>n.setAttribute('aria-pressed','false'));
+        node.setAttribute('aria-pressed','true');
+        detail.innerHTML='<div class="detail-label">'+d.label+'</div><h3>'+d.title+'</h3><p>'+d.summary+'</p><ul>'+d.items.map(item=>'<li>'+item+'</li>').join('')+'</ul>';
       };
       node.addEventListener('click',activate);
       node.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate();}});
