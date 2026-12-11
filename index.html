@@ -111,7 +111,7 @@
     .roadmap-intro h2{font-size:clamp(38px,5vw,62px);letter-spacing:-.06em;line-height:1.04;margin:16px 0}
     .roadmap-intro p{max-width:660px;color:var(--muted);font-size:14px;line-height:1.9}
     .roadmap-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(280px,.7fr);gap:34px;align-items:start}
-    .tree-stage{position:relative;min-width:0;padding:12px;border:1px solid rgba(72,210,204,.18);background:radial-gradient(ellipse at 50% 45%,rgba(0,153,151,.1),transparent 65%),#061114;overflow:hidden}
+    .tree-stage{position:relative;min-width:0;padding:0;border:0;background:transparent;overflow:visible}
     .tree-stage svg{display:block;width:100%;height:auto;overflow:visible}
     .tree-art{opacity:.98}
     .tree-lines path{fill:none;stroke:#42d7d0;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px rgba(39,220,210,.48));opacity:.66}
@@ -136,16 +136,22 @@
     .tree-node.minor text{font-size:15px}
     .tree-node-label{fill:#e2fff7;font:500 19px 'DM Mono',monospace;letter-spacing:1px;text-anchor:middle;paint-order:stroke;stroke:#061114;stroke-width:5px;stroke-linejoin:round;pointer-events:none}
     .roadmap-hint{color:#91aaa7;font-size:10px;letter-spacing:.13em;text-transform:uppercase;margin:12px 4px 0}
-    .roadmap-detail{border:1px solid rgba(72,210,204,.22);background:linear-gradient(145deg,#101d1d,#0c1314);padding:28px;min-height:320px;position:sticky;top:24px}
+    .roadmap-detail{min-width:0;padding:10px 0 0 30px;min-height:320px;position:sticky;top:24px;border-left:1px solid rgba(72,210,204,.16)}
     .roadmap-detail .detail-label{font:10px 'DM Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:#54d8ce}
-    .roadmap-detail h3{font-size:28px;line-height:1.1;letter-spacing:-.05em;margin:16px 0 12px}
+    .roadmap-detail h3{font-size:clamp(25px,2.4vw,32px);line-height:1.1;letter-spacing:-.05em;margin:16px 0 12px}
     .roadmap-detail p{color:#a7b8b2;font-size:13px;line-height:1.85}
-    .roadmap-detail ul{list-style:none;padding:0;margin:20px 0 0;border-top:1px solid var(--line)}
-    .roadmap-detail li{padding:11px 0;border-bottom:1px solid var(--line);font-size:12px;color:#dce9e2}
-    .roadmap-detail li:before{content:"↗";color:#4ce1d7;margin-right:10px}
     .roadmap-detail .detail-prompt{color:#7f9690;font-size:12px}
+    .roadmap-detail .detail-list{list-style:none;padding:0;margin:20px 0 0;border-top:1px solid var(--line)}
+    .roadmap-detail .detail-list li{border-bottom:1px solid var(--line)}
+    .roadmap-detail .detail-item{display:grid;grid-template-columns:30px minmax(0,1fr) 16px;align-items:center;gap:8px;width:100%;padding:13px 0;text-align:left;color:#dce9e2;font-size:12px;background:none;border:0;cursor:pointer}
+    .roadmap-detail .detail-item:hover,.roadmap-detail .detail-item[aria-expanded="true"]{color:#72e4d8}
+    .roadmap-detail .detail-number{font:10px 'DM Mono',monospace;color:#54d8ce}
+    .roadmap-detail .detail-chevron{color:#7f9690;transition:transform .2s}
+    .roadmap-detail .detail-item[aria-expanded="true"] .detail-chevron{transform:rotate(180deg)}
+    .roadmap-detail .detail-copy{padding:0 18px 14px 38px;color:#9eb3ad;font-size:12px;line-height:1.8}
+    @media(max-width:850px){.roadmap-detail{border-left:0;border-top:1px solid rgba(72,210,204,.16);padding:24px 0 0;margin-top:8px}}
     @media(max-width:850px){.roadmap-layout{grid-template-columns:1fr}.roadmap-detail{position:relative;top:auto;min-height:0}.roadmap{padding:78px 0}}
-    @media(max-width:520px){.tree-stage{padding:2px}.tree-node.main circle{r:30}.tree-node-label{font-size:15px}.roadmap-detail{padding:22px}}
+    @media(max-width:520px){.tree-node.main circle{r:30}.tree-node-label{font-size:15px}.roadmap-detail{padding:22px 0 0}}
     @media(prefers-reduced-motion:reduce){.tree-node circle{transition:none}}
 
   </style>
@@ -353,21 +359,38 @@
       const activate=()=>{
         document.querySelectorAll('.tree-node,.tree-subpoint').forEach(n=>n.setAttribute('aria-pressed','false'));
         g.setAttribute('aria-pressed','true');
-        const area=roadmapData[p.area];
-        detail.innerHTML='<div class="detail-label">'+area.label+' / Step '+String(i+1).padStart(2,'0')+'</div><h3>'+p.title+'</h3><p>'+p.detail+'</p><p class="detail-prompt">Part of '+area.title+'. Select another point on the tree to explore a different step.</p>';
+        renderRoadmapDetail(p.area,p.title);
       };
       g.addEventListener('click',activate);
       g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate();}});
       svg.appendChild(g);
     });
 
+    function renderRoadmapDetail(areaKey, expandedTitle=null){
+      const area=roadmapData[areaKey];
+      if(!area)return;
+      const entries=area.items.map((title,index)=>{
+        const sub=subPoints.find(p=>p.area===areaKey&&p.title===title);
+        const copy=sub?.detail || title;
+        const open=expandedTitle===title;
+        return '<li><button class="detail-item" type="button" aria-expanded="'+open+'" data-detail-title="'+title.replace(/"/g,'&quot;')+'"><span class="detail-number">'+String(index+1).padStart(2,'0')+'</span><span>'+title+'</span><span class="detail-chevron">⌄</span></button>'+(open?'<p class="detail-copy">'+copy+'</p>':'')+'</li>';
+      }).join('');
+      detail.innerHTML='<div class="detail-label">'+area.label+'</div><h3>'+area.title+'</h3><p>'+area.summary+'</p><ul class="detail-list">'+entries+'</ul>';
+      detail.querySelectorAll('.detail-item').forEach(button=>{
+        button.addEventListener('click',()=>{
+          const title=button.dataset.detailTitle;
+          renderRoadmapDetail(areaKey,button.getAttribute('aria-expanded')==='true'?null:title);
+        });
+      });
+    }
+
     document.querySelectorAll('.tree-node').forEach(node=>{
       const activate=()=>{
-        const d=roadmapData[node.dataset.area]; if(!d)return;
-        document.querySelectorAll('.tree-node').forEach(n=>n.setAttribute('aria-pressed',String(n===node)));
+        const areaKey=node.dataset.area;
+        if(!roadmapData[areaKey])return;
         document.querySelectorAll('.tree-node,.tree-subpoint').forEach(n=>n.setAttribute('aria-pressed','false'));
         node.setAttribute('aria-pressed','true');
-        detail.innerHTML='<div class="detail-label">'+d.label+'</div><h3>'+d.title+'</h3><p>'+d.summary+'</p><ul>'+d.items.map(item=>'<li>'+item+'</li>').join('')+'</ul>';
+        renderRoadmapDetail(areaKey);
       };
       node.addEventListener('click',activate);
       node.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate();}});
