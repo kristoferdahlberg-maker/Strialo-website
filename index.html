@@ -103,7 +103,41 @@
       .footer-right{flex-wrap:wrap;gap:14px}
     }
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
-  </style>
+  
+    /* Living tree roadmap */
+    .roadmap{padding:105px 0 120px;border-top:1px solid var(--line)}
+    .roadmap-intro{max-width:720px;margin-bottom:44px}
+    .roadmap-kicker{color:#49d9d0;font-size:10px}
+    .roadmap-intro h2{font-size:clamp(38px,5vw,62px);letter-spacing:-.06em;line-height:1.04;margin:16px 0}
+    .roadmap-intro p{max-width:660px;color:var(--muted);font-size:14px;line-height:1.9}
+    .roadmap-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(280px,.7fr);gap:34px;align-items:start}
+    .tree-stage{position:relative;min-width:0;padding:12px;border:1px solid rgba(72,210,204,.18);background:radial-gradient(ellipse at 50% 45%,rgba(0,153,151,.1),transparent 65%),#061114;overflow:hidden}
+    .tree-stage svg{display:block;width:100%;height:auto;overflow:visible}
+    .tree-art{opacity:.98}
+    .tree-lines path{fill:none;stroke:#42d7d0;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px rgba(39,220,210,.48));opacity:.66}
+    .tree-lines .branch-hit{stroke:transparent;stroke-width:42;filter:none;opacity:1;cursor:pointer}
+    .tree-routes path{fill:none;stroke:#5ab7d0;stroke-width:2;stroke-dasharray:4 13;opacity:.5}
+    .tree-node{cursor:pointer;outline:none}
+    .tree-node circle{fill:#071b20;stroke:#4ce1d7;stroke-width:3;filter:drop-shadow(0 0 8px rgba(61,231,217,.6));transition:fill .2s,stroke-width .2s}
+    .tree-node text{fill:#bafff5;font:600 23px 'DM Mono',monospace;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+    .tree-node:hover circle,.tree-node[aria-pressed="true"] circle{fill:#27b9ae;stroke:#d1fff6;stroke-width:5}
+    .tree-node:focus-visible circle{stroke:#fff;stroke-width:7}
+    .tree-node.minor circle{stroke-width:2.2}
+    .tree-node.minor text{font-size:15px}
+    .tree-node-label{fill:#e2fff7;font:500 19px 'DM Mono',monospace;letter-spacing:1px;text-anchor:middle;paint-order:stroke;stroke:#061114;stroke-width:5px;stroke-linejoin:round;pointer-events:none}
+    .roadmap-hint{color:#91aaa7;font-size:10px;letter-spacing:.13em;text-transform:uppercase;margin:12px 4px 0}
+    .roadmap-detail{border:1px solid rgba(72,210,204,.22);background:linear-gradient(145deg,#101d1d,#0c1314);padding:28px;min-height:320px;position:sticky;top:24px}
+    .roadmap-detail .detail-label{font:10px 'DM Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:#54d8ce}
+    .roadmap-detail h3{font-size:28px;line-height:1.1;letter-spacing:-.05em;margin:16px 0 12px}
+    .roadmap-detail p{color:#a7b8b2;font-size:13px;line-height:1.85}
+    .roadmap-detail ul{list-style:none;padding:0;margin:20px 0 0;border-top:1px solid var(--line)}
+    .roadmap-detail li{padding:11px 0;border-bottom:1px solid var(--line);font-size:12px;color:#dce9e2}
+    .roadmap-detail li:before{content:"↗";color:#4ce1d7;margin-right:10px}
+    .roadmap-detail .detail-prompt{color:#7f9690;font-size:12px}
+    @media(max-width:850px){.roadmap-layout{grid-template-columns:1fr}.roadmap-detail{position:relative;top:auto;min-height:0}.roadmap{padding:78px 0}}
+    @media(max-width:520px){.tree-stage{padding:2px}.tree-node.main circle{r:30}.tree-node-label{font-size:15px}.roadmap-detail{padding:22px}}
+    @media(prefers-reduced-motion:reduce){.tree-node circle{transition:none}}
+\n  </style>
 </head>
 <body>
   <header>
@@ -139,7 +173,57 @@
       </section>
     </div>
 
-    <section id="about">
+
+    <section class="roadmap" id="approach">
+      <div class="wrap">
+        <div class="roadmap-intro reveal">
+          <div class="roadmap-kicker mono">Our approach / The living roadmap</div>
+          <h2>From an idea<br>to a working solution.</h2>
+          <p>Every project grows from strong foundations. The trunk represents the process, while four branches explore research, design, development and testing. Select any point to explore how the parts connect.</p>
+        </div>
+        <div class="roadmap-layout reveal">
+          <div>
+            <div class="tree-stage">
+              <svg viewBox="-40 -150 1482 1320" role="group" aria-label="Interactive roadmap tree. Select the roots, trunk, branches or crown.">
+                <image class="tree-art" href="https://id-preview--8a91cf63-86ed-4761-89f4-c1ae9067b8db.lovable.app/__l5e/assets-v1/0004b772-3909-4ec5-a257-eef2b5fd1455/living-tree.webp" x="0" y="0" width="1402" height="1122" preserveAspectRatio="xMidYMid meet"/>
+                <g class="tree-routes" aria-hidden="true">
+                  <path d="M225,447C190,360 330,300 478,305M478,305C500,190 600,90 703,62M912,305C900,190 806,90 703,62M1185,447C1212,360 1072,300 912,305M478,305C600,372 800,372 912,305M225,447C460,610 942,610 1185,447"/>
+                </g>
+                <g class="tree-lines">
+                  <path d="M612,548C540,500 450,478 380,498C320,515 262,490 225,447C200,425 160,410 120,405"/>
+                  <path d="M640,458C585,430 535,395 505,345C480,300 440,262 392,215"/>
+                  <path d="M775,480C830,455 880,420 900,360C915,300 930,255 985,225"/>
+                  <path d="M790,548C860,510 940,495 1010,510C1080,530 1140,490 1185,447C1205,430 1230,420 1260,415"/>
+                  <path d="M690,862C700,760 690,640 698,520C704,440 716,330 706,230C700,170 703,110 703,62"/>
+                  <path d="M660,850C560,880 420,900 300,985M680,866C640,900 560,920 520,965M720,866C770,900 820,930 850,975M742,850C850,870 1000,900 1115,975"/>
+                </g>
+                <g class="tree-node main" data-area="crown" role="button" tabindex="0" aria-label="Working digital solution" aria-pressed="false"><circle cx="703" cy="90" r="36"/><text x="703" y="90">★</text></g>
+                <g class="tree-node main" data-area="research" role="button" tabindex="0" aria-label="AI and Research" aria-pressed="false"><circle cx="225" cy="447" r="30"/><text x="225" y="447">A</text></g>
+                <g class="tree-node main" data-area="design" role="button" tabindex="0" aria-label="Product Design" aria-pressed="false"><circle cx="478" cy="305" r="30"/><text x="478" y="305">B</text></g>
+                <g class="tree-node main" data-area="development" role="button" tabindex="0" aria-label="AI Development" aria-pressed="false"><circle cx="912" cy="305" r="30"/><text x="912" y="305">C</text></g>
+                <g class="tree-node main" data-area="testing" role="button" tabindex="0" aria-label="Testing and QA" aria-pressed="false"><circle cx="1185" cy="447" r="30"/><text x="1185" y="447">D</text></g>
+                <g class="tree-node main" data-area="trunk" role="button" tabindex="0" aria-label="Development process" aria-pressed="false"><circle cx="698" cy="620" r="30"/><text x="698" y="620">↟</text></g>
+                <g class="tree-node main" data-area="roots" role="button" tabindex="0" aria-label="Foundation" aria-pressed="false"><circle cx="700" cy="950" r="30"/><text x="700" y="950">∴</text></g>
+                <text class="tree-node-label" x="703" y="15">THE OUTCOME</text>
+                <text class="tree-node-label" x="225" y="390">RESEARCH</text>
+                <text class="tree-node-label" x="478" y="250">DESIGN</text>
+                <text class="tree-node-label" x="912" y="250">DEVELOP</text>
+                <text class="tree-node-label" x="1185" y="390">TEST</text>
+                <text class="tree-node-label" x="820" y="635">PROCESS</text>
+                <text class="tree-node-label" x="700" y="1030">FOUNDATIONS</text>
+              </svg>
+            </div>
+            <div class="roadmap-hint mono">Select a glowing point to explore the roadmap</div>
+          </div>
+          <aside class="roadmap-detail" id="roadmap-detail" aria-live="polite">
+            <div class="detail-label">The living roadmap</div>
+            <h3>One connected process.</h3>
+            <p class="detail-prompt">Select the crown, trunk, roots or one of the four branches. Each part explains a different stage of turning an idea into a useful digital solution.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+\n    <section id="about">
       <div class="wrap">
         <div class="section-top reveal">
           <div><div class="section-index mono">01 / About</div><h2>Technology with<br>purpose.</h2></div>
@@ -198,7 +282,27 @@
     </div>
   </footer>
   <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('year').textContent = new Date().getFullYear();\n
+    const roadmapData = {
+      crown:{label:"Destination",title:"Working Digital Solution",summary:"Whichever route the work takes, it ends in the same place: a solution that works for the people it was built for. The crown is reached through the branches, often more than once.",items:["Tested on real devices and in the browser","Refined through feedback and re-testing","Ready for people to use"]},
+      research:{label:"Branch A / Research",title:"AI & Research",summary:"Every solution starts with understanding the problem. AI works as a research partner: analysing the situation, exploring what is technically possible and comparing ways forward before anything is built.",items:["Research and analysis","Understanding the real problem","Exploring AI capabilities","Evaluating possible solutions","Feasibility and alternatives"]},
+      design:{label:"Branch B / Design",title:"Product Design",summary:"Product design turns understanding into decisions: what the product must do, how it should feel to use and what comes first. Clear requirements make AI-directed development work.",items:["Requirements","User experience","Feature definition","User flows","Prioritisation"]},
+      development:{label:"Branch C / Development",title:"AI Development",summary:"The implementation is generated by AI under product direction. The work is to describe precisely what is needed, interpret the result, request revisions and keep integrations and technical problems moving towards a working product.",items:["AI-directed implementation","Technical interpretation","Code changes and revisions","Third-party integrations","Technical problem-solving"]},
+      testing:{label:"Branch D / Quality",title:"Testing & QA",summary:"Testing is where a build becomes a product. Expected behaviour is compared with actual behaviour, errors are investigated and changes are re-tested until the result holds.",items:["Automated testing","AI-assisted debugging","Reviewing code changes","Analysing test results","Validation and refinement"]},
+      trunk:{label:"The process",title:"The Development Process",summary:"The trunk is the progression that every project follows in some form. It is not a one-way route: the last step feeds back into the first, and the branches can be entered from any point along it.",items:["Define & Explore","Plan & Design","Implement & Integrate","Iterate & Improve"]},
+      roots:{label:"The foundation",title:"The Foundation",summary:"The roots are the foundations that make the rest possible. Without them a product can be built, but it is unlikely to be the right product.",items:["Business Understanding","AI & Technology","Product Thinking","Execution & Iteration"]}
+    };
+    const detail=document.getElementById('roadmap-detail');
+    document.querySelectorAll('.tree-node').forEach(node=>{
+      const activate=()=>{
+        const d=roadmapData[node.dataset.area]; if(!d)return;
+        document.querySelectorAll('.tree-node').forEach(n=>n.setAttribute('aria-pressed',String(n===node)));
+        detail.innerHTML='<div class="detail-label">'+d.label+'</div><h3>'+d.title+'</h3><p>'+d.summary+'</p><ul>'+d.items.map(item=>'<li>'+item+'</li>').join('')+'</ul>';
+      };
+      node.addEventListener('click',activate);
+      node.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate();}});
+    });
+
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
