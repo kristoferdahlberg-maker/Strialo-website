@@ -88,7 +88,7 @@
     .tree-node .core{fill:#101725;stroke:#8bdcf2;stroke-width:2}
     .tree-node text{fill:#f3f6fa;font:700 25px Manrope,sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}
     .tree-node .node-label{fill:#f4fbff;font:700 30px "DM Mono",monospace;letter-spacing:2px;paint-order:stroke;stroke:rgba(16,23,37,.9);stroke-width:7px;stroke-linejoin:round}
-    .tree-node:hover .halo,.tree-node[aria-pressed="true"] .halo{fill:rgba(102,201,232,.32);stroke:#b5efff;stroke-width:3}
+    .tree-node:hover .halo,.tree-node[aria-pressed="true"] .halo{fill:rgba(102,201,232,.32);stroke:#b5efff;stroke-width:3}.tree-subnode{cursor:pointer;outline:none}.tree-subnode .hit{fill:transparent}.tree-subnode .sub-halo{fill:rgba(102,201,232,.12);stroke:rgba(102,201,232,.62);stroke-width:2}.tree-subnode .sub-core{fill:#101725;stroke:#8bdcf2;stroke-width:2}.tree-subnode text:not(.sub-label){fill:#f3f6fa;font:700 13px Manrope,sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}.tree-subnode .sub-label{fill:#e9f5fc;font:600 16px "DM Mono",monospace;letter-spacing:1px;paint-order:stroke;stroke:rgba(16,23,37,.92);stroke-width:5px;stroke-linejoin:round;pointer-events:none}.tree-subnode:hover .sub-halo,.tree-subnode[aria-pressed="true"] .sub-halo{fill:rgba(102,201,232,.32);stroke:#b5efff;stroke-width:3}.tree-subnode:focus-visible .sub-halo{stroke:#fff;stroke-width:4}
     .tree-hint{margin:10px 0 0;color:#9aa9bd;font-size:9px}
     .roadmap-sidebar{min-width:0;border-left:1px solid var(--line);padding-left:34px}
     .roadmap-menu{display:flex;flex-direction:column;border-top:1px solid var(--line)}
@@ -174,7 +174,7 @@
     </section>
     <section id="approach">
       <div class="wrap">
-        <div class="section-top roadmap-intro reveal"><div><div class="section-index mono">04 / Approach</div><h2>The Living Roadmap.</h2></div><p class="section-intro">A practical way to move from an idea to a working solution. Explore the roots, process and four branches — different routes that connect to the same outcome.</p></div>
+        <div class="section-top roadmap-intro reveal"><div><div class="section-index mono">04 / Approach</div><h2>The Living Roadmap.</h2></div><p class="section-intro">A connected framework for building useful products and practical AI solutions — grounded in business understanding, guided by a clear process and strengthened through four complementary disciplines.</p></div>
         <div class="roadmap-layout">
           <div class="tree-column reveal">
             <div class="tree-stage">
@@ -199,7 +199,15 @@
                 <g class="tree-node" data-area="development" role="button" tabindex="0" aria-label="AI Development" aria-pressed="false"><circle class="hit" cx="912" cy="305" r="58"/><circle class="halo" cx="912" cy="305" r="32"/><circle class="core" cx="912" cy="305" r="24"/><text x="912" y="305">C</text><text class="node-label" x="912" y="250">DEVELOP</text></g>
                 <g class="tree-node" data-area="testing" role="button" tabindex="0" aria-label="Testing and QA" aria-pressed="false"><circle class="hit" cx="1185" cy="447" r="58"/><circle class="halo" cx="1185" cy="447" r="32"/><circle class="core" cx="1185" cy="447" r="24"/><text x="1185" y="447">D</text><text class="node-label" x="1185" y="392">TEST</text></g>
                 <g class="tree-node" data-area="trunk" role="button" tabindex="0" aria-label="Development Process" aria-pressed="false"><circle class="hit" cx="701" cy="720" r="58"/><circle class="halo" cx="701" cy="720" r="34"/><circle class="core" cx="701" cy="720" r="24"/><text x="701" y="720">↟</text><text class="node-label" x="760" y="730">PROCESS</text></g>
+                <g class="tree-subnode" data-area="trunk" data-item="0" role="button" tabindex="0" aria-label="Process step 1: Discover and Define"><circle class="hit" cx="692" cy="792" r="42"/><circle class="sub-halo" cx="692" cy="792" r="17"/><circle class="sub-core" cx="692" cy="792" r="11"/><text x="692" y="792">1</text><text class="sub-label" x="744" y="800">DISCOVER &amp; DEFINE</text></g>
+                <g class="tree-subnode" data-area="trunk" data-item="1" role="button" tabindex="0" aria-label="Process step 2: Plan and Design"><circle class="hit" cx="694" cy="706" r="42"/><circle class="sub-halo" cx="694" cy="706" r="17"/><circle class="sub-core" cx="694" cy="706" r="11"/><text x="694" y="706">2</text><text class="sub-label" x="744" y="714">PLAN &amp; DESIGN</text></g>
+                <g class="tree-subnode" data-area="trunk" data-item="2" role="button" tabindex="0" aria-label="Process step 3: Build and Integrate"><circle class="hit" cx="696" cy="620" r="42"/><circle class="sub-halo" cx="696" cy="620" r="17"/><circle class="sub-core" cx="696" cy="620" r="11"/><text x="696" y="620">3</text><text class="sub-label" x="744" y="628">BUILD &amp; INTEGRATE</text></g>
+                <g class="tree-subnode" data-area="trunk" data-item="3" role="button" tabindex="0" aria-label="Process step 4: Test and Improve"><circle class="hit" cx="699" cy="534" r="42"/><circle class="sub-halo" cx="699" cy="534" r="17"/><circle class="sub-core" cx="699" cy="534" r="11"/><text x="699" y="534">4</text><text class="sub-label" x="744" y="542">TEST &amp; IMPROVE</text></g>
                 <g class="tree-node" data-area="roots" role="button" tabindex="0" aria-label="The Foundation" aria-pressed="false"><circle class="hit" cx="701" cy="1015" r="58"/><circle class="halo" cx="701" cy="1015" r="34"/><circle class="core" cx="701" cy="1015" r="24"/><text x="701" y="1015">∴</text><text class="node-label" x="701" y="1075">FOUNDATIONS</text></g>
+                <g class="tree-subnode root-subnode" data-area="roots" data-item="0" role="button" tabindex="0" aria-label="Foundation: Business Understanding"><circle class="hit" cx="300" cy="985" r="40"/><circle class="sub-halo" cx="300" cy="985" r="13"/><circle class="sub-core" cx="300" cy="985" r="8"/><text class="sub-label" x="300" y="1040" text-anchor="middle">BUSINESS</text><text class="sub-label" x="300" y="1062" text-anchor="middle">UNDERSTANDING</text></g>
+                <g class="tree-subnode root-subnode" data-area="roots" data-item="1" role="button" tabindex="0" aria-label="Foundation: AI and Technology"><circle class="hit" cx="520" cy="965" r="40"/><circle class="sub-halo" cx="520" cy="965" r="13"/><circle class="sub-core" cx="520" cy="965" r="8"/><text class="sub-label" x="520" y="1020" text-anchor="middle">AI &amp;</text><text class="sub-label" x="520" y="1042" text-anchor="middle">TECHNOLOGY</text></g>
+                <g class="tree-subnode root-subnode" data-area="roots" data-item="2" role="button" tabindex="0" aria-label="Foundation: Product Thinking"><circle class="hit" cx="850" cy="975" r="40"/><circle class="sub-halo" cx="850" cy="975" r="13"/><circle class="sub-core" cx="850" cy="975" r="8"/><text class="sub-label" x="850" y="1030" text-anchor="middle">PRODUCT</text><text class="sub-label" x="850" y="1052" text-anchor="middle">THINKING</text></g>
+                <g class="tree-subnode root-subnode" data-area="roots" data-item="3" role="button" tabindex="0" aria-label="Foundation: Execution and Iteration"><circle class="hit" cx="1115" cy="975" r="40"/><circle class="sub-halo" cx="1115" cy="975" r="13"/><circle class="sub-core" cx="1115" cy="975" r="8"/><text class="sub-label" x="1115" y="1030" text-anchor="middle">EXECUTION &amp;</text><text class="sub-label" x="1115" y="1052" text-anchor="middle">ITERATION</text></g>
               </svg>
             </div>
             <p class="tree-hint mono">Select a glowing point to explore the roadmap</p>
@@ -239,14 +247,14 @@
     function selectArea(id,openItem=-1){
       const area=areas[id];if(!area)return;
       document.querySelectorAll(".roadmap-menu button").forEach(b=>b.setAttribute("aria-current",String(b.dataset.area===id)));
-      document.querySelectorAll(".tree-node").forEach(n=>n.setAttribute("aria-pressed",String(n.dataset.area===id)));
+      document.querySelectorAll(".tree-node,.tree-subnode").forEach(n=>{n.setAttribute("aria-pressed",String(n.dataset.area===id&&(n.dataset.item===undefined?openItem===-1:Number(n.dataset.item)===openItem)));});
       const items=area.items.map((item,i)=>'<li><button class="detail-item" type="button" aria-expanded="'+(openItem===i)+'" data-item="'+i+'"><span>'+String(i+1).padStart(2,"0")+' &nbsp; '+item[0]+'</span><span>'+(openItem===i?"−":"+")+ '</span></button>'+(openItem===i?'<p class="detail-copy">'+item[1]+'</p>':"")+'</li>').join("");
       detail.innerHTML='<div class="detail-label mono">'+area.label+'</div><h3>'+area.title+'</h3><p>'+area.summary+'</p><ul class="detail-items">'+items+'</ul>';
       detail.querySelectorAll("[data-item]").forEach(b=>b.addEventListener("click",()=>selectArea(id,Number(b.dataset.item)===openItem?-1:Number(b.dataset.item))));
     }
-    document.querySelectorAll(".roadmap-menu button,.tree-node").forEach(el=>{
-      el.addEventListener("click",()=>selectArea(el.dataset.area));
-      el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();selectArea(el.dataset.area)}});
+    document.querySelectorAll(".roadmap-menu button,.tree-node,.tree-subnode").forEach(el=>{
+      el.addEventListener("click",()=>selectArea(el.dataset.area,el.dataset.item===undefined?-1:Number(el.dataset.item)));
+      el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();selectArea(el.dataset.area,el.dataset.item===undefined?-1:Number(el.dataset.item))}});
     });
     const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target)}}),{threshold:.12});
     document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
