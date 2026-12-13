@@ -168,7 +168,17 @@
           <div class="tree-column reveal">
             <div class="tree-stage">
               <svg class="tree-overlay" viewBox="-40 -150 1482 1320" role="group" aria-label="Interactive roadmap tree" xmlns="http://www.w3.org/2000/svg">
-                <image href="assets/living-tree.webp" x="0" y="0" width="1402" height="1122" preserveAspectRatio="xMidYMid meet"/>
+                <defs>
+                  <linearGradient id="tree-top-fade" x1="0" y1="0" x2="0" y2="1" gradientUnits="userSpaceOnUse">
+                    <stop offset="0" stop-color="#000"/>
+                    <stop offset="1" stop-color="#fff"/>
+                  </linearGradient>
+                  <mask id="tree-top-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1402" height="1122">
+                    <rect x="0" y="0" width="1402" height="1122" fill="#fff"/>
+                    <rect x="0" y="0" width="1402" height="150" fill="url(#tree-top-fade)"/>
+                  </mask>
+                </defs>
+                <image href="assets/living-tree.webp" x="0" y="0" width="1402" height="1122" preserveAspectRatio="xMidYMid meet" mask="url(#tree-top-mask)"/>
                 <path class="tree-route" d="M701 62 C700 260 700 560 701 720 C700 850 700 930 701 1015"/>
                 <path class="tree-route" d="M701 530 C570 470 420 400 225 447 M701 500 C620 410 540 340 478 305 M701 500 C790 410 850 340 912 305 M701 530 C830 470 1000 400 1185 447"/>
                 <g class="tree-threads" aria-hidden="true">
