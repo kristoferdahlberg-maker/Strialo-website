@@ -95,23 +95,23 @@
     .tree-branch-label{fill:#f4fbff;font:700 30px "DM Mono",monospace;letter-spacing:2px;text-anchor:middle;paint-order:stroke;stroke:rgba(16,23,37,.9);stroke-width:7px;stroke-linejoin:round;pointer-events:none}
     .tree-crown-label{font:400 87px "Instrument Serif",Georgia,serif;letter-spacing:0;fill:var(--text);stroke:var(--deep);stroke-width:8px;text-anchor:middle;paint-order:stroke;pointer-events:none}
     .tree-crown-sub,.tree-sub-label{fill:#f4fbff;font:700 17px "DM Mono",monospace;letter-spacing:1px;text-anchor:start;paint-order:stroke;stroke:var(--deep);stroke-width:6px;stroke-linejoin:round;pointer-events:none}
-    .tree-sub-label.root-label{text-anchor:middle;font-size:20px;font-weight:700;fill:#f4fbff}
+    .tree-sub-label.root-label{text-anchor:middle;font-size:25px;font-weight:700;fill:#f4fbff}
     .tree-subnode text:not(.tree-sub-label){fill:var(--text);font:700 20px Manrope,sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}
     .tree-node:hover .tree-node-halo,.tree-node[aria-pressed="true"] .tree-node-halo,.tree-subnode[aria-pressed="true"] .tree-node-halo{fill:rgba(102,201,232,.32);stroke:#b5efff;stroke-width:3}
     .tree-click:hover .tree-vein{stroke-opacity:1;stroke-width:3.75;filter:drop-shadow(0 0 9px rgba(139,220,242,.58))}
     .tree-node:focus-visible .tree-node-halo,.tree-subnode:focus-visible .tree-node-halo{stroke:#fff;stroke-width:4}
-    @media(max-width:640px){.tree-branch-label{font-size:38px;stroke-width:9px;letter-spacing:2.5px}.tree-node text:not(.tree-branch-label):not(.tree-crown-label):not(.tree-crown-sub){font-size:29px}.tree-node .tree-node-hit{r:60px}.tree-subnode .tree-node-hit{r:48px}.tree-crown-label{font-size:108px}.tree-crown-sub{display:none}.tree-sub-label{font-size:16px}}
+    @media(max-width:640px){.tree-branch-label{font-size:38px;stroke-width:9px;letter-spacing:2.5px}.tree-node text:not(.tree-branch-label):not(.tree-crown-label):not(.tree-crown-sub){font-size:29px}.tree-node .tree-node-hit{r:60px}.tree-subnode .tree-node-hit{r:48px}.tree-node .crown-label{font-size:108px}.tree-crown-sub{display:none}.tree-sub-label{font-size:16px}}
     .tree-node{cursor:pointer;outline:none}
     .tree-node .hit{fill:transparent}
     .tree-node .halo{fill:rgba(102,201,232,.13);stroke:rgba(102,201,232,.7);stroke-width:2}
     .tree-node .core{fill:#101725;stroke:#8bdcf2;stroke-width:2}
     .tree-node text{fill:#f3f6fa;font:700 25px Manrope,sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}
     .tree-node .node-label{fill:#f4fbff;font:700 30px "DM Mono",monospace;letter-spacing:2px;paint-order:stroke;stroke:rgba(16,23,37,.9);stroke-width:7px;stroke-linejoin:round}
-    .tree-node .crown-label{font:400 58px "Instrument Serif",Georgia,serif;letter-spacing:0;fill:var(--text);stroke:var(--deep);stroke-width:8px;text-anchor:middle}
+    .tree-node .crown-label{font:400 87px "Instrument Serif",Georgia,serif;letter-spacing:0;fill:var(--text);stroke:var(--deep);stroke-width:8px;text-anchor:middle}
     .tree-node:hover .halo,.tree-node[aria-pressed="true"] .halo{fill:rgba(102,201,232,.32);stroke:#b5efff;stroke-width:3}
     .tree-thread{fill:none;stroke:var(--glow);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:3 13;opacity:.82;filter:drop-shadow(0 0 6px rgba(139,220,242,.34));animation:tree-flow 2.8s linear infinite;pointer-events:none}
     .tree-thread-root{stroke:rgba(102,201,232,.6);stroke-width:3;opacity:.8;stroke-dasharray:8 12}
-    .tree-subnode{cursor:pointer;outline:none}.tree-subnode .hit{fill:transparent}.tree-subnode .sub-halo{fill:rgba(102,201,232,.12);stroke:rgba(102,201,232,.72);stroke-width:2}.tree-subnode .sub-core{fill:var(--deep);stroke:var(--glow);stroke-width:2}.tree-subnode text:not(.sub-label){fill:var(--text);font:700 13px Manrope,sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}.tree-subnode .sub-label{fill:var(--text);font:600 16px "DM Mono",monospace;letter-spacing:1px;paint-order:stroke;stroke:var(--deep);stroke-width:6px;stroke-linejoin:round;pointer-events:none}.tree-subnode:hover .sub-halo,.tree-subnode[aria-pressed="true"] .sub-halo{fill:rgba(102,201,232,.32);stroke:#b5efff;stroke-width:3}.tree-subnode:focus-visible .sub-halo{stroke:#fff;stroke-width:4}
+    .tree-subnode{cursor:pointer;outline:none}.tree-subnode .hit{fill:transparent}.tree-subnode .sub-halo{fill:rgba(102,201,232,.12);stroke:rgba(102,201,232,.72);stroke-width:2}.tree-subnode .sub-core{fill:var(--deep);stroke:var(--glow);stroke-width:2}.tree-subnode text:not(.sub-label){fill:var(--text);font:700 13px Manrope,sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}.tree-subnode .sub-label{fill:var(--text);font:700 25px "DM Mono",monospace;letter-spacing:1px;paint-order:stroke;stroke:var(--deep);stroke-width:6px;stroke-linejoin:round;pointer-events:none}.tree-subnode:hover .sub-halo,.tree-subnode[aria-pressed="true"] .sub-halo{fill:rgba(102,201,232,.32);stroke:#b5efff;stroke-width:3}.tree-subnode:focus-visible .sub-halo{stroke:#fff;stroke-width:4}
     .tree-hint{margin:10px 0 0;color:#9aa9bd;font-size:9px}
     .roadmap-sidebar{min-width:0;border-left:1px solid var(--line);padding-left:34px}
     .roadmap-menu{display:flex;flex-direction:column;border-top:1px solid var(--line)}
