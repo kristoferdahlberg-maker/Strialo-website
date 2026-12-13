@@ -92,15 +92,15 @@
     .tree-node-halo{fill:rgba(102,201,232,.13);stroke:rgba(102,201,232,.7);stroke-width:2;pointer-events:none}
     .tree-node-core{fill:#101725;stroke:#8bdcf2;stroke-width:2;pointer-events:none}
     .tree-node text:not(.tree-branch-label):not(.tree-crown-label):not(.tree-crown-sub){fill:#f3f6fa;font:700 25px Manrope,sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}
-    .tree-branch-label{fill:#f4fbff;font:700 25px "DM Mono",monospace;letter-spacing:1.8px;text-anchor:middle;paint-order:stroke;stroke:rgba(16,23,37,.9);stroke-width:7px;stroke-linejoin:round;pointer-events:none}
+    .tree-branch-label{fill:#f4fbff;font:700 30px "DM Mono",monospace;letter-spacing:2px;text-anchor:middle;paint-order:stroke;stroke:rgba(16,23,37,.9);stroke-width:7px;stroke-linejoin:round;pointer-events:none}
     .tree-crown-label{font:400 58px "Instrument Serif",Georgia,serif;letter-spacing:0;fill:var(--text);stroke:var(--deep);stroke-width:8px;text-anchor:middle;paint-order:stroke;pointer-events:none}
-    .tree-crown-sub,.tree-sub-label{fill:var(--text);font:500 17px "DM Mono",monospace;letter-spacing:1.2px;text-anchor:start;paint-order:stroke;stroke:var(--deep);stroke-width:6px;stroke-linejoin:round;pointer-events:none}
-    .tree-sub-label.root-label{text-anchor:middle;font-size:17px}
+    .tree-crown-sub,.tree-sub-label{fill:#f4fbff;font:700 17px "DM Mono",monospace;letter-spacing:1px;text-anchor:start;paint-order:stroke;stroke:var(--deep);stroke-width:6px;stroke-linejoin:round;pointer-events:none}
+    .tree-sub-label.root-label{text-anchor:middle;font-size:17px;font-weight:700;fill:#f4fbff}
     .tree-subnode text:not(.tree-sub-label){fill:var(--text);font:700 20px Manrope,sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}
     .tree-node:hover .tree-node-halo,.tree-node[aria-pressed="true"] .tree-node-halo,.tree-subnode[aria-pressed="true"] .tree-node-halo{fill:rgba(102,201,232,.32);stroke:#b5efff;stroke-width:3}
     .tree-click:hover .tree-vein{stroke-opacity:1;stroke-width:3.2;filter:drop-shadow(0 0 8px rgba(139,220,242,.5))}
     .tree-node:focus-visible .tree-node-halo,.tree-subnode:focus-visible .tree-node-halo{stroke:#fff;stroke-width:4}
-    @media(max-width:640px){.tree-branch-label{font-size:30px;stroke-width:9px}.tree-node text:not(.tree-branch-label):not(.tree-crown-label):not(.tree-crown-sub){font-size:29px}.tree-node .tree-node-hit{r:60px}.tree-subnode .tree-node-hit{r:48px}.tree-crown-label{font-size:72px}.tree-crown-sub{display:none}.tree-sub-label{font-size:16px}}
+    @media(max-width:640px){.tree-branch-label{font-size:38px;stroke-width:9px;letter-spacing:2.5px}.tree-node text:not(.tree-branch-label):not(.tree-crown-label):not(.tree-crown-sub){font-size:29px}.tree-node .tree-node-hit{r:60px}.tree-subnode .tree-node-hit{r:48px}.tree-crown-label{font-size:72px}.tree-crown-sub{display:none}.tree-sub-label{font-size:16px}}
     .tree-node{cursor:pointer;outline:none}
     .tree-node .hit{fill:transparent}
     .tree-node .halo{fill:rgba(102,201,232,.13);stroke:rgba(102,201,232,.7);stroke-width:2}
