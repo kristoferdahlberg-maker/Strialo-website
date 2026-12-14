@@ -184,7 +184,16 @@
       #approach .roadmap-sidebar{height:min(68vh,680px);max-height:min(68vh,680px);overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding-right:14px;align-self:start}
     }
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
-  </style>
+  
+    /* Product cards: give the visual area two-thirds of the card */
+    .venture{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,2fr) minmax(220px,1fr);min-height:660px}
+    .venture-art{height:auto;min-height:0;border-left:0;border-bottom:1px solid var(--line)}
+    .venture-copy{min-height:0;padding:24px 30px;overflow:visible}
+    .venture h3{margin-top:12px}
+    .venture-meta{margin-top:auto;padding-top:12px}
+    .venture-link{margin-top:12px}
+    @media(max-width:640px){.venture{min-height:620px;grid-template-rows:minmax(0,2fr) minmax(230px,1fr)}.venture-copy{padding:22px 24px}}
+</style>
 </head>
 <body>
   <header>
