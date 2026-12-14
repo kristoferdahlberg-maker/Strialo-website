@@ -225,7 +225,22 @@
       #ventures .venture p{font-size:9px;line-height:1.3}
       #ventures .venture-link{font-size:7px}
     }
-</style>
+
+    /* GORIMAX iPhone showcase — three real app screens */
+    #ventures .gorimax-art{display:flex;flex-direction:column;justify-content:center;gap:8px;padding:8px 10px 5px}
+    #ventures .gorimax-phone{position:relative;display:block;flex:1 1 auto;width:auto;height:calc(100% - 23px);max-height:100%;min-height:0;aspect-ratio:.49;padding:7px;border:3px solid #87909b;border-radius:38px;background:linear-gradient(145deg,#394451 0%,#090d13 28%,#252d38 72%,#080b10 100%);box-shadow:0 20px 46px rgba(0,0,0,.58),inset 0 0 0 1px rgba(255,255,255,.19),inset 0 0 0 3px rgba(0,0,0,.7)}
+    #ventures .gorimax-phone:before{display:none}
+    #ventures .gorimax-screen{position:relative;width:100%;height:100%;overflow:hidden;border-radius:29px;background:#0b1115}
+    #ventures .gorimax-phone .gorimax-screenshot{position:absolute;inset:0;display:block;width:100%;height:100%;min-height:0;max-height:none;object-fit:cover;object-position:center;border-radius:0;box-shadow:none;opacity:0;transition:opacity .28s ease}
+    #ventures .gorimax-phone .gorimax-screenshot.is-active{opacity:1}
+    #ventures .gorimax-dynamic-island{position:absolute;z-index:3;top:11px;left:50%;transform:translateX(-50%);width:26%;height:13px;border-radius:12px;background:#020305;box-shadow:0 0 0 1px rgba(255,255,255,.06);pointer-events:none}
+    #ventures .gorimax-screen-controls{display:flex;align-items:center;justify-content:center;gap:9px;height:12px;flex:0 0 12px}
+    #ventures .gorimax-screen-dot{width:6px;height:6px;padding:0;border:0;border-radius:50%;background:rgba(220,235,245,.35);cursor:pointer;transition:all .2s}
+    #ventures .gorimax-screen-dot.is-active{width:19px;border-radius:8px;background:var(--cyan)}
+    #ventures .gorimax-screen-dot:focus-visible{outline:2px solid white;outline-offset:3px}
+    @media(max-width:640px){#ventures .gorimax-art{padding:7px 6px 4px}#ventures .gorimax-phone{height:calc(100% - 22px);border-radius:29px;padding:6px}#ventures .gorimax-screen{border-radius:22px}#ventures .gorimax-dynamic-island{top:9px;height:11px}}
+
+  </style>
 </head>
 <body>
   <header>
@@ -316,7 +331,7 @@
       <div class="wrap">
         <div class="section-top reveal"><div><div class="section-index mono">03 / Ventures</div><h2>Ideas in motion.</h2></div><p class="section-intro">A growing portfolio of digital products designed to solve practical problems and make everyday experiences smarter.</p></div>
         <div class="ventures-grid">
-          <article class="venture reveal"><div class="venture-copy"><span class="tag mono">STRIALO PRODUCT · READY FOR SHIPPING</span><h3>GORIMAX</h3><div class="venture-subtitle">AI Fitness Coach</div><p>An intelligent fitness coach designed to make training more structured, personal and consistent — combining guided workouts, intelligent coaching and useful progress insights in one experience.</p><div class="venture-meta mono">A STRIALO PRODUCT / 001</div><a class="venture-link mono" href="https://rep-rhythm-companion.lovable.app/welcome" target="_blank" rel="noopener noreferrer">Explore GORIMAX <span>↗</span></a></div><div class="venture-art gorimax-art"><div class="gorimax-phone"><img class="gorimax-screenshot" src="https://github.com/user-attachments/assets/b013c95c-38f7-4060-9403-a094a1d9f6a1" alt="GORIMAX AI Fitness Coach displayed on a smartphone" loading="lazy" decoding="async"></div></div></article>
+          <article class="venture reveal"><div class="venture-copy"><span class="tag mono">STRIALO PRODUCT · READY FOR SHIPPING</span><h3>GORIMAX</h3><div class="venture-subtitle">AI Fitness Coach</div><p>An intelligent fitness coach designed to make training more structured, personal and consistent — combining guided workouts, intelligent coaching and useful progress insights in one experience.</p><div class="venture-meta mono">A STRIALO PRODUCT / 001</div><a class="venture-link mono" href="https://rep-rhythm-companion.lovable.app/welcome" target="_blank" rel="noopener noreferrer">Explore GORIMAX <span>↗</span></a></div><div class="venture-art gorimax-art"><div class="gorimax-phone" aria-label="GORIMAX mobile app preview"><div class="gorimax-screen"><img class="gorimax-screenshot is-active" src="/1%20start%20homescreen.png" alt="GORIMAX home screen" loading="lazy" decoding="async"><img class="gorimax-screenshot" src="/2%20muscle%20groups.png" alt="GORIMAX muscle groups screen" loading="lazy" decoding="async"><img class="gorimax-screenshot" src="/3%20subscription.png" alt="GORIMAX subscription screen" loading="lazy" decoding="async"></div><span class="gorimax-dynamic-island" aria-hidden="true"></span></div><div class="gorimax-screen-controls" role="group" aria-label="Choose GORIMAX app screen"><button type="button" class="gorimax-screen-dot is-active" aria-label="Show home screen" aria-pressed="true" data-screen="0"></button><button type="button" class="gorimax-screen-dot" aria-label="Show muscle groups" aria-pressed="false" data-screen="1"></button><button type="button" class="gorimax-screen-dot" aria-label="Show subscription" aria-pressed="false" data-screen="2"></button></div></div></article>
           <article class="venture reveal"><div class="venture-copy"><span class="tag mono">STRIALO PRODUCT · 002</span><h3>Coming next</h3><div class="venture-subtitle">A new idea in motion</div><p>This space is reserved for the next STRIALO product.</p><div class="venture-meta mono">A STRIALO PRODUCT / 002</div></div><div class="venture-art venture-placeholder"><div><div class="venture-placeholder-mark">02</div><div class="venture-placeholder-note">In the making</div></div></div></article>
           <article class="venture reveal"><div class="venture-copy"><span class="tag mono">STRIALO PRODUCT · 003</span><h3>Coming next</h3><div class="venture-subtitle">A new idea in motion</div><p>This space is reserved for another STRIALO product.</p><div class="venture-meta mono">A STRIALO PRODUCT / 003</div></div><div class="venture-art venture-placeholder"><div><div class="venture-placeholder-mark">03</div><div class="venture-placeholder-note">In the making</div></div></article>
           <article class="venture reveal"><div class="venture-copy"><span class="tag mono">STRIALO PRODUCT · 004</span><h3>Coming next</h3><div class="venture-subtitle">A new idea in motion</div><p>This space is reserved for another STRIALO product.</p><div class="venture-meta mono">A STRIALO PRODUCT / 004</div></div><div class="venture-art venture-placeholder"><div><div class="venture-placeholder-mark">04</div><div class="venture-placeholder-note">In the making</div></div></div></article>
@@ -346,6 +361,15 @@
   <footer><div class="wrap footer-inner"><a class="footer-brand" href="#top">STRIA<span>LO</span></a><div>© <span id="year"></span> STRIALO. All rights reserved.</div><div class="footer-right"><span class="mono">Products & Services</span><a href="#top">Back to top ↑</a></div></div></footer>
   <script>
     document.getElementById("year").textContent=new Date().getFullYear();
+
+    const gorimaxScreens=[...document.querySelectorAll(".gorimax-phone .gorimax-screenshot")];
+    const gorimaxDots=[...document.querySelectorAll(".gorimax-screen-dot")];
+    gorimaxDots.forEach(dot=>dot.addEventListener("click",()=>{
+      const index=Number(dot.dataset.screen);
+      gorimaxScreens.forEach((screen,i)=>screen.classList.toggle("is-active",i===index));
+      gorimaxDots.forEach((button,i)=>{const active=i===index;button.classList.toggle("is-active",active);button.setAttribute("aria-pressed",String(active));});
+    }));
+
     const areas={
       crown:{label:"The outcome",title:"Working Digital Solution",summary:"Whichever route the work takes, it ends in the same place: a solution that works for the people it was built for. The crown is reached through the branches, often more than once.",items:[["Tested","Checked on real devices and in the browser, with problems investigated rather than assumed away."],["Refined","Improved through repeated rounds of feedback, troubleshooting and re-testing."],["Ready for users","Understandable, usable and supported, so real people can start relying on it."]]},
       research:{label:"Branch A",title:"AI & Research",summary:"Discover opportunities and value.",items:[["Research and analysis","Gathering the facts: who has the problem, how it is handled today and what a good outcome looks like."],["Understanding problems","Breaking a vague business need down into concrete questions that can be answered and tested."],["Exploring AI capabilities","Finding out what AI can do reliably for this case, and where fixed rules or human decisions are better."],["Evaluating possible solutions","Comparing options on effort, risk and value instead of committing to the first idea."],["Feasibility and alternatives","Checking that the chosen direction can actually be built and run, while keeping a fallback route open."]]},
