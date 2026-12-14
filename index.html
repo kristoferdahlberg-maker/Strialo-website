@@ -42,7 +42,7 @@
     .button:hover{transform:translateY(-3px);background:#9be4f5}
     .text-link{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#d0d9e7}
     .text-link span{color:var(--cyan);padding-left:7px}
-    .hero-art{height:430px;position:relative;display:grid;place-items:center;isolation:isolate}
+    .hero-art{height:auto;min-height:0;position:relative;display:grid;place-items:center;isolation:isolate}.hero-logo{display:block;width:100%;max-width:620px;height:auto;object-fit:contain}
     .scroll-note{position:absolute;bottom:28px;left:0;color:#8291a8;font-size:9px;display:flex;align-items:center;gap:13px}
     .scroll-note:before{content:"";height:1px;width:40px;background:var(--cyan)}
     section{padding:112px 0;border-top:1px solid var(--line)}
@@ -145,7 +145,7 @@
     .contact-email:hover,.contact-telegram:hover{color:var(--cyan)}
     @media(max-width:900px){.contact-panel{grid-template-columns:1fr;gap:26px;min-height:0}.contact-side{border-left:0;border-top:1px solid rgba(102,201,232,.32);padding:24px 0 0}.contact-actions{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:22px}}
     @media(max-width:640px){.contact-panel{padding:30px 24px}.contact-copy h2{font-size:58px}.contact-copy p{font-size:15px;margin-top:18px}.contact-side{padding-top:18px}.contact-actions{gap:16px}.contact-email,.contact-telegram{font-size:11px}}
-    @media(max-width:640px){.hero-art{height:290px}}
+    @media(max-width:640px){.hero-art{height:auto}.hero-logo{max-width:440px}}
     footer{border-top:1px solid var(--line);padding:26px 0;color:#8291a8;font-size:10px}
     .footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px}
     .footer-brand{font-weight:800;letter-spacing:.2em;color:#f3f6fa}
@@ -154,8 +154,8 @@
     .reveal.visible{opacity:1;transform:translateY(0)}
     @keyframes tree-flow{to{stroke-dashoffset:-32}}
     @media(prefers-reduced-motion:reduce){.tree-vein,.tree-twig{animation:none}}
-    @media(max-width:900px){.hero{grid-template-columns:1fr;min-height:0;padding:76px 0 90px}.hero-art{height:350px}.roadmap-layout{grid-template-columns:1fr;gap:28px}.roadmap-sidebar{border-left:0;border-top:1px solid var(--line);padding:28px 0 0}.services-grid{grid-template-columns:1fr 1fr}}
-    @media(max-width:640px){.tree-node .node-label{font-size:38px;stroke-width:9px;letter-spacing:2.5px}.tree-node text{font-size:29px}.wrap{width:calc(100% - 36px)}header{height:70px}.navlinks{gap:14px}.navlinks a:not(.nav-cta){display:none}.brand{font-size:16px}h1{font-size:clamp(54px,14vw,82px)}.hero{padding:66px 0 78px}.hero-copy{font-size:13px}.hero-art{height:290px}.scroll-note{bottom:18px}section{padding:78px 0}.section-top{display:block;margin-bottom:34px}.section-intro{margin-top:18px}.about-grid,.services-grid{grid-template-columns:1fr}.about-card{min-height:190px;padding:26px}.venture{grid-template-columns:1fr}.venture-copy{padding:28px}.venture-art{min-height:220px;border-left:0;border-top:1px solid var(--line)}.gorimax-screenshot{min-height:0;max-height:none;width:100%;height:auto;max-height:360px}.roadmap-layout{gap:20px}.roadmap-menu button{padding:14px 0}.menu-title{font-size:19px}.roadmap-sidebar{padding-top:22px}.footer-inner{align-items:flex-start;flex-direction:column}.footer-right{flex-wrap:wrap;gap:14px}}
+    @media(max-width:900px){.hero{grid-template-columns:1fr;min-height:0;padding:76px 0 90px}.hero-art{height:auto}.roadmap-layout{grid-template-columns:1fr;gap:28px}.roadmap-sidebar{border-left:0;border-top:1px solid var(--line);padding:28px 0 0}.services-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:640px){.tree-node .node-label{font-size:38px;stroke-width:9px;letter-spacing:2.5px}.tree-node text{font-size:29px}.wrap{width:calc(100% - 36px)}header{height:70px}.navlinks{gap:14px}.navlinks a:not(.nav-cta){display:none}.brand{font-size:16px}h1{font-size:clamp(54px,14vw,82px)}.hero{padding:66px 0 78px}.hero-copy{font-size:13px}.hero-art{height:auto}.scroll-note{bottom:18px}section{padding:78px 0}.section-top{display:block;margin-bottom:34px}.section-intro{margin-top:18px}.about-grid,.services-grid{grid-template-columns:1fr}.about-card{min-height:190px;padding:26px}.venture{grid-template-columns:1fr}.venture-copy{padding:28px}.venture-art{min-height:220px;border-left:0;border-top:1px solid var(--line)}.gorimax-screenshot{min-height:0;max-height:none;width:100%;height:auto;max-height:360px}.roadmap-layout{gap:20px}.roadmap-menu button{padding:14px 0}.menu-title{font-size:19px}.roadmap-sidebar{padding-top:22px}.footer-inner{align-items:flex-start;flex-direction:column}.footer-right{flex-wrap:wrap;gap:14px}}
     /* Desktop roadmap: keep the tree fixed while the detail panel scrolls independently. */
     @media(min-width:901px){
       #approach{padding:64px 0 70px}
@@ -186,7 +186,7 @@
           <p class="hero-copy">We build intelligent products and practical AI solutions that help businesses accelerate, evolve and grow.</p>
           <div class="actions"><a class="button" href="#ventures">Explore our work <span>↘</span></a><a class="text-link" href="#about">Discover STRIALO <span>↗</span></a></div>
         </div>
-        <div class="hero-art reveal"></div>
+        <div class="hero-art reveal"><img class="hero-logo" src="/strialo-logo-v1.webp" alt="STRIALO — luminous tree with blue and orange energy streams"></div>
         <div class="scroll-note mono">Scroll to explore</div>
       </section>
     </div>
