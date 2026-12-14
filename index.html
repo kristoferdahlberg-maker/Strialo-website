@@ -137,14 +137,15 @@
     .contact-copy{align-self:center}
     .contact-copy h2{max-width:780px;color:var(--cyan);font-family:"Instrument Serif",Georgia,serif;font-size:clamp(58px,7vw,88px);font-weight:400;letter-spacing:-.025em;line-height:1;margin:20px 0 0}
     .contact-copy p{max-width:540px;color:var(--text);font-size:clamp(15px,1.35vw,18px);line-height:1.8;margin:26px 0 0}
-    .contact-side{min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;border-left:1px solid rgba(102,201,232,.32);padding-left:clamp(24px,4vw,54px)}
+    .contact-side{min-width:0;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;border-left:1px solid rgba(102,201,232,.32);padding-left:clamp(24px,4vw,54px)}
+    .contact-logo{display:block;width:100%;height:230px;max-height:48%;object-fit:contain;object-position:center;margin:0 auto 28px}
     .contact-actions{display:flex;flex-direction:column;align-items:flex-start;gap:13px;width:100%;margin-top:auto}
     .contact-email,.contact-telegram{display:inline-flex;align-items:center;gap:13px;color:var(--text);font-size:12px;letter-spacing:.02em;user-select:all;transition:color .2s}
     .contact-email svg,.contact-telegram svg{width:23px;height:23px;flex:0 0 auto}
     .contact-email svg{stroke:var(--cyan);fill:none;stroke-width:1.8}
     .contact-telegram svg{fill:#20a9e8}
     .contact-email:hover,.contact-telegram:hover{color:var(--cyan)}
-    @media(max-width:900px){.contact-panel{grid-template-columns:1fr;gap:26px;min-height:0}.contact-side{border-left:0;border-top:1px solid rgba(102,201,232,.32);padding:24px 0 0}.contact-actions{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:22px}}
+    @media(max-width:900px){.contact-panel{grid-template-columns:1fr;gap:26px;min-height:0}.contact-side{border-left:0;border-top:1px solid rgba(102,201,232,.32);padding:24px 0 0}.contact-logo{height:190px;max-height:none;margin:0 auto 22px}.contact-actions{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:22px}}
     @media(max-width:640px){.contact-panel{padding:30px 24px}.contact-copy h2{font-size:58px}.contact-copy p{font-size:15px;margin-top:18px}.contact-side{padding-top:18px}.contact-actions{gap:16px}.contact-email,.contact-telegram{font-size:11px}}
     @media(max-width:640px){.hero-art{height:auto}.hero-logo{max-width:440px}}
     footer{border-top:1px solid var(--line);padding:26px 0;color:#8291a8;font-size:10px}
@@ -273,7 +274,7 @@
     <section class="contact" id="contact">
       <div class="wrap"><div class="contact-panel reveal">
         <div class="contact-copy"><div class="section-index mono">05 / Contact</div><h2>Let’s talk.</h2><p>We build our own digital products and work with ambitious people and businesses on selected projects. Have an idea or a challenge? Let’s talk.</p></div>
-        <div class="contact-side"><div class="contact-actions">
+        <div class="contact-side"><img class="contact-logo" src="/strialo-logo-v1.webp" alt="STRIALO tree emblem"><div class="contact-actions">
           <a class="contact-email" href="mailto:hello@strialo.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="1.5"/><path d="m3.5 6 8.5 7 8.5-7"/></svg><span>hello@strialo.com</span></a>
           <a class="contact-telegram" href="https://t.me/StrialoAI" target="_blank" rel="noopener noreferrer" aria-label="Connect on Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.2 18.3 20c-.2 1.2-.9 1.5-1.9.9l-5.3-3.9-2.6 2.5c-.3.3-.6.6-1.2.6l.4-5.4 9.8-8.9c.4-.4-.1-.6-.6-.2L4.8 13.2l-5.1-1.6c-1.1-.3-1.1-1.1.2-1.6L19.7 2.2c.9-.3 2.1.2 1.8 1z"/></svg><span>Connect on Telegram</span></a>
         </div></div>
