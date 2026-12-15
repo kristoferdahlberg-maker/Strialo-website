@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000">
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#08172a"/><stop offset=".55" stop-color="#0b2037"/><stop offset="1" stop-color="#06101f"/></linearGradient>
+ <linearGradient id="metal" x2=".2" y2="1"><stop stop-color="#e6f4fb"/><stop offset=".18" stop-color="#637f96"/><stop offset=".48" stop-color="#172b40"/><stop offset=".8" stop-color="#9abed0"/><stop offset="1" stop-color="#253b50"/></linearGradient>
+ <linearGradient id="screen" x2="0" y2="1"><stop stop-color="#102c45"/><stop offset="1" stop-color="#071421"/></linearGradient>
+ <linearGradient id="glass" x2="1" y2="1"><stop stop-color="#16415b"/><stop offset="1" stop-color="#0a1c30"/></linearGradient>
+ <linearGradient id="cyan" x2="1" y2="1"><stop stop-color="#9cf4ff"/><stop offset=".45" stop-color="#22c8ee"/><stop offset="1" stop-color="#087cae"/></linearGradient>
+ <filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="13" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="20"/></filter>
+</defs>
+<rect width="1000" height="1000" rx="38" fill="url(#bg)"/>
+<ellipse cx="505" cy="820" rx="390" ry="50" fill="#10bde9" opacity=".23" filter="url(#shadow)"/>
+<path d="M170 300 C240 90 730 70 835 285" fill="none" stroke="#20c8f2" stroke-width="5" opacity=".75" filter="url(#glow)"/>
+<path d="M210 710 C320 900 720 900 850 680" fill="none" stroke="#1dbbe7" stroke-width="3" opacity=".38"/>
+<!-- laptop screen -->
+<path d="M140 250 Q145 220 180 220 H710 Q744 220 750 255 L800 700 Q803 730 770 738 H190 Q160 736 157 707 Z" fill="url(#metal)" stroke="#bce9f8" stroke-width="5"/>
+<path d="M161 258 Q165 238 188 238 H702 Q725 238 730 260 L777 686 Q780 708 758 711 H202 Q181 710 178 688 Z" fill="#030b14"/>
+<path d="M178 270 H728 L770 690 H204 Z" fill="url(#screen)"/>
+<!-- sidebar -->
+<path d="M178 270 H265 L306 690 H204 Z" fill="#0b2033"/>
+<g fill="none" stroke="#9bdff0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity=".9">
+ <path d="M207 312 h34 M207 329 h34"/><path d="M210 382 l17 -16 17 16 v24 h-34z"/>
+ <path d="M213 463 h32 l-16 -18z M213 463 l16 17 16 -17"/>
+ <circle cx="229" cy="554" r="13"/><path d="M229 541 v-22 M229 567 v20 M216 554 h-19 M242 554 h19"/>
+ <path d="M215 628 v-22 M229 628 v-34 M243 628 v-48"/>
+</g>
+<!-- heading -->
+<g font-family="Arial, Helvetica, sans-serif" fill="#f3fbff">
+ <text x="330" y="350" font-size="48" font-weight="700">AI Business Automation</text>
+ <text x="332" y="392" font-size="24" fill="#a9c5d6">Automate  ·  Process  ·  Integrate</text>
+</g>
+<g fill="none" stroke="url(#cyan)" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" filter="url(#glow)">
+ <rect x="325" y="430" width="105" height="105" rx="22" fill="url(#glass)" stroke-width="3"/>
+ <path d="M348 455 h58 v54 h-58z M358 470 h36 M358 484 h36 M358 498 h24"/>
+ <path d="M442 482 h45 m-14 -14 14 14 -14 14" />
+ <rect x="500" y="430" width="105" height="105" rx="22" fill="url(#glass)" stroke-width="3"/>
+ <rect x="532" y="460" width="42" height="42" rx="7"/><path d="M542 450 v-10 M563 450 v-10 M542 512 v10 M563 512 v10 M522 470 h-10 M522 492 h-10 M584 470 h10 M584 492 h10"/>
+ <path d="M615 482 h38 m-14 -14 14 14 -14 14"/>
+ <rect x="665" y="430" width="85" height="105" rx="22" fill="url(#glass)" stroke-width="3"/>
+ <path d="m687 483 17 17 28 -36"/>
+</g>
+<!-- dashboard widgets -->
+<rect x="325" y="560" width="205" height="105" rx="15" fill="url(#glass)" stroke="#1b91ba" stroke-width="2"/>
+<g fill="#20c8ee"><rect x="350" y="625" width="16" height="22" rx="3"/><rect x="378" y="606" width="16" height="41" rx="3"/><rect x="406" y="587" width="16" height="60" rx="3"/><rect x="434" y="574" width="16" height="73" rx="3"/></g>
+<circle cx="490" cy="610" r="32" fill="none" stroke="#12394f" stroke-width="10"/><path d="M490 578 A32 32 0 1 1 461 624" fill="none" stroke="#27d4f3" stroke-width="10"/>
+<text x="490" y="617" text-anchor="middle" fill="#eaffff" font-family="Arial" font-size="19" font-weight="700">87%</text>
+<rect x="548" y="560" width="202" height="105" rx="15" fill="url(#glass)" stroke="#1b91ba" stroke-width="2"/>
+<g stroke="#39d8ef" stroke-width="5" fill="none"><circle cx="572" cy="590" r="9"/><path d="m567 590 4 4 8 -9"/><circle cx="572" cy="617" r="9"/><path d="m567 617 4 4 8 -9"/><circle cx="572" cy="644" r="9"/><path d="m567 644 4 4 8 -9"/></g>
+<g stroke="#8bb8ca" stroke-width="5" stroke-linecap="round"><path d="M594 588 h125 M594 615 h108 M594 642 h120"/></g>
+<!-- laptop base -->
+<path d="M145 738 H780 L862 790 Q875 802 850 812 H132 Q108 805 124 789 Z" fill="url(#metal)" stroke="#a9d8e8" stroke-width="4"/>
+<path d="M410 748 H555 L570 774 H395 Z" fill="#29485d" stroke="#7eaabd" stroke-width="2"/>
+<path d="M130 790 H854" stroke="#e0f7ff" stroke-width="4" opacity=".55"/>
+<!-- callout cards -->
+<g font-family="Arial, Helvetica, sans-serif">
+ <g><rect x="790" y="160" width="180" height="88" rx="18" fill="url(#glass)" stroke="#35cbed" stroke-width="3"/><path d="M817 183 h24 l16 16 v32 h-40z M841 183 v17 h16" fill="none" stroke="#a8efff" stroke-width="4"/><text x="865" y="214" font-size="22" fill="#effcff" font-weight="600">Documents</text></g>
+ <g><rect x="815" y="285" width="165" height="88" rx="18" fill="url(#glass)" stroke="#35cbed" stroke-width="3"/><g stroke="#a8efff" stroke-width="4" fill="none"><circle cx="844" cy="315" r="8"/><circle cx="832" cy="346" r="8"/><circle cx="857" cy="346" r="8"/><path d="M844 323 v9 m-7 7 7 -7 8 7"/></g><text x="871" y="339" font-size="20" fill="#effcff" font-weight="600">Workflows</text></g>
+ <g><rect x="815" y="410" width="165" height="88" rx="18" fill="url(#glass)" stroke="#35cbed" stroke-width="3"/><path d="M833 459 l29 -29 q12 -11 22 0 q10 11 0 22 l-8 8 M963 448 l-29 29 q-12 11 -22 0 q-10 -11 0 -22 l8 -8" fill="none" stroke="#a8efff" stroke-width="5"/><text x="882" y="464" font-size="20" fill="#effcff" font-weight="600">Integrations</text></g>
+ <g><rect x="790" y="535" width="180" height="88" rx="18" fill="url(#glass)" stroke="#35cbed" stroke-width="3"/><g fill="#27ccef"><rect x="815" y="581" width="8" height="20"/><rect x="829" y="568" width="8" height="33"/><rect x="843" y="554" width="8" height="47"/></g><text x="866" y="590" font-size="22" fill="#effcff" font-weight="600">Results</text></g>
+</g>
+<g stroke="#20c8ee" stroke-width="3" opacity=".7" fill="none"><path d="M750 202 C770 202 775 202 790 202"/><path d="M750 475 C790 475 785 330 815 330"/><path d="M750 510 C790 510 785 455 815 455"/><path d="M750 590 C775 590 780 579 790 579"/></g>
+</svg>
