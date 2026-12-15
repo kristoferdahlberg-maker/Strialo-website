@@ -353,7 +353,14 @@
     }
     @media(prefers-reduced-motion:reduce){#ventures .gorimax-device{transition:none}}
 
-  </style>
+  
+    /* Final About product visual override: v2 — keep after base card styles */
+    .about-grid .about-card-product{display:grid;grid-template-columns:minmax(0,1fr) 218px;align-items:center;gap:22px;padding:24px;min-height:288px}
+    .about-grid .about-card-product .about-card-copy{position:relative;z-index:1;min-width:0}
+    .about-grid .about-card-product .about-card-image{display:block;width:218px;height:218px;max-width:100%;object-fit:contain;object-position:center;border-radius:12px;border:1px solid rgba(102,201,232,.28);box-shadow:0 12px 32px rgba(0,0,0,.32),0 0 24px rgba(45,165,207,.12)}
+    @media(max-width:900px){.about-grid .about-card-product{grid-template-columns:minmax(0,1fr) 178px;gap:16px;padding:22px}.about-grid .about-card-product .about-card-image{width:178px;height:178px}}
+    @media(max-width:640px){.about-grid .about-card-product{grid-template-columns:minmax(0,1fr) 150px;gap:12px;padding:20px;min-height:0}.about-grid .about-card-product h3{font-size:19px;margin:18px 0 8px}.about-grid .about-card-product p{font-size:11px;line-height:1.75}.about-grid .about-card-product .about-card-image{width:150px;height:150px;border-radius:9px}}
+</style>
 </head>
 <body>
   <header>
@@ -431,7 +438,7 @@
       <div class="wrap">
         <div class="section-top reveal"><div><div class="section-index mono">02 / About</div><h2>We build. We solve. We improve.</h2></div><p class="section-intro">STRIALO develops its own digital products and builds AI-powered solutions and automation for businesses.</p></div>
         <div class="about-grid">
-          <article class="about-card about-card-product reveal"><div class="about-card-copy"><div class="card-no mono">01 — PRODUCTS</div><h3>Our own products.</h3><p>We develop digital products from concept to launch, focusing on practical applications, usability and continuous development.</p></div><img class="about-card-image" src="/images/ai-business-automation.svg" alt="Concept visualization of an AI business automation platform connecting documents, workflows, integrations and results" loading="lazy" decoding="async"></article>
+          <article class="about-card about-card-product reveal"><div class="about-card-copy"><div class="card-no mono">01 — PRODUCTS</div><h3>Our own products.</h3><p>We develop digital products from concept to launch, focusing on practical applications, usability and continuous development.</p></div><img class="about-card-image" src="/images/ai-business-automation.svg?v=2" alt="Concept visualization of an AI business automation platform connecting documents, workflows, integrations and results" loading="lazy" decoding="async"></article>
           <article class="about-card reveal"><div class="card-no mono">02 — SERVICES</div><h3>AI &amp; Automation.</h3><p>We help businesses identify opportunities for AI and automation, then design and build solutions that improve existing processes and operations.</p></article>
         </div>
         <div class="detail-principle reveal">
