@@ -88,7 +88,7 @@
       const screen=new THREE.Mesh(new THREE.PlaneGeometry(1.49,3.23),new THREE.MeshBasicMaterial({map:texture}));
       screen.position.set(0,0,.126);phone.add(screen);
     },undefined,()=>{});
-    const island=new THREE.Mesh(new THREE.RoundedBoxGeometry(.48,.075,.012,4,.035),new THREE.MeshBasicMaterial({color:0x020407}));island.position.set(0,1.58,.13);phone.add(island);
+    const island=new THREE.Mesh(new RoundedBoxGeometry(.48,.075,.012,4,.035),new THREE.MeshBasicMaterial({color:0x020407}));island.position.set(0,1.58,.13);phone.add(island);
     const sideButton=new THREE.Mesh(new THREE.BoxGeometry(.035,.48,.07),metal);sideButton.position.set(.875,.62,0);phone.add(sideButton);
 
     const halo=new THREE.Mesh(new THREE.CircleGeometry(4.5,96),new THREE.MeshBasicMaterial({color:0x0b78a5,transparent:true,opacity:.09,side:THREE.DoubleSide}));halo.rotation.x=-Math.PI/2;halo.position.y=-.105;scene.add(halo);
