@@ -43,7 +43,7 @@
     try{
       renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'low-power'});
     }catch(e){error.style.display='grid';throw e;}
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
     renderer.setSize(window.innerWidth,window.innerHeight);
     renderer.outputColorSpace=THREE.SRGBColorSpace;
     renderer.toneMapping=THREE.ACESFilmicToneMapping;
@@ -84,9 +84,65 @@
     const loader=new THREE.TextureLoader();
     loader.load('/1%20start%20homescreen.png',texture=>{
       texture.colorSpace=THREE.SRGBColorSpace;
-      texture.anisotropy=renderer.capabilities.getMaxAnisotropy();
-      const screen=new THREE.Mesh(new THREE.PlaneGeometry(1.49,3.23),new THREE.MeshBasicMaterial({map:texture}));
-      screen.position.set(0,0,.126);phone.add(screen);
+      texture.anisotropy=Math.min(renderer.capabilities.getMaxAnisotropy(),16);
+      texture.generateMipmaps=true;
+      texture.minFilter=THREE.LinearMipmapLinearFilter;
+      texture.magFilter=THREE.LinearFilter;
+      texture.needsUpdate=true;
+
+      // Keep the real app screenshot crisp and unaffected by cinematic tone mapping.
+      const screen=new THREE.Mesh(
+        new THREE.PlaneGeometry(1.49,3.23),
+        new THREE.MeshBasicMaterial({map:texture,toneMapped:false})
+      );
+      screen.position.set(0,0,.126);
+      phone.add(screen);
+
+      // A restrained glass layer adds premium reflections without obscuring the UI.
+      const glass=new THREE.Mesh(
+        new THREE.PlaneGeometry(1.49,3.23),
+        new THREE.MeshPhysicalMaterial({
+          color:0xffffff,
+          metalness:0,
+          roughness:.09,
+          clearcoat:1,
+          clearcoatRoughness:.035,
+          transparent:true,
+          opacity:.075,
+          depthWrite:false
+        })
+      );
+      glass.position.set(0,0,.132);
+      glass.renderOrder=2;
+      phone.add(glass);
+
+      // Soft diagonal studio highlight, kept subtle so every label remains readable.
+      const sheenCanvas=document.createElement('canvas');
+      sheenCanvas.width=256;sheenCanvas.height=512;
+      const ctx=sheenCanvas.getContext('2d');
+      const sheen=ctx.createLinearGradient(0,0,256,512);
+      sheen.addColorStop(0,'rgba(255,255,255,0)');
+      sheen.addColorStop(.38,'rgba(255,255,255,0)');
+      sheen.addColorStop(.49,'rgba(220,247,255,0.16)');
+      sheen.addColorStop(.55,'rgba(255,255,255,0.035)');
+      sheen.addColorStop(.72,'rgba(255,255,255,0)');
+      sheen.addColorStop(1,'rgba(255,255,255,0)');
+      ctx.fillStyle=sheen;ctx.fillRect(0,0,256,512);
+      const sheenTexture=new THREE.CanvasTexture(sheenCanvas);
+      sheenTexture.colorSpace=THREE.SRGBColorSpace;
+      const sheenLayer=new THREE.Mesh(
+        new THREE.PlaneGeometry(1.49,3.23),
+        new THREE.MeshBasicMaterial({
+          map:sheenTexture,
+          transparent:true,
+          blending:THREE.ScreenBlending,
+          depthWrite:false,
+          toneMapped:false
+        })
+      );
+      sheenLayer.position.set(0,0,.134);
+      sheenLayer.renderOrder=3;
+      phone.add(sheenLayer);
     },undefined,()=>{});
     const island=new THREE.Mesh(new RoundedBoxGeometry(.48,.075,.012,4,.035),new THREE.MeshBasicMaterial({color:0x020407}));island.position.set(0,1.58,.13);phone.add(island);
     const sideButton=new THREE.Mesh(new THREE.BoxGeometry(.035,.48,.07),metal);sideButton.position.set(.875,.62,0);phone.add(sideButton);
@@ -111,7 +167,7 @@
     window.addEventListener('resize',()=>{
       camera.aspect=window.innerWidth/window.innerHeight;camera.updateProjectionMatrix();
       renderer.setSize(window.innerWidth,window.innerHeight);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
     });
   </script>
 </body>
