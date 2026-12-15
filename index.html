@@ -61,6 +61,22 @@
     .about-card h3,.service-card h3{font-size:22px;letter-spacing:-.04em;margin:32px 0 10px}
     .about-card p,.service-card p{color:var(--muted);font-size:12px;line-height:1.9;max-width:440px;margin:0}
     .venture{display:grid;grid-template-columns:1.08fr .92fr;min-height:320px;border:1px solid var(--line);background:linear-gradient(120deg,#1d2940,#151f34)}
+    /* Ideas in motion: four equal product spaces */
+    .ventures-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch}
+    .venture{display:flex;flex-direction:column;min-width:0;min-height:0;height:100%;background:linear-gradient(145deg,#1d2940,#151f34)}
+    .venture-copy{order:2;padding:30px;display:flex;flex-direction:column;align-items:flex-start;flex:1}
+    .venture-art{order:1;border-left:0;border-bottom:1px solid var(--line);min-height:270px;height:270px}
+    .gorimax-art{padding:18px;background:radial-gradient(ellipse at 50% 50%,rgba(102,201,232,.16),transparent 70%),linear-gradient(145deg,#101923,#0b1118)}
+    .gorimax-phone{position:relative;display:grid;place-items:center;width:176px;height:238px;padding:8px;border:2px solid rgba(220,237,248,.72);border-radius:27px;background:linear-gradient(145deg,#202a38,#080d14);box-shadow:0 18px 48px rgba(0,0,0,.42),inset 0 0 0 1px rgba(255,255,255,.08)}
+    .gorimax-phone:before{content:"";position:absolute;top:7px;left:50%;transform:translateX(-50%);width:43px;height:5px;border-radius:8px;background:#080d14;z-index:2}
+    .gorimax-phone .gorimax-screenshot{width:100%;height:100%;min-height:0;max-height:none;object-fit:cover;border-radius:18px;box-shadow:none;background:#101923}
+    .venture-meta{margin-top:auto;padding-top:20px}
+    .venture-link{margin-top:16px}
+    .venture-placeholder{display:grid;place-items:center;background:radial-gradient(ellipse at center,rgba(102,201,232,.11),transparent 62%),linear-gradient(145deg,#172238,#101827)}
+    .venture-placeholder-mark{width:72px;height:72px;border:1px solid rgba(102,201,232,.38);border-radius:50%;display:grid;place-items:center;color:var(--cyan);font:400 36px "Instrument Serif",Georgia,serif}
+    .venture-placeholder-note{margin-top:14px;color:#91a2ba;font:9px "DM Mono",monospace;letter-spacing:.14em;text-transform:uppercase}
+    @media(max-width:640px){.ventures-grid{grid-template-columns:1fr;gap:14px}.venture-art{height:250px;min-height:250px}.venture-copy{padding:26px}.gorimax-phone{height:220px;width:164px}}
+
     .venture-copy{padding:42px}
     .tag{display:inline-block;padding:7px 10px;border:1px solid rgba(102,201,232,.42);color:var(--cyan);font-size:9px}
     .venture h3{font-size:clamp(34px,4vw,48px);letter-spacing:-.06em;margin:24px 0 2px}.venture-subtitle{color:var(--cyan);font-size:14px;font-weight:600;letter-spacing:.02em;margin-bottom:12px}.venture-link{display:inline-flex;gap:12px;align-items:center;color:var(--cyan);font-size:9px;margin-top:22px;letter-spacing:.14em}.venture-link span{font-size:15px}
@@ -168,6 +184,117 @@
       #approach .roadmap-sidebar{height:min(68vh,680px);max-height:min(68vh,680px);overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding-right:14px;align-self:start}
     }
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+  
+    /* Product cards: give the visual area two-thirds of the card */
+    .venture{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,2fr) minmax(220px,1fr);min-height:660px}
+    .venture-art{height:auto;min-height:0;border-left:0;border-bottom:1px solid var(--line)}
+    .venture-copy{min-height:0;padding:24px 30px;overflow:visible}
+    .venture h3{margin-top:12px}
+    .venture-meta{margin-top:auto;padding-top:12px}
+    .venture-link{margin-top:12px}
+    @media(max-width:640px){.venture{min-height:620px;grid-template-rows:minmax(0,2fr) minmax(230px,1fr)}.venture-copy{padding:22px 24px}}
+
+    /* Ideas in motion — measured product layout */
+    #ventures{padding-top:25mm}
+    #ventures .section-top{margin:0 0 0;align-items:start}
+    #ventures .section-top h2{font-size:15mm;line-height:1;margin:0}
+    #ventures .section-intro{display:none}
+    #ventures .ventures-grid{margin-top:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+    #ventures .venture{height:17cm;min-height:17cm;max-height:17cm;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:66% 34%;overflow:hidden}
+    #ventures .venture-art{height:auto;min-height:0;max-height:none;border:0;border-bottom:1px solid var(--line);padding:10px}
+    #ventures .gorimax-phone{height:calc(100% - 8px);max-height:100%;width:auto;aspect-ratio:0.72}
+    #ventures .gorimax-phone .gorimax-screenshot{min-height:0;max-height:100%;height:100%;width:100%;object-fit:cover}
+    #ventures .venture-copy{min-height:0;height:100%;padding:12px 18px;overflow:hidden;gap:2px}
+    #ventures .venture-copy .tag{font-size:7px;padding:4px 6px}
+    #ventures .venture h3{font-size:clamp(22px,2.2vw,30px);line-height:1;margin:5px 0 0}
+    #ventures .venture-subtitle{font-size:11px;margin:0}
+    #ventures .venture p{font-size:10px;line-height:1.35;margin:3px 0;max-width:none}
+    #ventures .venture-meta{font-size:7px;margin: auto 0 0;padding-top:3px}
+    #ventures .venture-link{font-size:8px;margin:3px 0 0}
+    #ventures .venture-placeholder-mark{width:48px;height:48px;font-size:26px}
+    #ventures .venture-placeholder-note{font-size:7px;margin-top:8px}
+    @media(max-width:640px){
+      #ventures{padding-top:25mm}
+      #ventures .section-top h2{font-size:15mm}
+      #ventures .ventures-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+      #ventures .venture{height:17cm;min-height:17cm;max-height:17cm}
+      #ventures .venture-copy{padding:9px 10px}
+      #ventures .venture-copy .tag{font-size:6px;white-space:normal}
+      #ventures .venture h3{font-size:20px}
+      #ventures .venture-subtitle{font-size:9px}
+      #ventures .venture p{font-size:9px;line-height:1.3}
+      #ventures .venture-link{font-size:7px}
+    }
+
+    /* GORIMAX iPhone showcase — three real app screens */
+    #ventures .gorimax-art{display:flex;flex-direction:column;justify-content:center;gap:8px;padding:8px 10px 5px}
+    #ventures .gorimax-phone{position:relative;display:block;flex:1 1 auto;width:auto;height:calc(100% - 23px);max-height:100%;min-height:0;aspect-ratio:.49;padding:7px;border:3px solid #87909b;border-radius:38px;background:linear-gradient(145deg,#394451 0%,#090d13 28%,#252d38 72%,#080b10 100%);box-shadow:0 20px 46px rgba(0,0,0,.58),inset 0 0 0 1px rgba(255,255,255,.19),inset 0 0 0 3px rgba(0,0,0,.7)}
+    #ventures .gorimax-phone:before{display:none}
+    #ventures .gorimax-screen{position:relative;width:100%;height:100%;overflow:hidden;border-radius:29px;background:#0b1115}
+    #ventures .gorimax-phone .gorimax-screenshot{position:absolute;inset:0;display:block;width:100%;height:100%;min-height:0;max-height:none;object-fit:cover;object-position:center;border-radius:0;box-shadow:none;opacity:0;transition:opacity .28s ease}
+    #ventures .gorimax-phone .gorimax-screenshot.is-active{opacity:1}
+    #ventures .gorimax-dynamic-island{position:absolute;z-index:3;top:11px;left:50%;transform:translateX(-50%);width:26%;height:13px;border-radius:12px;background:#020305;box-shadow:0 0 0 1px rgba(255,255,255,.06);pointer-events:none}
+    #ventures .gorimax-screen-controls{display:flex;align-items:center;justify-content:center;gap:9px;height:12px;flex:0 0 12px}
+    #ventures .gorimax-screen-dot{width:6px;height:6px;padding:0;border:0;border-radius:50%;background:rgba(220,235,245,.35);cursor:pointer;transition:all .2s}
+    #ventures .gorimax-screen-dot.is-active{width:19px;border-radius:8px;background:var(--cyan)}
+    #ventures .gorimax-screen-dot:focus-visible{outline:2px solid white;outline-offset:3px}
+    @media(max-width:640px){#ventures .gorimax-art{padding:7px 6px 4px}#ventures .gorimax-phone{height:calc(100% - 22px);border-radius:29px;padding:6px}#ventures .gorimax-screen{border-radius:22px}#ventures .gorimax-dynamic-island{top:9px;height:11px}}
+
+  
+    /* Premium product presentation refinement */
+    #ventures .gorimax-art{
+      isolation:isolate;
+      overflow:hidden;
+      background:
+        radial-gradient(ellipse at 50% 46%,rgba(38,151,194,.28) 0%,rgba(34,103,151,.14) 30%,transparent 66%),
+        radial-gradient(ellipse at 50% 100%,rgba(26,79,132,.18),transparent 58%),
+        linear-gradient(145deg,#0b1422 0%,#080e18 52%,#0b1420 100%);
+    }
+    #ventures .gorimax-art:before{
+      content:"";position:absolute;z-index:0;left:50%;top:48%;width:min(72%,360px);aspect-ratio:1;
+      transform:translate(-50%,-50%);border-radius:50%;
+      background:rgba(38,168,211,.13);filter:blur(48px);pointer-events:none;
+    }
+    #ventures .gorimax-phone{
+      z-index:1;flex:0 1 auto;height:calc(100% - 24px);width:auto;aspect-ratio:.505;
+      padding:8px;border:3px solid transparent;border-radius:42px;
+      background:
+        linear-gradient(145deg,#080c12,#171f2b 45%,#05080d) padding-box,
+        linear-gradient(132deg,#e0e8ef 0%,#687789 15%,#202a37 34%,#9aa8b8 52%,#303b49 73%,#d1d9e2 100%) border-box;
+      box-shadow:0 28px 58px rgba(0,0,0,.68),0 0 34px rgba(71,184,222,.16),
+        inset 0 0 0 1px rgba(255,255,255,.2),inset 0 0 0 4px rgba(0,0,0,.78);
+      transform:perspective(1100px) rotateY(-6deg) rotateX(1deg) scale(1.045);
+      transform-origin:center center;
+      transition:transform .45s ease,box-shadow .45s ease;
+    }
+    #ventures .gorimax-art:hover .gorimax-phone{
+      transform:perspective(1100px) rotateY(-2deg) rotateX(0) scale(1.065);
+      box-shadow:0 32px 68px rgba(0,0,0,.72),0 0 42px rgba(71,184,222,.22),
+        inset 0 0 0 1px rgba(255,255,255,.22),inset 0 0 0 4px rgba(0,0,0,.78);
+    }
+    #ventures .gorimax-screen{
+      border-radius:31px;
+      box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);
+    }
+    #ventures .gorimax-screen:after{
+      content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;
+      background:linear-gradient(112deg,rgba(255,255,255,.11),transparent 19%,transparent 78%,rgba(255,255,255,.035));
+    }
+    #ventures .gorimax-dynamic-island{
+      top:12px;width:27%;height:14px;border:1px solid rgba(255,255,255,.07);
+      box-shadow:0 1px 5px rgba(0,0,0,.7),inset 0 0 0 1px rgba(0,0,0,.9);
+    }
+    #ventures .gorimax-screen-controls{position:relative;z-index:2;gap:11px;height:16px;flex-basis:16px}
+    #ventures .gorimax-screen-dot{width:8px;height:8px;background:rgba(203,222,238,.42);box-shadow:0 0 0 1px rgba(255,255,255,.08)}
+    #ventures .gorimax-screen-dot.is-active{width:25px;height:8px;background:var(--cyan);box-shadow:0 0 12px rgba(102,201,232,.48)}
+    @media(max-width:640px){
+      #ventures .gorimax-phone{height:calc(100% - 24px);border-radius:32px;padding:6px;transform:perspective(900px) rotateY(-4deg) scale(1.025)}
+      #ventures .gorimax-screen{border-radius:24px}
+      #ventures .gorimax-dynamic-island{top:9px;height:11px}
+      #ventures .gorimax-art:hover .gorimax-phone{transform:perspective(900px) rotateY(-2deg) scale(1.04)}
+    }
+    @media(prefers-reduced-motion:reduce){#ventures .gorimax-phone{transition:none}#ventures .gorimax-phone .gorimax-screenshot{transition:none}}
+
   </style>
 </head>
 <body>
@@ -258,7 +385,12 @@
     <section id="ventures">
       <div class="wrap">
         <div class="section-top reveal"><div><div class="section-index mono">03 / Ventures</div><h2>Ideas in motion.</h2></div><p class="section-intro">A growing portfolio of digital products designed to solve practical problems and make everyday experiences smarter.</p></div>
-        <article class="venture reveal"><div class="venture-copy"><span class="tag mono">STRIALO PRODUCT · READY FOR SHIPPING</span><h3>GORIMAX</h3><div class="venture-subtitle">AI Fitness Coach</div><p>An intelligent fitness coach designed to make training more structured, personal and consistent — combining guided workouts, intelligent coaching and useful progress insights in one experience.</p><div class="venture-meta mono">A STRIALO PRODUCT / 001</div><a class="venture-link mono" href="https://rep-rhythm-companion.lovable.app/welcome" target="_blank" rel="noopener noreferrer">Explore GORIMAX <span>↗</span></a></div><div class="venture-art gorimax-art"><img class="gorimax-screenshot" src="https://github.com/user-attachments/assets/b013c95c-38f7-4060-9403-a094a1d9f6a1" alt="GORIMAX AI Fitness Coach app preview" loading="lazy" decoding="async"></div></article>
+        <div class="ventures-grid">
+          <article class="venture reveal"><div class="venture-copy"><span class="tag mono">STRIALO PRODUCT · READY FOR SHIPPING</span><h3>GORIMAX</h3><div class="venture-subtitle">AI Fitness Coach</div><p>An intelligent fitness coach designed to make training more structured, personal and consistent — combining guided workouts, intelligent coaching and useful progress insights in one experience.</p><div class="venture-meta mono">A STRIALO PRODUCT / 001</div><a class="venture-link mono" href="https://rep-rhythm-companion.lovable.app/welcome" target="_blank" rel="noopener noreferrer">Explore GORIMAX <span>↗</span></a></div><div class="venture-art gorimax-art"><div class="gorimax-phone" aria-label="GORIMAX mobile app preview"><div class="gorimax-screen"><img class="gorimax-screenshot is-active" src="/1%20start%20homescreen.png" alt="GORIMAX home screen" loading="lazy" decoding="async"><img class="gorimax-screenshot" src="/2%20muscle%20groups.png" alt="GORIMAX muscle groups screen" loading="lazy" decoding="async"><img class="gorimax-screenshot" src="/3%20subscription.png" alt="GORIMAX subscription screen" loading="lazy" decoding="async"></div><span class="gorimax-dynamic-island" aria-hidden="true"></span></div><div class="gorimax-screen-controls" role="group" aria-label="Choose GORIMAX app screen"><button type="button" class="gorimax-screen-dot is-active" aria-label="Show home screen" aria-pressed="true" data-screen="0"></button><button type="button" class="gorimax-screen-dot" aria-label="Show muscle groups" aria-pressed="false" data-screen="1"></button><button type="button" class="gorimax-screen-dot" aria-label="Show subscription" aria-pressed="false" data-screen="2"></button></div></div></article>
+          <article class="venture reveal"><div class="venture-copy"><span class="tag mono">STRIALO PRODUCT · 002</span><h3>Coming next</h3><div class="venture-subtitle">A new idea in motion</div><p>This space is reserved for the next STRIALO product.</p><div class="venture-meta mono">A STRIALO PRODUCT / 002</div></div><div class="venture-art venture-placeholder"><div><div class="venture-placeholder-mark">02</div><div class="venture-placeholder-note">In the making</div></div></div></article>
+          <article class="venture reveal"><div class="venture-copy"><span class="tag mono">STRIALO PRODUCT · 003</span><h3>Coming next</h3><div class="venture-subtitle">A new idea in motion</div><p>This space is reserved for another STRIALO product.</p><div class="venture-meta mono">A STRIALO PRODUCT / 003</div></div><div class="venture-art venture-placeholder"><div><div class="venture-placeholder-mark">03</div><div class="venture-placeholder-note">In the making</div></div></article>
+          <article class="venture reveal"><div class="venture-copy"><span class="tag mono">STRIALO PRODUCT · 004</span><h3>Coming next</h3><div class="venture-subtitle">A new idea in motion</div><p>This space is reserved for another STRIALO product.</p><div class="venture-meta mono">A STRIALO PRODUCT / 004</div></div><div class="venture-art venture-placeholder"><div><div class="venture-placeholder-mark">04</div><div class="venture-placeholder-note">In the making</div></div></div></article>
+        </div>
       </div>
     </section>
     <section id="services">
@@ -284,6 +416,15 @@
   <footer><div class="wrap footer-inner"><a class="footer-brand" href="#top">STRIA<span>LO</span></a><div>© <span id="year"></span> STRIALO. All rights reserved.</div><div class="footer-right"><span class="mono">Products & Services</span><a href="#top">Back to top ↑</a></div></div></footer>
   <script>
     document.getElementById("year").textContent=new Date().getFullYear();
+
+    const gorimaxScreens=[...document.querySelectorAll(".gorimax-phone .gorimax-screenshot")];
+    const gorimaxDots=[...document.querySelectorAll(".gorimax-screen-dot")];
+    gorimaxDots.forEach(dot=>dot.addEventListener("click",()=>{
+      const index=Number(dot.dataset.screen);
+      gorimaxScreens.forEach((screen,i)=>screen.classList.toggle("is-active",i===index));
+      gorimaxDots.forEach((button,i)=>{const active=i===index;button.classList.toggle("is-active",active);button.setAttribute("aria-pressed",String(active));});
+    }));
+
     const areas={
       crown:{label:"The outcome",title:"Working Digital Solution",summary:"Whichever route the work takes, it ends in the same place: a solution that works for the people it was built for. The crown is reached through the branches, often more than once.",items:[["Tested","Checked on real devices and in the browser, with problems investigated rather than assumed away."],["Refined","Improved through repeated rounds of feedback, troubleshooting and re-testing."],["Ready for users","Understandable, usable and supported, so real people can start relying on it."]]},
       research:{label:"Branch A",title:"AI & Research",summary:"Discover opportunities and value.",items:[["Research and analysis","Gathering the facts: who has the problem, how it is handled today and what a good outcome looks like."],["Understanding problems","Breaking a vague business need down into concrete questions that can be answered and tested."],["Exploring AI capabilities","Finding out what AI can do reliably for this case, and where fixed rules or human decisions are better."],["Evaluating possible solutions","Comparing options on effort, risk and value instead of committing to the first idea."],["Feasibility and alternatives","Checking that the chosen direction can actually be built and run, while keeping a fallback route open."]]},
