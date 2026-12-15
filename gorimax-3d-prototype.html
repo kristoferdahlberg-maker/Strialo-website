@@ -88,12 +88,26 @@
       texture.generateMipmaps=true;
       texture.minFilter=THREE.LinearMipmapLinearFilter;
       texture.magFilter=THREE.LinearFilter;
-      texture.needsUpdate=true;
 
-      // Keep the real app screenshot crisp and unaffected by cinematic tone mapping.
+      // Gently lift the real screenshot's shadows while preserving its original UI and colours.
+      const source=texture.image;
+      const correctedCanvas=document.createElement('canvas');
+      correctedCanvas.width=source.naturalWidth||source.width;
+      correctedCanvas.height=source.naturalHeight||source.height;
+      const correctedContext=correctedCanvas.getContext('2d');
+      correctedContext.filter='brightness(1.18) contrast(1.08) saturate(1.08)';
+      correctedContext.drawImage(source,0,0,correctedCanvas.width,correctedCanvas.height);
+      const correctedTexture=new THREE.CanvasTexture(correctedCanvas);
+      correctedTexture.colorSpace=THREE.SRGBColorSpace;
+      correctedTexture.anisotropy=Math.min(renderer.capabilities.getMaxAnisotropy(),16);
+      correctedTexture.generateMipmaps=true;
+      correctedTexture.minFilter=THREE.LinearMipmapLinearFilter;
+      correctedTexture.magFilter=THREE.LinearFilter;
+
+      // Keep the authentic app screenshot crisp and outside cinematic tone mapping.
       const screen=new THREE.Mesh(
         new THREE.PlaneGeometry(1.49,3.23),
-        new THREE.MeshBasicMaterial({map:texture,toneMapped:false})
+        new THREE.MeshBasicMaterial({map:correctedTexture,toneMapped:false})
       );
       screen.position.set(0,0,.126);
       phone.add(screen);
@@ -104,11 +118,11 @@
         new THREE.MeshPhysicalMaterial({
           color:0xffffff,
           metalness:0,
-          roughness:.09,
+          roughness:.065,
           clearcoat:1,
-          clearcoatRoughness:.035,
+          clearcoatRoughness:.025,
           transparent:true,
-          opacity:.075,
+          opacity:.095,
           depthWrite:false
         })
       );
@@ -116,15 +130,16 @@
       glass.renderOrder=2;
       phone.add(glass);
 
-      // Soft diagonal studio highlight, kept subtle so every label remains readable.
+      // A soft vertical studio reflection creates a cleaner glass highlight.
       const sheenCanvas=document.createElement('canvas');
       sheenCanvas.width=256;sheenCanvas.height=512;
       const ctx=sheenCanvas.getContext('2d');
-      const sheen=ctx.createLinearGradient(0,0,256,512);
+      const sheen=ctx.createLinearGradient(0,0,256,0);
       sheen.addColorStop(0,'rgba(255,255,255,0)');
-      sheen.addColorStop(.38,'rgba(255,255,255,0)');
-      sheen.addColorStop(.49,'rgba(220,247,255,0.16)');
-      sheen.addColorStop(.55,'rgba(255,255,255,0.035)');
+      sheen.addColorStop(.28,'rgba(255,255,255,0)');
+      sheen.addColorStop(.43,'rgba(225,248,255,0.045)');
+      sheen.addColorStop(.49,'rgba(255,255,255,0.14)');
+      sheen.addColorStop(.55,'rgba(210,240,255,0.055)');
       sheen.addColorStop(.72,'rgba(255,255,255,0)');
       sheen.addColorStop(1,'rgba(255,255,255,0)');
       ctx.fillStyle=sheen;ctx.fillRect(0,0,256,512);
