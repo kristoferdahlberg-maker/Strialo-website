@@ -295,6 +295,55 @@
     }
     @media(prefers-reduced-motion:reduce){#ventures .gorimax-phone{transition:none}#ventures .gorimax-phone .gorimax-screenshot{transition:none}}
 
+  
+    /* GORIMAX: three authentic app screens presented side-by-side */
+    #ventures .gorimax-art{
+      height:340px;min-height:340px;padding:18px 22px 22px;
+      display:flex;flex-direction:row;align-items:center;justify-content:center;gap:clamp(10px,2.2vw,22px);
+      border-bottom:1px solid var(--line);border-left:0;overflow:hidden;isolation:isolate;
+      background:
+        radial-gradient(ellipse at 50% 88%,rgba(35,166,213,.25),transparent 55%),
+        radial-gradient(ellipse at 50% 38%,rgba(43,100,153,.18),transparent 68%),
+        linear-gradient(145deg,#101b2c 0%,#0a1321 54%,#101b2b 100%);
+    }
+    #ventures .gorimax-art:before{
+      content:"";position:absolute;z-index:-1;left:50%;bottom:8%;width:78%;height:28%;
+      transform:translateX(-50%);background:rgba(31,157,206,.22);filter:blur(42px);pointer-events:none;
+    }
+    #ventures .gorimax-device{
+      position:relative;z-index:1;flex:0 1 29%;width:29%;max-width:154px;min-width:0;
+      aspect-ratio:0.462;height:auto;max-height:304px;padding:5px;
+      border:2px solid transparent;border-radius:25px;
+      background:
+        linear-gradient(145deg,#080c12,#151e2a 48%,#05080d) padding-box,
+        linear-gradient(132deg,#e3edf5 0%,#728194 18%,#263343 42%,#c0ccd8 58%,#344253 78%,#dce5ed 100%) border-box;
+      box-shadow:0 22px 38px rgba(0,0,0,.58),0 0 22px rgba(71,184,222,.13),
+        inset 0 0 0 1px rgba(255,255,255,.16),inset 0 0 0 3px rgba(0,0,0,.78);
+      overflow:hidden;transform:translateY(-2px);
+    }
+    #ventures .gorimax-device:nth-child(2){transform:translateY(-8px)}
+    #ventures .gorimax-device:after{
+      content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+      background:linear-gradient(112deg,rgba(255,255,255,.13),transparent 17%,transparent 80%,rgba(255,255,255,.035));
+    }
+    #ventures .gorimax-device img{
+      display:block;width:100%;height:100%;object-fit:cover;object-position:center;
+      border-radius:19px;background:#0b1115;
+    }
+    @media(max-width:900px){
+      #ventures .gorimax-art{height:310px;min-height:310px;padding:14px 12px 18px;gap:12px}
+      #ventures .gorimax-device{flex-basis:30%;width:30%;max-height:280px;border-radius:22px;padding:4px}
+      #ventures .gorimax-device img{border-radius:17px}
+    }
+    @media(max-width:640px){
+      #ventures .venture:first-child{grid-column:1/-1}
+      #ventures .venture:first-child .gorimax-art{height:245px;min-height:245px;padding:12px 18px 15px;gap:clamp(9px,3vw,16px)}
+      #ventures .venture:first-child .gorimax-device{flex-basis:29%;width:29%;max-width:124px;max-height:220px;border-radius:19px;padding:4px}
+      #ventures .venture:first-child .gorimax-device:nth-child(2){transform:translateY(-5px)}
+      #ventures .venture:first-child .gorimax-device img{border-radius:14px}
+    }
+    @media(prefers-reduced-motion:reduce){#ventures .gorimax-device{transition:none}}
+
   </style>
 </head>
 <body>
@@ -386,7 +435,7 @@
       <div class="wrap">
         <div class="section-top reveal"><div><div class="section-index mono">03 / Ventures</div><h2>Ideas in motion.</h2></div><p class="section-intro">A growing portfolio of digital products designed to solve practical problems and make everyday experiences smarter.</p></div>
         <div class="ventures-grid">
-          <article class="venture reveal"><div class="venture-copy"><span class="tag mono">STRIALO PRODUCT · READY FOR SHIPPING</span><h3>GORIMAX</h3><div class="venture-subtitle">AI Fitness Coach</div><p>An intelligent fitness coach designed to make training more structured, personal and consistent — combining guided workouts, intelligent coaching and useful progress insights in one experience.</p><div class="venture-meta mono">A STRIALO PRODUCT / 001</div><a class="venture-link mono" href="https://rep-rhythm-companion.lovable.app/welcome" target="_blank" rel="noopener noreferrer">Explore GORIMAX <span>↗</span></a></div><div class="venture-art gorimax-art"><div class="gorimax-phone" aria-label="GORIMAX mobile app preview"><div class="gorimax-screen"><img class="gorimax-screenshot is-active" src="/1%20start%20homescreen.png" alt="GORIMAX home screen" loading="lazy" decoding="async"><img class="gorimax-screenshot" src="/2%20muscle%20groups.png" alt="GORIMAX muscle groups screen" loading="lazy" decoding="async"><img class="gorimax-screenshot" src="/3%20subscription.png" alt="GORIMAX subscription screen" loading="lazy" decoding="async"></div><span class="gorimax-dynamic-island" aria-hidden="true"></span></div><div class="gorimax-screen-controls" role="group" aria-label="Choose GORIMAX app screen"><button type="button" class="gorimax-screen-dot is-active" aria-label="Show home screen" aria-pressed="true" data-screen="0"></button><button type="button" class="gorimax-screen-dot" aria-label="Show muscle groups" aria-pressed="false" data-screen="1"></button><button type="button" class="gorimax-screen-dot" aria-label="Show subscription" aria-pressed="false" data-screen="2"></button></div></div></article>
+          <article class="venture reveal"><div class="venture-copy"><span class="tag mono">STRIALO PRODUCT · READY FOR SHIPPING</span><h3>GORIMAX</h3><div class="venture-subtitle">AI Fitness Coach</div><p>An intelligent fitness coach designed to make training more structured, personal and consistent — combining guided workouts, intelligent coaching and useful progress insights in one experience.</p><div class="venture-meta mono">A STRIALO PRODUCT / 001</div><a class="venture-link mono" href="https://rep-rhythm-companion.lovable.app/welcome" target="_blank" rel="noopener noreferrer">Explore GORIMAX <span>↗</span></a></div><div class="venture-art gorimax-art" role="group" aria-label="GORIMAX app screens: Home, Training and Premium"><div class="gorimax-device"><img src="/1%20start%20homescreen.png" alt="GORIMAX Home screen" loading="lazy" decoding="async"></div><div class="gorimax-device"><img src="/2%20muscle%20groups.png" alt="GORIMAX Training screen showing muscle groups" loading="lazy" decoding="async"></div><div class="gorimax-device"><img src="/3%20subscription.png" alt="GORIMAX Premium subscription screen" loading="lazy" decoding="async"></div></div></article>
           <article class="venture reveal"><div class="venture-copy"><span class="tag mono">STRIALO PRODUCT · 002</span><h3>Coming next</h3><div class="venture-subtitle">A new idea in motion</div><p>This space is reserved for the next STRIALO product.</p><div class="venture-meta mono">A STRIALO PRODUCT / 002</div></div><div class="venture-art venture-placeholder"><div><div class="venture-placeholder-mark">02</div><div class="venture-placeholder-note">In the making</div></div></div></article>
           <article class="venture reveal"><div class="venture-copy"><span class="tag mono">STRIALO PRODUCT · 003</span><h3>Coming next</h3><div class="venture-subtitle">A new idea in motion</div><p>This space is reserved for another STRIALO product.</p><div class="venture-meta mono">A STRIALO PRODUCT / 003</div></div><div class="venture-art venture-placeholder"><div><div class="venture-placeholder-mark">03</div><div class="venture-placeholder-note">In the making</div></div></article>
           <article class="venture reveal"><div class="venture-copy"><span class="tag mono">STRIALO PRODUCT · 004</span><h3>Coming next</h3><div class="venture-subtitle">A new idea in motion</div><p>This space is reserved for another STRIALO product.</p><div class="venture-meta mono">A STRIALO PRODUCT / 004</div></div><div class="venture-art venture-placeholder"><div><div class="venture-placeholder-mark">04</div><div class="venture-placeholder-note">In the making</div></div></div></article>
@@ -417,13 +466,7 @@
   <script>
     document.getElementById("year").textContent=new Date().getFullYear();
 
-    const gorimaxScreens=[...document.querySelectorAll(".gorimax-phone .gorimax-screenshot")];
-    const gorimaxDots=[...document.querySelectorAll(".gorimax-screen-dot")];
-    gorimaxDots.forEach(dot=>dot.addEventListener("click",()=>{
-      const index=Number(dot.dataset.screen);
-      gorimaxScreens.forEach((screen,i)=>screen.classList.toggle("is-active",i===index));
-      gorimaxDots.forEach((button,i)=>{const active=i===index;button.classList.toggle("is-active",active);button.setAttribute("aria-pressed",String(active));});
-    }));
+
 
     const areas={
       crown:{label:"The outcome",title:"Working Digital Solution",summary:"Whichever route the work takes, it ends in the same place: a solution that works for the people it was built for. The crown is reached through the branches, often more than once.",items:[["Tested","Checked on real devices and in the browser, with problems investigated rather than assumed away."],["Refined","Improved through repeated rounds of feedback, troubleshooting and re-testing."],["Ready for users","Understandable, usable and supported, so real people can start relying on it."]]},
