@@ -53,8 +53,8 @@
     const scene=new THREE.Scene();
     scene.fog=new THREE.FogExp2(0x071321,.045);
     const camera=new THREE.PerspectiveCamera(34,window.innerWidth/window.innerHeight,.1,80);
-    camera.position.set(0,3.8,10.8);
-    camera.lookAt(0,.35,0);
+    camera.position.set(0,4.8,12.2);
+    camera.lookAt(0,1.05,0);
 
     scene.add(new THREE.HemisphereLight(0xb9eaff,0x101725,2.1));
     const key=new THREE.DirectionalLight(0xe7f7ff,3.2);key.position.set(-4,7,5);scene.add(key);
@@ -77,7 +77,7 @@
     const innerEdge=new THREE.Mesh(new THREE.TorusGeometry(3.12,.012,8,144),new THREE.MeshStandardMaterial({color:0x5c8297,metalness:.9,roughness:.22}));innerEdge.rotation.x=Math.PI/2;innerEdge.position.y=.383;platform.add(innerEdge);
     const underGlow=new THREE.Mesh(new THREE.TorusGeometry(3.43,.055,10,144),new THREE.MeshBasicMaterial({color:0x08bce9,transparent:true,opacity:.75}));underGlow.rotation.x=Math.PI/2;underGlow.position.y=.035;platform.add(underGlow);
 
-    const phone=new THREE.Group();phone.position.set(0,.48,.12);phone.rotation.x=-.045;phone.rotation.y=-.12;platform.add(phone);
+    const phone=new THREE.Group();phone.position.set(0,2.2,.12);phone.rotation.x=-.045;phone.rotation.y=-.12;platform.add(phone);
     const bodyMat=new THREE.MeshPhysicalMaterial({color:0x101923,metalness:.82,roughness:.22,clearcoat:1,clearcoatRoughness:.12});
     const shell=new THREE.Mesh(new RoundedBoxGeometry(1.72,3.55,.18,8,.12),bodyMat);phone.add(shell);
     const bezel=new THREE.Mesh(new RoundedBoxGeometry(1.61,3.43,.035,8,.1),new THREE.MeshStandardMaterial({color:0x03070c,metalness:.25,roughness:.22}));bezel.position.z=.103;phone.add(bezel);
@@ -104,7 +104,7 @@
     function animate(){
       requestAnimationFrame(animate);
       const t=clock.getElapsedTime();
-      if(!dragging&&!reduceMotion){rig.rotation.y+=.0018+velocity;velocity*=.94;phone.position.y=.48+Math.sin(t*.8)*.025;phone.rotation.y=-.12+Math.sin(t*.35)*.025;}
+      if(!dragging&&!reduceMotion){rig.rotation.y+=.0018+velocity;velocity*=.94;phone.position.y=2.2+Math.sin(t*.8)*.025;phone.rotation.y=-.12+Math.sin(t*.35)*.025;}
       renderer.render(scene,camera);
     }
     animate();
