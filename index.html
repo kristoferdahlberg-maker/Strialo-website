@@ -450,8 +450,8 @@
       .roadmap-intro{margin-bottom:24px}
       .roadmap-layout{grid-template-columns:minmax(0,1fr);gap:20px}
       .tree-column{min-width:0}
-      .tree-stage{width:100%;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:8px 0 12px;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:rgba(102,201,232,.45) transparent}
-      .tree-stage .tree-overlay{display:block;width:560px;max-width:none;height:auto}
+      .tree-stage{display:flex;align-items:center;justify-content:center;width:100%;max-width:100%;min-width:0;overflow:hidden;padding:8px 0 12px}
+      .tree-stage .tree-overlay{display:block;flex:0 1 100%;width:100%;max-width:440px;height:auto;margin-inline:auto;object-fit:contain}
       .tree-hint{font-size:8px;line-height:1.6}
       .roadmap-sidebar{border:0;border-top:1px solid var(--line);padding:22px 0 0}
       .roadmap-menu{display:grid;grid-template-columns:1fr;gap:0}
