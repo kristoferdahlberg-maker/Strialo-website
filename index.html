@@ -55,6 +55,15 @@
     .detail-principle h3{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(26px,3.15vw,40px);line-height:1.12;letter-spacing:0;margin:0;max-width:none;font-weight:400;color:var(--cyan)}
     .detail-principle p{margin:18px 0 0;color:var(--text);font-size:18px;line-height:1.7}
     @media(max-width:640px){.detail-principle{margin-top:38px;padding-top:26px}.detail-principle h3{font-size:clamp(29px,7.4vw,36px);line-height:1.08}.detail-principle p{font-size:15px;margin-top:14px}}
+
+    /* About / Products: compact AI business automation concept visual */
+    .about-card-product{display:grid;grid-template-columns:minmax(0,1fr) 180px;align-items:center;gap:22px;padding:24px;min-height:250px}
+    .about-card-product .about-card-copy{position:relative;z-index:1;min-width:0}
+    .about-card-product h3{margin:22px 0 9px}
+    .about-card-product p{max-width:390px}
+    .about-card-image{display:block;width:180px;height:180px;object-fit:cover;object-position:center;border-radius:12px;border:1px solid rgba(102,201,232,.28);box-shadow:0 12px 32px rgba(0,0,0,.32),0 0 24px rgba(45,165,207,.12)}
+    @media(max-width:900px){.about-card-product{grid-template-columns:minmax(0,1fr) 140px;gap:16px;padding:22px}.about-card-image{width:140px;height:140px}}
+    @media(max-width:640px){.about-card-product{grid-template-columns:minmax(0,1fr) 112px;gap:12px;padding:20px;min-height:0}.about-card-product h3{font-size:19px;margin:18px 0 8px}.about-card-product p{font-size:11px;line-height:1.75}.about-card-image{width:112px;height:112px;border-radius:9px}}
     .about-card,.service-card{position:relative;overflow:hidden;padding:32px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(35,47,72,.86),rgba(22,31,51,.88));min-height:225px}
     .about-card:after,.service-card:after{content:"";position:absolute;width:170px;height:170px;border:1px solid rgba(102,201,232,.14);border-radius:50%;right:-75px;bottom:-100px;box-shadow:0 0 0 24px rgba(102,201,232,.035),0 0 0 52px rgba(82,105,232,.025);pointer-events:none}
     .card-no{font-size:10px;color:var(--cyan)}
@@ -422,7 +431,7 @@
       <div class="wrap">
         <div class="section-top reveal"><div><div class="section-index mono">02 / About</div><h2>We build. We solve. We improve.</h2></div><p class="section-intro">STRIALO develops its own digital products and builds AI-powered solutions and automation for businesses.</p></div>
         <div class="about-grid">
-          <article class="about-card reveal"><div class="card-no mono">01 — PRODUCTS</div><h3>Our own products.</h3><p>We develop digital products from concept to launch, focusing on practical applications, usability and continuous development.</p></article>
+          <article class="about-card about-card-product reveal"><div class="about-card-copy"><div class="card-no mono">01 — PRODUCTS</div><h3>Our own products.</h3><p>We develop digital products from concept to launch, focusing on practical applications, usability and continuous development.</p></div><img class="about-card-image" src="/images/ai-business-automation.webp" alt="Concept visualization of an AI business automation platform connecting documents, workflows, integrations and results" loading="lazy" decoding="async"></article>
           <article class="about-card reveal"><div class="card-no mono">02 — SERVICES</div><h3>AI &amp; Automation.</h3><p>We help businesses identify opportunities for AI and automation, then design and build solutions that improve existing processes and operations.</p></article>
         </div>
         <div class="detail-principle reveal">
