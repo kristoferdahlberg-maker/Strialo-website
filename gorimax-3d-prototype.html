@@ -311,6 +311,7 @@
     });
 
     renderer.domElement.addEventListener('pointerdown',e=>{
+      if(activeFocus!=='all')setFocus('all');
       drag=true;lastX=e.clientX;lastY=e.clientY;dragVelocity=0;
       renderer.domElement.setPointerCapture(e.pointerId);
     });
@@ -360,7 +361,6 @@
       camera.aspect=innerWidth/innerHeight;positionCamera();
       renderer.setSize(innerWidth,innerHeight);setPixelRatio();
     });
-    document.addEventListener('visibilitychange',()=>{if(document.hidden)renderer.setAnimationLoop(null);else renderer.setAnimationLoop(animate)});
   </script>
 </body>
 </html>
