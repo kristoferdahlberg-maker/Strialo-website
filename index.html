@@ -366,13 +366,137 @@
       .about-grid .about-card-client{grid-template-columns:minmax(0,1fr) 256px}
       .about-grid .about-card-client .about-card-image{width:256px;height:218px;max-width:100%;object-fit:contain}
     }
-</style>
+
+    /* Mobile-first refinement — isolated from desktop layouts */
+    .mobile-nav-toggle{display:none}
+    @media(max-width:760px){
+      html{scroll-padding-top:78px}
+      body{overflow-x:clip}
+      header{height:68px}
+      header .nav{position:relative}
+      .mobile-nav-toggle{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:44px;height:44px;padding:0;border:1px solid var(--line-strong);border-radius:8px;background:rgba(20,29,48,.92);color:var(--text);cursor:pointer}
+      .mobile-nav-toggle span{display:block;width:18px;height:2px;border-radius:2px;background:var(--cyan);transition:transform .2s,opacity .2s}
+      .mobile-nav-toggle[aria-expanded="true"] span:first-child{transform:translateY(7px) rotate(45deg)}
+      .mobile-nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+      .mobile-nav-toggle[aria-expanded="true"] span:last-child{transform:translateY(-7px) rotate(-45deg)}
+      .navlinks{display:none;position:absolute;top:calc(100% + 10px);left:0;right:0;z-index:30;flex-direction:column;align-items:stretch;gap:0;padding:10px 16px;border:1px solid var(--line-strong);border-radius:12px;background:rgba(12,19,33,.98);box-shadow:0 18px 45px rgba(0,0,0,.42);backdrop-filter:blur(18px)}
+      .navlinks.is-open{display:flex}
+      .navlinks a,.navlinks a:not(.nav-cta){display:block;padding:13px 2px;border-bottom:1px solid var(--line);font-size:12px}
+      .navlinks .nav-cta{margin-top:10px;padding:13px 14px;text-align:center;border:1px solid rgba(102,201,232,.5)}
+    }
+    @media(max-width:640px){
+      .wrap{width:calc(100% - 36px)}
+      section{padding:66px 0}
+      .hero{display:grid;grid-template-columns:1fr;gap:20px;min-height:0;padding:58px 0 64px}
+      .eyebrow{font-size:9px;letter-spacing:.12em;margin-bottom:18px}
+      h1{font-size:clamp(52px,13.8vw,76px);line-height:.98;letter-spacing:-.075em}
+      .hero-copy{max-width:38ch;font-size:14px;line-height:1.8;margin:20px 0 24px}
+      .actions{gap:16px}
+      .button{padding:14px 15px;font-size:9px}
+      .text-link{font-size:9px}
+      .hero-art{min-height:0;height:auto;margin:2px auto 0;width:100%;max-width:420px}
+      .hero-logo{display:block;width:100%;height:auto;max-width:100%;max-height:300px;object-fit:contain}
+      .scroll-note{bottom:12px;font-size:8px}
+      .section-top{display:block;margin-bottom:28px}
+      .section-index,.section-top .section-index{font-size:9px}
+      h2{font-size:clamp(35px,9vw,48px);line-height:1.04;letter-spacing:-.06em;margin-top:10px}
+      .section-intro{font-size:13px;line-height:1.8;margin-top:14px}
+      .about-grid{grid-template-columns:1fr;gap:14px}
+      .about-card,.service-card{min-height:0;padding:22px}
+      .about-grid .about-card-product,.about-grid .about-card-client{
+        display:flex;flex-direction:column;align-items:stretch;gap:0;padding:14px
+      }
+      .about-grid .about-card-product .about-card-image,.about-grid .about-card-client .about-card-image{
+        order:0;width:100%;height:auto;max-width:none;aspect-ratio:16/9;object-fit:contain;
+        border-radius:9px;margin:0 0 16px;background:rgba(3,14,29,.28)
+      }
+      .about-card-copy{order:1}
+      .about-card-product h3,.about-card-client h3{font-size:21px;margin:12px 0 8px}
+      .about-card-product p,.about-card-client p{font-size:12px;line-height:1.75;max-width:none}
+      .detail-principle{margin-top:34px;padding-top:24px}
+      .detail-principle h3{font-size:clamp(29px,7.8vw,36px);line-height:1.08}
+      .detail-principle p{font-size:14px;line-height:1.75}
+      #ventures{padding-top:66px}
+      #ventures .section-top{margin-bottom:24px}
+      #ventures .section-top h2{font-size:clamp(38px,10vw,52px);line-height:1.02}
+      #ventures .ventures-grid{grid-template-columns:1fr;gap:14px;margin-top:0}
+      #ventures .venture,#ventures .venture:first-child{
+        grid-column:auto;display:grid;grid-template-columns:1fr;grid-template-rows:auto auto;
+        width:100%;height:auto;min-height:0;max-height:none;overflow:hidden
+      }
+      #ventures .venture-art,#ventures .venture:first-child .gorimax-art{
+        height:clamp(210px,62vw,260px);min-height:0;max-height:none;padding:14px 16px;
+        border:0;border-bottom:1px solid var(--line)
+      }
+      #ventures .venture-copy{height:auto;min-height:0;padding:20px 20px 22px;gap:6px;overflow:visible}
+      #ventures .venture-copy .tag{font-size:7px;line-height:1.5;padding:5px 7px;white-space:normal}
+      #ventures .venture h3{font-size:30px;line-height:1.05;margin:8px 0 0}
+      #ventures .venture-subtitle{font-size:12px;margin:0}
+      #ventures .venture p{font-size:12px;line-height:1.75;margin:7px 0;max-width:none}
+      #ventures .venture-meta{font-size:8px;margin:12px 0 0;padding-top:0}
+      #ventures .venture-link{font-size:9px;margin:10px 0 0}
+      #ventures .venture-placeholder-mark{width:58px;height:58px;font-size:30px}
+      #ventures .venture-placeholder-note{font-size:8px}
+      #ventures .gorimax-device{
+        flex:0 1 29%;width:29%;max-width:118px;max-height:220px;min-width:0;
+        height:auto;aspect-ratio:.462;padding:4px;border-radius:19px
+      }
+      #ventures .gorimax-device img{border-radius:14px}
+      #ventures .gorimax-device:nth-child(2){transform:translateY(-5px)}
+      .services-grid{grid-template-columns:1fr;gap:12px}
+      .service-card{padding:22px;min-height:0}
+      .service-card h3{font-size:21px;margin:22px 0 8px}
+      .service-card p{font-size:12px;line-height:1.75}
+      .roadmap-intro{margin-bottom:24px}
+      .roadmap-layout{grid-template-columns:minmax(0,1fr);gap:20px}
+      .tree-column{min-width:0}
+      .tree-stage{width:100%;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:8px 0 12px;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:rgba(102,201,232,.45) transparent}
+      .tree-stage .tree-overlay{display:block;width:560px;max-width:none;height:auto}
+      .tree-hint{font-size:8px;line-height:1.6}
+      .roadmap-sidebar{border:0;border-top:1px solid var(--line);padding:22px 0 0}
+      .roadmap-menu{display:grid;grid-template-columns:1fr;gap:0}
+      .roadmap-menu button{grid-template-columns:24px minmax(0,1fr) 18px;gap:10px;padding:12px 0}
+      .menu-title{font-size:19px}
+      .menu-summary{font-size:10px}
+      .roadmap-detail{padding-top:20px}
+      .roadmap-detail h3{font-size:30px}
+      .roadmap-detail>p{font-size:12px}
+      .detail-item{padding:13px 0;font-size:11px}
+      .detail-copy{font-size:11px}
+      .contact{padding-bottom:72px}
+      .contact-panel{grid-template-columns:1fr;gap:22px;min-height:0;padding:26px 22px}
+      .contact-copy h2{font-size:clamp(48px,13vw,64px);line-height:1;margin:14px 0 0}
+      .contact-copy p{font-size:14px;line-height:1.75;margin:16px 0 0}
+      .contact-side{align-items:flex-start;gap:18px;border-left:0;border-top:1px solid rgba(102,201,232,.32);padding:20px 0 0}
+      .contact-logo{width:100%;max-width:260px;height:auto;min-height:0;max-height:170px;object-fit:contain;margin:0}
+      .contact-actions{width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+      .contact-email,.contact-telegram{font-size:12px;gap:10px}
+      footer{padding:22px 0 calc(22px + env(safe-area-inset-bottom));font-size:9px}
+      .footer-inner{align-items:flex-start;flex-direction:column;gap:12px}
+      .footer-right{display:flex;flex-wrap:wrap;gap:12px}
+      .reveal{transform:translateY(10px)}
+    }
+    @media(max-width:380px){
+      .wrap{width:calc(100% - 30px)}
+      .hero{padding-top:48px}
+      .actions{align-items:flex-start;flex-direction:column;gap:13px}
+      #ventures .venture-copy{padding:18px}
+      .contact-panel{padding:23px 18px}
+      .roadmap-menu button{gap:8px}
+    }
+    @media(prefers-reduced-motion:reduce){
+      .mobile-nav-toggle span{transition:none}
+      .tree-stage{scroll-behavior:auto}
+    }
+
+  </style>
 </head>
 <body>
   <header>
     <div class="wrap nav">
       <a class="brand" href="#top" aria-label="STRIALO home">STRIA<span>LO</span></a>
-      <nav class="navlinks" aria-label="Main navigation">
+      <button class="mobile-nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span><span></span></button>
+      <nav class="navlinks" id="primary-navigation" aria-label="Main navigation">
         <a href="#approach">Approach</a><a href="#about">About</a><a href="#ventures">Ventures</a><a href="#services">Services</a><a class="nav-cta" href="#contact">Get in touch ↗</a>
       </nav>
     </div>
@@ -487,6 +611,26 @@
   <footer><div class="wrap footer-inner"><a class="footer-brand" href="#top">STRIA<span>LO</span></a><div>© <span id="year"></span> STRIALO. All rights reserved.</div><div class="footer-right"><span class="mono">Products & Services</span><a href="#top">Back to top ↑</a></div></div></footer>
   <script>
     document.getElementById("year").textContent=new Date().getFullYear();
+
+    const mobileNavToggle=document.querySelector(".mobile-nav-toggle");
+    const primaryNavigation=document.getElementById("primary-navigation");
+    if(mobileNavToggle&&primaryNavigation){
+      const closeMobileNavigation=()=>{
+        mobileNavToggle.setAttribute("aria-expanded","false");
+        mobileNavToggle.setAttribute("aria-label","Open navigation");
+        primaryNavigation.classList.remove("is-open");
+      };
+      mobileNavToggle.addEventListener("click",()=>{
+        const isOpen=mobileNavToggle.getAttribute("aria-expanded")==="true";
+        mobileNavToggle.setAttribute("aria-expanded",String(!isOpen));
+        mobileNavToggle.setAttribute("aria-label",isOpen?"Open navigation":"Close navigation");
+        primaryNavigation.classList.toggle("is-open",!isOpen);
+      });
+      primaryNavigation.querySelectorAll("a").forEach(link=>link.addEventListener("click",closeMobileNavigation));
+      document.addEventListener("keydown",event=>{if(event.key==="Escape")closeMobileNavigation()});
+      window.addEventListener("resize",()=>{if(window.innerWidth>760)closeMobileNavigation()});
+    }
+
 
 
 
