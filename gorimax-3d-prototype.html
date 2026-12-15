@@ -36,6 +36,7 @@
   <script type="module">
     import * as THREE from 'three';
     import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
     const host=document.querySelector('#stage');
     const error=document.querySelector('#error');
@@ -51,6 +52,9 @@
     host.appendChild(renderer.domElement);
 
     const scene=new THREE.Scene();
+    const pmrem=new THREE.PMREMGenerator(renderer);
+    const studioEnvironment=pmrem.fromScene(new RoomEnvironment(),0.04).texture;
+    scene.environment=studioEnvironment;
     scene.fog=new THREE.FogExp2(0x071321,.045);
     const camera=new THREE.PerspectiveCamera(34,window.innerWidth/window.innerHeight,.1,80);
     camera.position.set(0,4.8,12.2);
@@ -78,9 +82,15 @@
     const underGlow=new THREE.Mesh(new THREE.TorusGeometry(3.43,.055,10,144),new THREE.MeshBasicMaterial({color:0x08bce9,transparent:true,opacity:.75}));underGlow.rotation.x=Math.PI/2;underGlow.position.y=.035;platform.add(underGlow);
 
     const phone=new THREE.Group();phone.position.set(0,2.2,.12);phone.rotation.x=-.045;phone.rotation.y=-.12;platform.add(phone);
-    const bodyMat=new THREE.MeshPhysicalMaterial({color:0x101923,metalness:.82,roughness:.22,clearcoat:1,clearcoatRoughness:.12});
-    const shell=new THREE.Mesh(new RoundedBoxGeometry(1.72,3.55,.18,8,.12),bodyMat);phone.add(shell);
-    const bezel=new THREE.Mesh(new RoundedBoxGeometry(1.61,3.43,.035,8,.1),new THREE.MeshStandardMaterial({color:0x03070c,metalness:.25,roughness:.22}));bezel.position.z=.103;phone.add(bezel);
+    // Layered handset with a polished titanium perimeter and deep graphite body.
+    const titanium=new THREE.MeshPhysicalMaterial({color:0x8798a8,metalness:1,roughness:.2,envMapIntensity:1.55,clearcoat:1,clearcoatRoughness:.12});
+    const graphite=new THREE.MeshPhysicalMaterial({color:0x080d14,metalness:.62,roughness:.2,envMapIntensity:1.2,clearcoat:1,clearcoatRoughness:.09});
+    const frame=new THREE.Mesh(new RoundedBoxGeometry(1.76,3.59,.205,12,.14),titanium);phone.add(frame);
+    const shell=new THREE.Mesh(new RoundedBoxGeometry(1.724,3.554,.19,12,.135),graphite);phone.add(shell);
+    const bezel=new THREE.Mesh(new RoundedBoxGeometry(1.626,3.456,.028,12,.115),new THREE.MeshPhysicalMaterial({color:0x010307,metalness:.18,roughness:.12,clearcoat:1,clearcoatRoughness:.04}));
+    bezel.position.z=.103;phone.add(bezel);
+    const railMat=new THREE.MeshPhysicalMaterial({color:0xb8c8d5,metalness:1,roughness:.16,envMapIntensity:1.8});
+    for(const x of [-.868,.868]){const rail=new THREE.Mesh(new RoundedBoxGeometry(.018,3.34,.035,4,.015),railMat);rail.position.set(x,0,.005);phone.add(rail);}
     const loader=new THREE.TextureLoader();
     loader.load('/1%20start%20homescreen.png',texture=>{
       texture.colorSpace=THREE.SRGBColorSpace;
@@ -145,7 +155,10 @@
       phone.add(sheenLayer);
     },undefined,()=>{});
     const island=new THREE.Mesh(new RoundedBoxGeometry(.48,.075,.012,4,.035),new THREE.MeshBasicMaterial({color:0x020407}));island.position.set(0,1.58,.13);phone.add(island);
-    const sideButton=new THREE.Mesh(new THREE.BoxGeometry(.035,.48,.07),metal);sideButton.position.set(.875,.62,0);phone.add(sideButton);
+    const buttonMat=new THREE.MeshPhysicalMaterial({color:0x9cabb8,metalness:1,roughness:.2,envMapIntensity:1.6});
+    const sideButton=new THREE.Mesh(new RoundedBoxGeometry(.045,.48,.065,4,.018),buttonMat);sideButton.position.set(.89,.62,0);phone.add(sideButton);
+    const volumeButton=new THREE.Mesh(new RoundedBoxGeometry(.04,.31,.06,4,.015),buttonMat);volumeButton.position.set(-.89,.83,0);phone.add(volumeButton);
+    const actionButton=new THREE.Mesh(new RoundedBoxGeometry(.04,.19,.06,4,.015),buttonMat);actionButton.position.set(-.89,.43,0);phone.add(actionButton);
 
     const halo=new THREE.Mesh(new THREE.CircleGeometry(4.5,96),new THREE.MeshBasicMaterial({color:0x0b78a5,transparent:true,opacity:.09,side:THREE.DoubleSide}));halo.rotation.x=-Math.PI/2;halo.position.y=-.105;scene.add(halo);
     const glow=new THREE.PointLight(0x04bff1,48,9,2);glow.position.set(0,.1,0);scene.add(glow);
