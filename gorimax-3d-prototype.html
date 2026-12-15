@@ -106,8 +106,8 @@
     host.appendChild(renderer.domElement);
 
     const scene=new THREE.Scene();
-    scene.background=new THREE.Color(0x171c30);
-    scene.fog=new THREE.FogExp2(0x171c30,.012);
+    scene.background=new THREE.Color(0x10182b);
+    scene.fog=new THREE.FogExp2(0x10182b,.014);
     const pmrem=new THREE.PMREMGenerator(renderer);
     const env=pmrem.fromScene(new RoomEnvironment(),.04).texture;
     scene.environment=env;
@@ -135,12 +135,12 @@
     const cyanEdge=new THREE.PointLight(0x23d6f5,28,12,2);cyanEdge.position.set(5,1,-1);scene.add(cyanEdge);
     const warmStrip=new THREE.PointLight(0x9dbbd1,16,12,2);warmStrip.position.set(0,6,-6);scene.add(warmStrip);
 
-    const floorMat=new THREE.MeshStandardMaterial({color:0x171c30,roughness:.48,metalness:.18});
+    const floorMat=new THREE.MeshStandardMaterial({color:0x10182b,roughness:.62,metalness:.08});
     const floor=new THREE.Mesh(new THREE.PlaneGeometry(200,200),floorMat);
     floor.rotation.x=-Math.PI/2;floor.position.y=-.17;floor.receiveShadow=true;scene.add(floor);
 
     // A restrained pool of blue studio light beneath the turntable.
-    const floorHalo=new THREE.Mesh(new THREE.CircleGeometry(6.1,128),new THREE.MeshBasicMaterial({color:0x0b4d83,transparent:true,opacity:.13,side:THREE.DoubleSide}));
+    const floorHalo=new THREE.Mesh(new THREE.CircleGeometry(5.2,128),new THREE.MeshBasicMaterial({color:0x0b4d83,transparent:true,opacity:.09,side:THREE.DoubleSide}));
     floorHalo.rotation.x=-Math.PI/2;floorHalo.position.y=-.155;scene.add(floorHalo);
 
     const stageRig=new THREE.Group();scene.add(stageRig);
@@ -168,38 +168,38 @@
       const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=renderer.capabilities.getMaxAnisotropy();return tex;
     }
     const brushed=makeBrushedTexture();
-    const titaniumTop=new THREE.MeshPhysicalMaterial({map:brushed,color:0xb5c4cf,metalness:.94,roughness:.25,envMapIntensity:1.75,clearcoat:.32,clearcoatRoughness:.22});
+    const titaniumTop=new THREE.MeshPhysicalMaterial({map:brushed,color:0x8293a4,metalness:.88,roughness:.34,envMapIntensity:1.35,clearcoat:.16,clearcoatRoughness:.3});
     const darkAlloy=new THREE.MeshPhysicalMaterial({color:0x172b3b,metalness:.92,roughness:.29,envMapIntensity:1.65});
     const brightAlloy=new THREE.MeshPhysicalMaterial({color:0xaebdca,metalness:1,roughness:.19,envMapIntensity:2});
     const cyanMetal=new THREE.MeshStandardMaterial({color:0x72ddf3,metalness:.72,roughness:.22,emissive:0x087ba6,emissiveIntensity:.75});
 
-    const lowerDrum=new THREE.Mesh(new THREE.CylinderGeometry(4.05,4.18,.27,192,1),darkAlloy);
-    lowerDrum.position.y=.12;lowerDrum.castShadow=true;lowerDrum.receiveShadow=true;platform.add(lowerDrum);
-    const lowerLip=new THREE.Mesh(new THREE.CylinderGeometry(4.12,4.12,.075,192,1),brightAlloy);
-    lowerLip.position.y=-.015;platform.add(lowerLip);
-    const mainDeck=new THREE.Mesh(new THREE.CylinderGeometry(4.02,4.02,.16,192,1),titaniumTop);
-    mainDeck.position.y=.315;mainDeck.castShadow=true;mainDeck.receiveShadow=true;platform.add(mainDeck);
-    const insetDeck=new THREE.Mesh(new THREE.CylinderGeometry(3.88,3.88,.018,192,1),new THREE.MeshStandardMaterial({color:0x42596a,metalness:.92,roughness:.31}));
-    insetDeck.position.y=.405;platform.add(insetDeck);
+    const lowerDrum=new THREE.Mesh(new THREE.CylinderGeometry(3.48,3.56,.19,192,1),darkAlloy);
+    lowerDrum.position.y=.105;lowerDrum.castShadow=true;lowerDrum.receiveShadow=true;platform.add(lowerDrum);
+    const lowerLip=new THREE.Mesh(new THREE.CylinderGeometry(3.53,3.53,.045,192,1),brightAlloy);
+    lowerLip.position.y=.005;platform.add(lowerLip);
+    const mainDeck=new THREE.Mesh(new THREE.CylinderGeometry(3.46,3.46,.12,192,1),titaniumTop);
+    mainDeck.position.y=.245;mainDeck.castShadow=true;mainDeck.receiveShadow=true;platform.add(mainDeck);
+    const insetDeck=new THREE.Mesh(new THREE.CylinderGeometry(3.34,3.34,.012,192,1),new THREE.MeshStandardMaterial({color:0x34495d,metalness:.82,roughness:.38}));
+    insetDeck.position.y=.311;platform.add(insetDeck);
     function ring(radius,tube,y,material,segments=192){
       const m=new THREE.Mesh(new THREE.TorusGeometry(radius,tube,10,segments),material);
       m.rotation.x=Math.PI/2;m.position.y=y;platform.add(m);return m;
     }
-    ring(4.105,.027,.235,brightAlloy);
-    ring(4.015,.018,.405,cyanMetal);
-    ring(3.86,.009,.418,brightAlloy);
-    ring(3.98,.012,.07,cyanMetal);
+    ring(3.51,.018,.17,brightAlloy);
+    ring(3.455,.012,.31,cyanMetal);
+    ring(3.32,.006,.319,brightAlloy);
+    ring(3.48,.008,.045,cyanMetal);
     // Fine concentric machining lines, deliberately subtle.
-    for(let i=0;i<5;i++)ring(3.15+i*.13,.0025,.418,new THREE.MeshBasicMaterial({color:0xb6d0df,transparent:true,opacity:.16}));
-    const underGlow=new THREE.Mesh(new THREE.TorusGeometry(4.13,.052,12,192),new THREE.MeshBasicMaterial({color:0x18b9e8,transparent:true,opacity:.68}));
+    for(let i=0;i<3;i++)ring(2.72+i*.14,.0018,.319,new THREE.MeshBasicMaterial({color:0xb6d0df,transparent:true,opacity:.10}));
+    const underGlow=new THREE.Mesh(new THREE.TorusGeometry(3.53,.028,12,192),new THREE.MeshBasicMaterial({color:0x18b9e8,transparent:true,opacity:.42}));
     underGlow.rotation.x=Math.PI/2;underGlow.position.y=.035;platform.add(underGlow);
 
     const phones=[];
-    // Satin aluminum unibody finish, inspired by Apple's current iPhone 18 Pro design.
-    const titaniumFrame=new THREE.MeshPhysicalMaterial({color:0xaab5c2,metalness:.96,roughness:.24,envMapIntensity:1.9,clearcoat:.85,clearcoatRoughness:.16});
-    const graphiteBody=new THREE.MeshPhysicalMaterial({color:0x111923,metalness:.72,roughness:.23,envMapIntensity:1.35,clearcoat:.8,clearcoatRoughness:.13});
+    // Ultra-thin titanium-and-glass silhouette proportioned to Apple's iPhone Air (5.64 mm depth).
+    const titaniumFrame=new THREE.MeshPhysicalMaterial({color:0xc2cbd4,metalness:.94,roughness:.19,envMapIntensity:2.1,clearcoat:.95,clearcoatRoughness:.09});
+    const graphiteBody=new THREE.MeshPhysicalMaterial({color:0x19232f,metalness:.42,roughness:.28,envMapIntensity:1.4,clearcoat:.72,clearcoatRoughness:.12});
     const blackGlass=new THREE.MeshPhysicalMaterial({color:0x02060b,metalness:.24,roughness:.11,clearcoat:1,clearcoatRoughness:.045});
-    const buttonMetal=new THREE.MeshPhysicalMaterial({color:0xb7c5cf,metalness:1,roughness:.18,envMapIntensity:1.9});
+    const buttonMetal=new THREE.MeshPhysicalMaterial({color:0xc8d3dc,metalness:1,roughness:.14,envMapIntensity:2.1});
     const lensGlass=new THREE.MeshPhysicalMaterial({color:0x102536,metalness:.38,roughness:.08,clearcoat:1,clearcoatRoughness:.025});
     const screenGlass=new THREE.MeshPhysicalMaterial({color:0xffffff,metalness:0,roughness:.055,clearcoat:1,clearcoatRoughness:.02,transparent:true,opacity:.055,depthWrite:false});
 
@@ -208,28 +208,28 @@
       mesh.position.set(x,y,z);mesh.castShadow=true;mesh.receiveShadow=true;parent.add(mesh);return mesh;
     }
     function makePhone(label,imagePath,angle){
-      const root=new THREE.Group();const radius=2.28;root.position.set(Math.sin(angle)*radius,.49+1.48,Math.cos(angle)*radius);root.rotation.y=angle;platform.add(root);
+      const root=new THREE.Group();const radius=1.98;root.position.set(Math.sin(angle)*radius,.39+1.48,Math.cos(angle)*radius);root.rotation.y=angle;root.scale.setScalar(1.10);platform.add(root);
       // Graphite core and the independently machined titanium perimeter.
-      roundedBox(1.43,2.96,.19,.16,titaniumFrame,root);
-      roundedBox(1.392,2.925,.185,.145,graphiteBody,root,0,0,.004);
-      roundedBox(1.335,2.855,.018,.125,blackGlass,root,0,0,.105);
+      roundedBox(1.43,2.96,.108,.13,titaniumFrame,root);
+      roundedBox(1.392,2.925,.102,.12,graphiteBody,root,0,0,.002);
+      roundedBox(1.335,2.855,.012,.12,blackGlass,root,0,0,.059);
       // Rear panel, camera island and three individual lens assemblies.
-      roundedBox(1.335,2.855,.016,.125,graphiteBody,root,0,0,-.105);
-      roundedBox(.57,.72,.065,.13,blackGlass,root,-.365,1.045,-.15);
-      for(const [lx,ly] of [[-.49,1.22],[-.25,1.10],[-.49,.98]]){
-        const lens= new THREE.Mesh(new THREE.CylinderGeometry(.071,.071,.025,40),buttonMetal);
-        lens.rotation.x=Math.PI/2;lens.position.set(lx,ly,-.184);root.add(lens);
-        const optic=new THREE.Mesh(new THREE.CylinderGeometry(.052,.052,.012,40),lensGlass);
-        optic.rotation.x=Math.PI/2;optic.position.set(lx,ly,-.202);root.add(optic);
+      roundedBox(1.335,2.855,.012,.12,graphiteBody,root,0,0,-.059);
+      roundedBox(1.08,.56,.035,.16,blackGlass,root,0,1.12,-.082);
+      for(const [lx,ly] of [[-.34,1.14]]){
+        const lens= new THREE.Mesh(new THREE.CylinderGeometry(.112,.112,.018,48),buttonMetal);
+        lens.rotation.x=Math.PI/2;lens.position.set(lx,ly,-.105);root.add(lens);
+        const optic=new THREE.Mesh(new THREE.CylinderGeometry(.091,.091,.009,48),lensGlass);
+        optic.rotation.x=Math.PI/2;optic.position.set(lx,ly,-.119);root.add(optic);
         const glint=new THREE.Mesh(new THREE.CircleGeometry(.014,24),new THREE.MeshBasicMaterial({color:0x9ce8ff}));
-        glint.position.set(lx-.012,ly+.012,-.21);root.add(glint);
+        glint.position.set(lx-.022,ly+.025,-.126);root.add(glint);
       }
       const flash=new THREE.Mesh(new THREE.CircleGeometry(.027,24),new THREE.MeshBasicMaterial({color:0xd9e8df}));
-      flash.position.set(-.22,.91,-.176);root.add(flash);
+      flash.position.set(.35,1.14,-.103);root.add(flash);
 
       // Screen recess, true app screenshot and a very restrained glass coat.
-      const screenW=1.255,screenH=2.57;
-      const screenBase=roundedBox(screenW+.035,screenH+.035,.012,.09,blackGlass,root,0,0,.118);
+      const screenW=1.335,screenH=2.855;
+      const screenBase=roundedBox(screenW+.018,screenH+.018,.009,.085,blackGlass,root,0,0,.064);
       const texture=new THREE.TextureLoader().load(imagePath,()=>{
         loading.classList.add('hidden');
       },undefined,()=>{
@@ -242,22 +242,22 @@
       texture.minFilter=THREE.LinearMipmapLinearFilter;
       texture.magFilter=THREE.LinearFilter;
       const screen=new THREE.Mesh(new THREE.PlaneGeometry(screenW,screenH),new THREE.MeshBasicMaterial({map:texture,toneMapped:false}));
-      screen.position.set(0,0,.128);screen.renderOrder=2;root.add(screen);
+      screen.position.set(0,0,.070);screen.renderOrder=2;root.add(screen);
       const glass=new THREE.Mesh(new THREE.PlaneGeometry(screenW,screenH),screenGlass);
-      glass.position.set(0,0,.131);glass.renderOrder=3;root.add(glass);
+      glass.position.set(0,0,.072);glass.renderOrder=3;root.add(glass);
       // Subtle sensor island above the UI's top edge, kept clear of the actual screenshot content.
-      roundedBox(.34,.075,.014,.036,new THREE.MeshBasicMaterial({color:0x010307}),root,0,1.365,.134);
+      roundedBox(.30,.055,.008,.027,new THREE.MeshBasicMaterial({color:0x010307}),root,0,1.365,.074);
 
       // Machined side rails and individually modelled buttons.
       for(const side of [-1,1]){
-        roundedBox(.018,2.72,.035,.012,buttonMetal,root,side*.714,0,0);
+        roundedBox(.012,2.72,.018,.008,buttonMetal,root,side*.714,0,0);
       }
-      roundedBox(.045,.38,.07,.018,buttonMetal,root,.735,.53,.005);
-      roundedBox(.045,.22,.07,.018,buttonMetal,root,-.735,.72,.005);
-      roundedBox(.045,.22,.07,.018,buttonMetal,root,-.735,.43,.005);
+      roundedBox(.025,.34,.028,.012,buttonMetal,root,.724,.53,0);
+      roundedBox(.025,.19,.028,.012,buttonMetal,root,-.724,.72,0);
+      roundedBox(.025,.19,.028,.012,buttonMetal,root,-.724,.43,0);
       // Antenna breaks on both rails.
       for(const side of [-1,1])for(const yy of [-1.12,1.12]){
-        roundedBox(.022,.035,.198,.008,blackGlass,root,side*.716,yy,0);
+        roundedBox(.014,.028,.108,.006,blackGlass,root,side*.716,yy,0);
       }
       root.userData.label=label;
       root.userData.screenTexture=texture;
@@ -272,7 +272,7 @@
     makePhone('03 · PREMIUM','/3%20subscription.png',Math.PI*4/3);
 
     // Small illuminated floor details create a sense of scale without distracting.
-    const baseHalo=new THREE.Mesh(new THREE.TorusGeometry(4.65,.012,8,192),new THREE.MeshBasicMaterial({color:0x1b8cbd,transparent:true,opacity:.3}));
+    const baseHalo=new THREE.Mesh(new THREE.TorusGeometry(4.05,.008,8,192),new THREE.MeshBasicMaterial({color:0x1b8cbd,transparent:true,opacity:.18}));
     baseHalo.rotation.x=Math.PI/2;baseHalo.position.y=-.145;scene.add(baseHalo);
 
     let spinning=!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -367,7 +367,7 @@
         const current=p.scale.x;
         const next=THREE.MathUtils.lerp(current,target,Math.min(1,dt*3));
         p.scale.setScalar(next);
-        p.position.y=.49+1.48+Math.sin(t*.8+i*.55)*.012;
+        p.position.y=.39+1.48+Math.sin(t*.8+i*.55)*.008;
       });
       renderer.render(scene,camera);
       if(++frames===3)loading.classList.add('hidden');
