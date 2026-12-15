@@ -195,7 +195,8 @@
     underGlow.rotation.x=Math.PI/2;underGlow.position.y=.035;platform.add(underGlow);
 
     const phones=[];
-    const titaniumFrame=new THREE.MeshPhysicalMaterial({color:0x9aaab8,metalness:1,roughness:.19,envMapIntensity:2.1,clearcoat:1,clearcoatRoughness:.13});
+    // Satin aluminum unibody finish, inspired by Apple's current iPhone 18 Pro design.
+    const titaniumFrame=new THREE.MeshPhysicalMaterial({color:0xaab5c2,metalness:.96,roughness:.24,envMapIntensity:1.9,clearcoat:.85,clearcoatRoughness:.16});
     const graphiteBody=new THREE.MeshPhysicalMaterial({color:0x111923,metalness:.72,roughness:.23,envMapIntensity:1.35,clearcoat:.8,clearcoatRoughness:.13});
     const blackGlass=new THREE.MeshPhysicalMaterial({color:0x02060b,metalness:.24,roughness:.11,clearcoat:1,clearcoatRoughness:.045});
     const buttonMetal=new THREE.MeshPhysicalMaterial({color:0xb7c5cf,metalness:1,roughness:.18,envMapIntensity:1.9});
@@ -214,8 +215,8 @@
       roundedBox(1.335,2.855,.018,.125,blackGlass,root,0,0,.105);
       // Rear panel, camera island and three individual lens assemblies.
       roundedBox(1.335,2.855,.016,.125,graphiteBody,root,0,0,-.105);
-      roundedBox(.48,.62,.055,.105,blackGlass,root,-.39,1.06,-.145);
-      for(const [lx,ly] of [[-.49,1.22],[-.29,1.22],[-.39,1.02]]){
+      roundedBox(.57,.72,.065,.13,blackGlass,root,-.365,1.045,-.15);
+      for(const [lx,ly] of [[-.49,1.22],[-.25,1.10],[-.49,.98]]){
         const lens= new THREE.Mesh(new THREE.CylinderGeometry(.071,.071,.025,40),buttonMetal);
         lens.rotation.x=Math.PI/2;lens.position.set(lx,ly,-.184);root.add(lens);
         const optic=new THREE.Mesh(new THREE.CylinderGeometry(.052,.052,.012,40),lensGlass);
@@ -224,7 +225,7 @@
         glint.position.set(lx-.012,ly+.012,-.21);root.add(glint);
       }
       const flash=new THREE.Mesh(new THREE.CircleGeometry(.027,24),new THREE.MeshBasicMaterial({color:0xd9e8df}));
-      flash.position.set(-.25,1.02,-.176);root.add(flash);
+      flash.position.set(-.22,.91,-.176);root.add(flash);
 
       // Screen recess, true app screenshot and a very restrained glass coat.
       const screenW=1.255,screenH=2.57;
