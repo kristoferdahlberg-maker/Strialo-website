@@ -89,25 +89,10 @@
       texture.minFilter=THREE.LinearMipmapLinearFilter;
       texture.magFilter=THREE.LinearFilter;
 
-      // Gently lift the real screenshot's shadows while preserving its original UI and colours.
-      const source=texture.image;
-      const correctedCanvas=document.createElement('canvas');
-      correctedCanvas.width=source.naturalWidth||source.width;
-      correctedCanvas.height=source.naturalHeight||source.height;
-      const correctedContext=correctedCanvas.getContext('2d');
-      correctedContext.filter='brightness(1.18) contrast(1.08) saturate(1.08)';
-      correctedContext.drawImage(source,0,0,correctedCanvas.width,correctedCanvas.height);
-      const correctedTexture=new THREE.CanvasTexture(correctedCanvas);
-      correctedTexture.colorSpace=THREE.SRGBColorSpace;
-      correctedTexture.anisotropy=Math.min(renderer.capabilities.getMaxAnisotropy(),16);
-      correctedTexture.generateMipmaps=true;
-      correctedTexture.minFilter=THREE.LinearMipmapLinearFilter;
-      correctedTexture.magFilter=THREE.LinearFilter;
-
-      // Keep the authentic app screenshot crisp and outside cinematic tone mapping.
+      // Preserve the source screenshot's deep blacks and clean white typography.
       const screen=new THREE.Mesh(
         new THREE.PlaneGeometry(1.49,3.23),
-        new THREE.MeshBasicMaterial({map:correctedTexture,toneMapped:false})
+        new THREE.MeshBasicMaterial({map:texture,toneMapped:false})
       );
       screen.position.set(0,0,.126);
       phone.add(screen);
@@ -122,7 +107,7 @@
           clearcoat:1,
           clearcoatRoughness:.025,
           transparent:true,
-          opacity:.095,
+          opacity:.025,
           depthWrite:false
         })
       );
@@ -137,9 +122,9 @@
       const sheen=ctx.createLinearGradient(0,0,256,0);
       sheen.addColorStop(0,'rgba(255,255,255,0)');
       sheen.addColorStop(.28,'rgba(255,255,255,0)');
-      sheen.addColorStop(.43,'rgba(225,248,255,0.045)');
-      sheen.addColorStop(.49,'rgba(255,255,255,0.14)');
-      sheen.addColorStop(.55,'rgba(210,240,255,0.055)');
+      sheen.addColorStop(.43,'rgba(225,248,255,0.025)');
+      sheen.addColorStop(.49,'rgba(255,255,255,0.075)');
+      sheen.addColorStop(.55,'rgba(210,240,255,0.03)');
       sheen.addColorStop(.72,'rgba(255,255,255,0)');
       sheen.addColorStop(1,'rgba(255,255,255,0)');
       ctx.fillStyle=sheen;ctx.fillRect(0,0,256,512);
