@@ -361,6 +361,11 @@
     .about-grid .about-card-product .about-card-image{display:block;width:218px;height:218px;max-width:100%;object-fit:contain;object-position:center;border-radius:12px;border:1px solid rgba(102,201,232,.28);box-shadow:0 12px 32px rgba(0,0,0,.32),0 0 24px rgba(45,165,207,.12)}
     @media(max-width:900px){.about-grid .about-card-product{grid-template-columns:minmax(0,1fr) 178px;gap:16px;padding:22px}.about-grid .about-card-product .about-card-image{width:178px;height:178px}}
     @media(max-width:640px){.about-grid .about-card-product{grid-template-columns:minmax(0,1fr) 150px;gap:12px;padding:20px;min-height:0}.about-grid .about-card-product h3{font-size:19px;margin:18px 0 8px}.about-grid .about-card-product p{font-size:11px;line-height:1.75}.about-grid .about-card-product .about-card-image{width:150px;height:150px;border-radius:9px}}
+    /* Isolated desktop-only width adjustment for 02 — CLIENT SOLUTIONS; easy to revert */
+    @media(min-width:901px){
+      .about-grid .about-card-client{grid-template-columns:minmax(0,1fr) 256px}
+      .about-grid .about-card-client .about-card-image{width:256px;height:218px;max-width:100%;object-fit:contain}
+    }
 </style>
 </head>
 <body>
