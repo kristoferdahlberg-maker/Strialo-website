@@ -98,9 +98,19 @@
     .rings:after{inset:42px;border-color:rgba(82,105,232,.42)}
     .rings span{font-size:12px;font-weight:800;letter-spacing:.22em;color:var(--cyan)}
     .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-    .service-card{min-height:235px;padding:28px}
-    .service-card h3{margin-top:42px}
+    .service-card{min-height:258px;padding:28px;display:flex;flex-direction:column;transition:transform .25s,border-color .25s,background .25s}
+    .service-card:hover{transform:translateY(-5px);border-color:rgba(102,201,232,.48);background:linear-gradient(145deg,rgba(39,57,85,.96),rgba(22,34,57,.96))}
+    .service-card h3{margin:34px 0 12px}
     .service-card .card-no{font-size:10px}
+    .service-card p{max-width:330px}
+    .service-card .service-outcome{margin-top:auto;padding-top:24px;color:var(--cyan);font-size:10px;line-height:1.6;letter-spacing:.04em}
+    .services-closeout{margin-top:18px;padding:25px 28px;border:1px solid rgba(102,201,232,.3);background:radial-gradient(ellipse at 92% 50%,rgba(82,105,232,.16),transparent 42%),linear-gradient(110deg,rgba(29,41,64,.96),rgba(20,29,49,.96));display:flex;align-items:center;justify-content:space-between;gap:28px}
+    .services-closeout-copy{min-width:0}
+    .services-closeout h3{font-size:clamp(23px,2.7vw,32px);line-height:1.12;letter-spacing:-.045em;margin:0}
+    .services-closeout p{font-size:12px;line-height:1.8;color:var(--muted);margin:8px 0 0;max-width:620px}
+    .services-cta{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:18px;padding:16px 20px;background:var(--cyan);color:#101a2b;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;transition:transform .2s,background .2s}
+    .services-cta:hover{transform:translateY(-3px);background:#9be4f5}
+    .services-cta span{font-size:16px}
     .roadmap-intro{margin-bottom:38px}
     .roadmap-layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(340px,.92fr);gap:46px;align-items:center}
     .tree-stage{position:relative;min-width:0;isolation:isolate;background:transparent;padding:10px 0 14px}
@@ -447,6 +457,10 @@
       .service-card{padding:22px;min-height:0}
       .service-card h3{font-size:21px;margin:22px 0 8px}
       .service-card p{font-size:12px;line-height:1.75}
+      .service-card .service-outcome{padding-top:18px}
+      .services-closeout{align-items:flex-start;flex-direction:column;gap:18px;padding:22px}
+      .services-closeout h3{font-size:25px}
+      .services-cta{width:100%;justify-content:space-between}
       .roadmap-intro{margin-bottom:24px}
       .roadmap-layout{grid-template-columns:minmax(0,1fr);gap:20px}
       .tree-column{min-width:0}
@@ -590,11 +604,15 @@
     </section>
     <section id="services">
       <div class="wrap">
-        <div class="section-top reveal"><div><div class="section-index mono">04 / Services</div><h2>Practical AI.<br><span class="serif">Real business value.</span></h2></div><p class="section-intro">From identifying the right opportunity to delivering a working solution, we focus on outcomes rather than technology for its own sake.</p></div>
+        <div class="section-top reveal"><div><div class="section-index mono">04 / Services</div><h2>Practical AI.<br><span class="serif">Real business value.</span></h2></div><p class="section-intro">You don’t need to know which technology to choose. Tell us what is slowing your business down — we’ll help find the opportunity, shape the right solution and make it work.</p></div>
         <div class="services-grid">
-          <article class="service-card reveal"><div class="card-no mono">01 / AI SOLUTIONS</div><h3>AI-powered workflows</h3><p>Bring intelligence into everyday business processes, reduce repetitive work and make information easier to use.</p></article>
-          <article class="service-card reveal"><div class="card-no mono">02 / AUTOMATION</div><h3>Connected operations</h3><p>Connect tools and systems, streamline handovers and build dependable automations around the way a business works.</p></article>
-          <article class="service-card reveal"><div class="card-no mono">03 / DEVELOPMENT</div><h3>Digital products</h3><p>Turn ideas into useful web applications and focused digital experiences through iterative, AI-assisted development.</p></article>
+          <article class="service-card reveal"><div class="card-no mono">01 / AI SOLUTIONS</div><h3>Make knowledge work harder.</h3><p>Put AI to work where information gets stuck — from documents and research to customer requests and internal knowledge.</p><div class="service-outcome mono">Less searching. Better decisions.</div></article>
+          <article class="service-card reveal"><div class="card-no mono">02 / AUTOMATION</div><h3>Give time back to your team.</h3><p>Connect the tools you already use and remove repetitive handovers, manual admin and processes that slow people down.</p><div class="service-outcome mono">Fewer manual steps. Smoother operations.</div></article>
+          <article class="service-card reveal"><div class="card-no mono">03 / DIGITAL DEVELOPMENT</div><h3>Turn the next idea into reality.</h3><p>Build focused web applications, AI-powered tools and digital products around a real business need — from first concept to launch.</p><div class="service-outcome mono">Clear ideas. Working products.</div></article>
+        </div>
+        <div class="services-closeout reveal">
+          <div class="services-closeout-copy"><h3>Something in your business could work better?</h3><p>Bring us the challenge — even if it’s still taking shape. We’ll explore what’s possible and where to start.</p></div>
+          <a class="services-cta" href="mailto:hello@strialo.com?subject=Let%E2%80%99s%20explore%20an%20opportunity">Let’s talk <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
