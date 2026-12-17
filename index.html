@@ -177,7 +177,9 @@
     .contact-side{min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:24px;border-left:1px solid rgba(102,201,232,.32);padding-left:clamp(24px,4vw,54px)}
     .contact-logo{display:block;flex:0 0 auto;width:100%;max-width:420px;height:auto;min-height:0;max-height:none;object-fit:contain;object-position:center;margin:0 auto}
     .contact-actions{display:flex;flex:0 0 auto;flex-direction:column;align-items:flex-start;gap:13px;width:100%;margin:0}
-    .contact-email,.contact-telegram{display:inline-flex;align-items:center;gap:13px;color:var(--text);font-size:12px;letter-spacing:.02em;user-select:all;transition:color .2s}    .contact-email svg,.contact-telegram svg{width:23px;height:23px;flex:0 0 auto}    .contact-email svg{stroke:var(--cyan);fill:none;stroke-width:1.8}
+    .contact-email,.contact-telegram{display:inline-flex;align-items:center;gap:13px;color:var(--text);font-size:12px;letter-spacing:.02em;user-select:all;transition:color .2s}
+    .contact-email svg,.contact-telegram svg{width:23px;height:23px;flex:0 0 auto}
+    .contact-email svg{stroke:var(--cyan);fill:none;stroke-width:1.8}
     .contact-telegram svg{fill:#20a9e8}
     .contact-email:hover,.contact-telegram:hover{color:var(--cyan)}
     @media(max-width:900px){.contact-panel{grid-template-columns:1fr;gap:26px;min-height:0}.contact-side{border-left:0;border-top:1px solid rgba(102,201,232,.32);padding:24px 0 0}.contact-logo{flex-basis:auto;width:100%;max-width:360px;height:auto;min-height:0;max-height:none;margin:0 auto}.contact-actions{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:22px}}
@@ -355,8 +357,10 @@
       #ventures .gorimax-device img{border-radius:17px}
     }
     @media(max-width:640px){
-      #ventures .venture:first-child{grid-column:1/-1}      #ventures .venture:first-child .gorimax-art{height:245px;min-height:245px;padding:12px 18px 15px;gap:clamp(9px,3vw,16px)}
-      #ventures .venture:first-child .gorimax-device{flex-basis:29%;width:29%;max-width:124px;max-height:220px;border-radius:19px;padding:4px}      #ventures .venture:first-child .gorimax-device:nth-child(2){transform:translateY(-5px)}
+      #ventures .venture:first-child{grid-column:1/-1}
+      #ventures .venture:first-child .gorimax-art{height:245px;min-height:245px;padding:12px 18px 15px;gap:clamp(9px,3vw,16px)}
+      #ventures .venture:first-child .gorimax-device{flex-basis:29%;width:29%;max-width:124px;max-height:220px;border-radius:19px;padding:4px}
+      #ventures .venture:first-child .gorimax-device:nth-child(2){transform:translateY(-5px)}
       #ventures .venture:first-child .gorimax-device img{border-radius:14px}
     }
     @media(prefers-reduced-motion:reduce){#ventures .gorimax-device{transition:none}}
@@ -500,159 +504,24 @@
       .tree-stage{scroll-behavior:auto}
     }
 
-    /* Ideas in Motion — four identical empty product cards (temporary reset) */
-    #ventures .ventures-grid{
-      display:grid;
-      grid-template-columns:repeat(2,minmax(0,1fr));
-      gap:18px;
-      align-items:stretch;
-    }
-    #ventures .venture.venture-empty{
-      display:block;
-      width:100%;
-      height:auto;
-      min-width:0;
-      min-height:0;
-      max-height:none;
-      aspect-ratio:0.82;
-      overflow:hidden;
-      border:1px solid var(--line);
-      background:linear-gradient(145deg,#1d2940,#151f34);
-    }
-    @media(max-width:640px){
-      #ventures .ventures-grid{grid-template-columns:1fr;gap:14px}
-      #ventures .venture.venture-empty{aspect-ratio:0.9}
-    }
-
-    /* Final Ideas in Motion card system: equal geometry, Support Agent 001 */
-    #ventures .ventures-grid{
-      display:grid;
-      grid-template-columns:repeat(2,minmax(0,1fr));
-      gap:18px;
-      align-items:stretch;
-    }
-    #ventures .venture,
-    #ventures .venture.venture-empty,
-    #ventures .venture.venture-support{
-      display:flex;
-      flex-direction:column;
-      width:100%;
-      height:auto;
-      min-width:0;
-      min-height:0;
-      max-height:none;
-      aspect-ratio:0.82;
-      overflow:hidden;
-      border:1px solid var(--line);
-      background:linear-gradient(145deg,#1d2940,#151f34);
-    }
+    /* Ideas in Motion: consistent product cards and Support Agent presentation */
+    #ventures .ventures-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch}
+    #ventures .venture,#ventures .venture.venture-empty,#ventures .venture.venture-support{display:flex;flex-direction:column;width:100%;height:auto;min-width:0;min-height:0;max-height:none;aspect-ratio:0.82;overflow:hidden;border:1px solid var(--line);background:linear-gradient(145deg,#1d2940,#151f34)}
     #ventures .venture.venture-support{padding:0}
-    #ventures .venture.venture-support .venture-support-art{
-      order:0;
-      display:block;
-      position:relative;
-      flex:0 0 56%;
-      width:100%;
-      height:56%;
-      min-height:0;
-      max-height:none;
-      overflow:hidden;
-      padding:0;
-      border:0;
-      border-bottom:1px solid var(--line);
-      background:#081629;
-    }
-    #ventures .venture.venture-support .support-agent-full-image{
-      display:block;
-      width:100%;
-      height:100%;
-      min-height:0;
-      max-height:none;
-      object-fit:cover;
-      object-position:center top;
-      border:0;
-      border-radius:0;
-      box-shadow:none;
-    }
-    #ventures .venture.venture-support .venture-support-copy{
-      order:1;
-      display:flex;
-      flex:1 1 44%;
-      min-height:0;
-      height:auto;
-      padding:clamp(16px,2vw,25px);
-      flex-direction:column;
-      justify-content:space-between;
-      gap:14px;
-      overflow:hidden;
-      background:linear-gradient(145deg,rgba(29,41,64,.98),rgba(15,28,47,.98));
-    }
-    #ventures .support-feature-grid{
-      display:grid;
-      grid-template-columns:repeat(2,minmax(0,1fr));
-      gap:10px 14px;
-      color:#d5e4ef;
-      font-size:clamp(9px,.85vw,12px);
-      line-height:1.35;
-    }
-    #ventures .support-feature-grid span{
-      position:relative;
-      min-width:0;
-      padding-left:13px;
-    }
-    #ventures .support-feature-grid span:before{
-      content:"";
-      position:absolute;
-      left:0;
-      top:.38em;
-      width:6px;
-      height:6px;
-      border:1px solid var(--cyan);
-      border-radius:50%;
-      box-shadow:0 0 8px rgba(102,201,232,.4);
-    }
-    #ventures .support-ready{
-      display:flex;
-      align-items:center;
-      gap:12px;
-      padding:12px 14px;
-      border:1px solid rgba(102,201,232,.42);
-      border-radius:9px;
-      background:linear-gradient(110deg,rgba(20,88,111,.5),rgba(23,48,75,.7));
-      box-shadow:inset 0 0 18px rgba(62,190,218,.08),0 0 20px rgba(36,155,190,.08);
-    }
-    #ventures .support-ready-mark{
-      display:grid;
-      place-items:center;
-      flex:0 0 30px;
-      width:30px;
-      height:30px;
-      border:1px solid rgba(102,201,232,.55);
-      border-radius:50%;
-      color:var(--cyan);
-      font-size:18px;
-    }
-    #ventures .support-ready strong{
-      display:block;
-      color:#8ee8f5;
-      font-size:clamp(10px,1vw,13px);
-      line-height:1.35;
-    }
-    #ventures .support-ready small{
-      display:block;
-      margin-top:3px;
-      color:#d1dce8;
-      font-size:clamp(8px,.75vw,10px);
-      line-height:1.4;
-    }
-    #ventures .venture.venture-empty{
-      background:linear-gradient(145deg,#1d2940,#151f34);
-    }
+    #ventures .venture.venture-support .venture-support-art{order:0;display:block;position:relative;flex:0 0 56%;width:100%;height:56%;min-height:0;max-height:none;overflow:hidden;padding:0;border:0;border-bottom:1px solid var(--line);background:#081629}
+    #ventures .venture.venture-support .support-agent-full-image{display:block;width:100%;height:100%;min-height:0;max-height:none;object-fit:cover;object-position:center top;border:0;border-radius:0;box-shadow:none}
+    #ventures .venture.venture-support .venture-support-copy{order:1;display:flex;flex:1 1 44%;min-height:0;height:auto;padding:clamp(16px,2vw,25px);flex-direction:column;justify-content:space-between;gap:14px;overflow:hidden;background:linear-gradient(145deg,rgba(29,41,64,.98),rgba(15,28,47,.98))}
+    #ventures .support-feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;color:#d5e4ef;font-size:clamp(9px,.85vw,12px);line-height:1.35}
+    #ventures .support-feature-grid span{position:relative;min-width:0;padding-left:13px}
+    #ventures .support-feature-grid span:before{content:"";position:absolute;left:0;top:.38em;width:6px;height:6px;border:1px solid var(--cyan);border-radius:50%;box-shadow:0 0 8px rgba(102,201,232,.4)}
+    #ventures .support-ready{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid rgba(102,201,232,.42);border-radius:9px;background:linear-gradient(110deg,rgba(20,88,111,.5),rgba(23,48,75,.7));box-shadow:inset 0 0 18px rgba(62,190,218,.08),0 0 20px rgba(36,155,190,.08)}
+    #ventures .support-ready-mark{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;border:1px solid rgba(102,201,232,.55);border-radius:50%;color:var(--cyan);font-size:18px}
+    #ventures .support-ready strong{display:block;color:#8ee8f5;font-size:clamp(10px,1vw,13px);line-height:1.35}
+    #ventures .support-ready small{display:block;margin-top:3px;color:#d1dce8;font-size:clamp(8px,.75vw,10px);line-height:1.4}
+    #ventures .venture.venture-empty{background:linear-gradient(145deg,#1d2940,#151f34)}
     @media(max-width:640px){
       #ventures .ventures-grid{grid-template-columns:1fr;gap:14px}
-      #ventures .venture,
-      #ventures .venture.venture-empty,
-      #ventures .venture.venture-support{aspect-ratio:0.82}
+      #ventures .venture,#ventures .venture.venture-empty,#ventures .venture.venture-support{aspect-ratio:0.82}
       #ventures .venture.venture-support .venture-support-copy{padding:18px;gap:12px}
       #ventures .support-feature-grid{font-size:11px;gap:9px 12px}
       #ventures .support-ready{padding:10px 12px}
@@ -671,7 +540,8 @@
         <a href="#approach">Approach</a><a href="#about">About</a><a href="#ventures">Ventures</a><a href="#services">Services</a><a class="nav-cta" href="#contact">Get in touch ↗</a>
       </nav>
     </div>
-  </header>  <main id="top">
+  </header>
+  <main id="top">
     <div class="wrap">
       <section class="hero" style="border:0">
         <div class="hero-content reveal">
@@ -693,6 +563,7 @@
               <svg class="tree-overlay" viewBox="-40 -150 1482 1320" role="group" aria-label="Interactive Living Roadmap tree" xmlns="http://www.w3.org/2000/svg">
 <defs><radialGradient id="tree-edge-fade" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(701 590) scale(790 610)"><stop offset="0" stop-color="#fff"/><stop offset=".78" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient><mask id="tree-edge-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1402" height="1122"><rect width="1402" height="1122" fill="url(#tree-edge-fade)"/></mask></defs>
 <g mask="url(#tree-edge-mask)" pointer-events="none"><image href="assets/living-tree.webp" width="1402" height="1122" preserveAspectRatio="xMidYMid slice"/></g>
+
 <g class="tree-click" data-area="roots"><path class="tree-hit" d="M300 985 C420 910 570 825 692 792 M520 965 C560 900 640 830 692 792 M850 975 C820 920 760 835 692 792 M1115 975 C1000 910 850 825 692 792"/><path class="tree-vein" d="M300 985 C420 910 570 825 692 792 M520 965 C560 900 640 830 692 792 M850 975 C820 920 760 835 692 792 M1115 975 C1000 910 850 825 692 792"/></g>
 <g class="tree-click" data-area="research"><path class="tree-hit" d="M225 447 C360 480 560 520 699 534"/><path class="tree-vein" d="M225 447 C360 480 560 520 699 534"/><path class="tree-twig" d="M225 447 Q158 408 92 412 M225 447 Q188 359 152 315 M225 447 Q258 348 292 328 M225 447 Q286 418 348 432 M225 447 Q215 494 204 540"/></g>
 <g class="tree-click" data-area="design"><path class="tree-hit" d="M478 305 C550 350 630 450 699 534"/><path class="tree-vein" d="M478 305 C550 350 630 450 699 534"/><path class="tree-twig" d="M478 305 Q389 232 300 204 M478 305 Q430 191 382 122 M478 305 Q480 204 482 168 M478 305 Q528 194 578 128 M478 305 Q538 304 598 324"/></g>
