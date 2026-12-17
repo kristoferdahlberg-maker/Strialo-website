@@ -177,8 +177,7 @@
     .contact-side{min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:24px;border-left:1px solid rgba(102,201,232,.32);padding-left:clamp(24px,4vw,54px)}
     .contact-logo{display:block;flex:0 0 auto;width:100%;max-width:420px;height:auto;min-height:0;max-height:none;object-fit:contain;object-position:center;margin:0 auto}
     .contact-actions{display:flex;flex:0 0 auto;flex-direction:column;align-items:flex-start;gap:13px;width:100%;margin:0}
-    .contact-email,.contact-telegram{display:inline-flex;align-items:center;gap:13px;color:var(--text);font-size:12px;letter-spacing:.02em;user-select:all;transition:color .2s}
-    .contact-email svg,.contact-telegram svg{width:23px;height:23px;flex:0 0 auto}
+    .contact-email,.contact-telegram{display:inline-flex;align-items:center;gap:13px;color:var(--text);font-size:12px;letter-spacing:.02em;user-select:all;transition:color .2s}    .contact-email svg,.contact-telegram svg{width:23px;height:23px;flex:0 0 auto}
     .contact-email svg{stroke:var(--cyan);fill:none;stroke-width:1.8}
     .contact-telegram svg{fill:#20a9e8}
     .contact-email:hover,.contact-telegram:hover{color:var(--cyan)}
@@ -357,8 +356,7 @@
       #ventures .gorimax-device img{border-radius:17px}
     }
     @media(max-width:640px){
-      #ventures .venture:first-child{grid-column:1/-1}
-      #ventures .venture:first-child .gorimax-art{height:245px;min-height:245px;padding:12px 18px 15px;gap:clamp(9px,3vw,16px)}
+      #ventures .venture:first-child{grid-column:1/-1}      #ventures .venture:first-child .gorimax-art{height:245px;min-height:245px;padding:12px 18px 15px;gap:clamp(9px,3vw,16px)}
       #ventures .venture:first-child .gorimax-device{flex-basis:29%;width:29%;max-width:124px;max-height:220px;border-radius:19px;padding:4px}
       #ventures .venture:first-child .gorimax-device:nth-child(2){transform:translateY(-5px)}
       #ventures .venture:first-child .gorimax-device img{border-radius:14px}
@@ -504,6 +502,30 @@
       .tree-stage{scroll-behavior:auto}
     }
 
+    /* Ideas in Motion — four identical empty product cards (temporary reset) */
+    #ventures .ventures-grid{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:18px;
+      align-items:stretch;
+    }
+    #ventures .venture.venture-empty{
+      display:block;
+      width:100%;
+      height:auto;
+      min-width:0;
+      min-height:0;
+      max-height:none;
+      aspect-ratio:0.82;
+      overflow:hidden;
+      border:1px solid var(--line);
+      background:linear-gradient(145deg,#1d2940,#151f34);
+    }
+    @media(max-width:640px){
+      #ventures .ventures-grid{grid-template-columns:1fr;gap:14px}
+      #ventures .venture.venture-empty{aspect-ratio:0.9}
+    }
+
   </style>
 </head>
 <body>
@@ -538,7 +560,6 @@
               <svg class="tree-overlay" viewBox="-40 -150 1482 1320" role="group" aria-label="Interactive Living Roadmap tree" xmlns="http://www.w3.org/2000/svg">
 <defs><radialGradient id="tree-edge-fade" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(701 590) scale(790 610)"><stop offset="0" stop-color="#fff"/><stop offset=".78" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient><mask id="tree-edge-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1402" height="1122"><rect width="1402" height="1122" fill="url(#tree-edge-fade)"/></mask></defs>
 <g mask="url(#tree-edge-mask)" pointer-events="none"><image href="assets/living-tree.webp" width="1402" height="1122" preserveAspectRatio="xMidYMid slice"/></g>
-
 <g class="tree-click" data-area="roots"><path class="tree-hit" d="M300 985 C420 910 570 825 692 792 M520 965 C560 900 640 830 692 792 M850 975 C820 920 760 835 692 792 M1115 975 C1000 910 850 825 692 792"/><path class="tree-vein" d="M300 985 C420 910 570 825 692 792 M520 965 C560 900 640 830 692 792 M850 975 C820 920 760 835 692 792 M1115 975 C1000 910 850 825 692 792"/></g>
 <g class="tree-click" data-area="research"><path class="tree-hit" d="M225 447 C360 480 560 520 699 534"/><path class="tree-vein" d="M225 447 C360 480 560 520 699 534"/><path class="tree-twig" d="M225 447 Q158 408 92 412 M225 447 Q188 359 152 315 M225 447 Q258 348 292 328 M225 447 Q286 418 348 432 M225 447 Q215 494 204 540"/></g>
 <g class="tree-click" data-area="design"><path class="tree-hit" d="M478 305 C550 350 630 450 699 534"/><path class="tree-vein" d="M478 305 C550 350 630 450 699 534"/><path class="tree-twig" d="M478 305 Q389 232 300 204 M478 305 Q430 191 382 122 M478 305 Q480 204 482 168 M478 305 Q528 194 578 128 M478 305 Q538 304 598 324"/></g>
@@ -596,9 +617,10 @@
       <div class="wrap">
         <div class="section-top reveal"><div><div class="section-index mono">03 / Ventures</div><h2>Ideas in motion.</h2></div><p class="section-intro">A growing portfolio of digital products designed to solve practical problems and make everyday experiences smarter.</p></div>
         <div class="ventures-grid">
-          <article class="venture venture-image-card reveal"><img class="support-agent-full-image" src="/images/STRIALO%20Support%20Agent%20Product%20Poster.png" alt="STRIALO Support Agent — AI customer support platform, a ready-to-use base product" loading="lazy" decoding="async"></article><article class="venture reveal"><div class="venture-copy"><span class="tag mono">STRIALO PRODUCT · 002</span><h3>Coming next</h3><div class="venture-subtitle">A new idea in motion</div><p>This space is reserved for the next STRIALO product.</p><div class="venture-meta mono">A STRIALO PRODUCT / 002</div></div><div class="venture-art venture-placeholder"><div><div class="venture-placeholder-mark">02</div><div class="venture-placeholder-note">In the making</div></div></div></article>
-          <article class="venture reveal"><div class="venture-copy"><span class="tag mono">STRIALO PRODUCT · 003</span><h3>Coming next</h3><div class="venture-subtitle">A new idea in motion</div><p>This space is reserved for another STRIALO product.</p><div class="venture-meta mono">A STRIALO PRODUCT / 003</div></div><div class="venture-art venture-placeholder"><div><div class="venture-placeholder-mark">03</div><div class="venture-placeholder-note">In the making</div></div></article>
-          
+          <article class="venture venture-empty reveal" aria-label="Empty product space 001"></article>
+          <article class="venture venture-empty reveal" aria-label="Empty product space 002"></article>
+          <article class="venture venture-empty reveal" aria-label="Empty product space 003"></article>
+          <article class="venture venture-empty reveal" aria-label="Empty product space 004"></article>
         </div>
       </div>
     </section>
