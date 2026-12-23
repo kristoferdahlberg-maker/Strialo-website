@@ -518,6 +518,11 @@
     #ventures .support-ready-mark{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;border:1px solid rgba(102,201,232,.55);border-radius:50%;color:var(--cyan);font-size:18px}
     #ventures .support-ready strong{display:block;color:#8ee8f5;font-size:clamp(10px,1vw,13px);line-height:1.35}
     #ventures .support-ready small{display:block;margin-top:3px;color:#d1dce8;font-size:clamp(8px,.75vw,10px);line-height:1.4}
+    /* Matched Support Agent and Sales Agent poster cards */
+    #ventures .ventures-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+    #ventures .venture.venture-product{display:block;position:relative;width:100%;height:auto;min-width:0;min-height:0;max-height:none;aspect-ratio:1246 / 1399;overflow:hidden;padding:0;border:1px solid var(--line);background:#081629}
+    #ventures .venture.venture-product .venture-product-image{display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;object-position:center;border:0;border-radius:0;box-shadow:none}
+    @media(max-width:640px){#ventures .ventures-grid{grid-template-columns:1fr;gap:14px}#ventures .venture.venture-product{aspect-ratio:1246 / 1399}}
     #ventures .venture.venture-empty{background:linear-gradient(145deg,#1d2940,#151f34)}
     @media(max-width:640px){
       #ventures .ventures-grid{grid-template-columns:1fr;gap:14px}
@@ -621,8 +626,12 @@
       <div class="wrap">
         <div class="section-top reveal"><div><div class="section-index mono">03 / Ventures</div><h2>Ideas in motion.</h2></div><p class="section-intro">A growing portfolio of digital products designed to solve practical problems and make everyday experiences smarter.</p></div>
         <div class="ventures-grid">
-          <article class="venture venture-empty reveal" aria-label="Empty product space 001"></article>
-          <article class="venture venture-empty reveal" aria-label="Empty product space 002"></article>
+          <article class="venture venture-product reveal" aria-label="STRIALO Support Agent">
+            <img class="venture-product-image" src="images/STRIALO%20Support%20Agent%20Product%20Poster.png" alt="STRIALO Support Agent product presentation" width="1246" height="1399" loading="lazy">
+          </article>
+          <article class="venture venture-product reveal" aria-label="STRIALO Sales Agent">
+            <img class="venture-product-image" src="images/STRIALO%20Sales%20Agent%20Product%20Poster.png" alt="STRIALO Sales Agent product presentation" width="1246" height="1399" loading="lazy">
+          </article>
         </div>
       </div>
     </section>
