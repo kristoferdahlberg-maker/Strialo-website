@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>STRIALO Sales Agent — Interactive Workspace Demo | STRIALO Showroom</title>
+  <meta name="description" content="Interactive 5-view browser demo of STRIALO Sales Agent running on fictional in-memory data inside a sandboxed iframe.">
+  <link rel="icon" type="image/svg+xml" href="/showroom/assets/favicon.svg">
+  <link rel="stylesheet" href="/showroom/showroom.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/showroom/" aria-label="STRIALO Product Showroom">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+            <polygon points="16,2 28,9 28,23 16,30 4,23 4,9" stroke="#1ee3ff" stroke-width="2" fill="rgba(30,227,255,0.08)"/>
+            <polyline points="4,9 16,16 28,9" stroke="#1ee3ff" stroke-width="1.8" fill="none"/>
+            <line x1="16" y1="16" x2="16" y2="30" stroke="#1ee3ff" stroke-width="1.8"/>
+            <polyline points="10,12.5 22,19.5" stroke="#5af0ff" stroke-width="1.4"/>
+          </svg>
+        </span>
+        <span>STRIALO</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
+
+      <nav aria-label="Showroom navigation">
+        <ul class="nav-links">
+          <li><a href="/showroom/">Product Showroom</a></li>
+          <li><a href="/showroom/intelligence/">Intelligence</a></li>
+          <li><a href="/showroom/support-agent/">Support Agent</a></li>
+          <li><a class="is-active" href="/showroom/sales-agent/">Sales Agent</a></li>
+          <li><a href="/#services">Solutions</a></li>
+          <li><a href="/#about">About</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <a class="nav-cta" href="mailto:hello@strialo.com?subject=STRIALO%20Showroom%20Inquiry">Contact STRIALO <span aria-hidden="true">&#8599;</span></a>
+    </div>
+  </header>
+
+  <main class="demo-stage">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/showroom/">Product Showroom</a>
+        <span aria-hidden="true">/</span>
+        <a href="/showroom/sales-agent/">Sales Agent</a>
+        <span aria-hidden="true">/</span>
+        <span>Interactive Demo</span>
+      </nav>
+
+      <div class="demo-toolbar">
+        <div>
+          <div class="badge-row">
+            <span class="pill-badge is-status">M5 Gateway Complete · 206 Checks Passed</span>
+            <span class="pill-badge is-concept">Fictional In-Memory Data · 5 Views</span>
+          </div>
+          <h1 class="section-title mt-12">STRIALO Sales Agent — Interactive Workspace Demo</h1>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="./bundle.html" target="_blank" rel="noopener noreferrer">Open Full Screen <span aria-hidden="true">&#8599;</span></a>
+          <a class="btn btn-ghost" href="/showroom/sales-agent/">&#8592; Product Overview</a>
+        </div>
+      </div>
+
+      <div class="notice-banner is-amber mb-18">
+        <div>
+          <strong>Sample-data &amp; scope notice:</strong> This interactive workspace uses fictional in-memory B2B accounts to demonstrate Needs Attention, Pipeline, Leads &amp; Contacts, Companies, and Activities. External CRM, email, and live outreach integrations are planned for a later phase and are not active here.
+        </div>
+      </div>
+
+      <div class="demo-frame-wrap">
+        <iframe
+          class="demo-iframe"
+          src="./bundle.html"
+          title="STRIALO Sales Agent — 5-View Interactive Workspace Demo"
+          sandbox="allow-scripts"
+          loading="lazy"
+          referrerpolicy="no-referrer"
+        ></iframe>
+        <div class="demo-meta-bar">
+          <span>Sandboxed offline bundle (<code>sandbox="allow-scripts"</code>, zero external network calls) · Try switching all 5 views, filtering rules, and resetting sample data.</span>
+          <a href="./bundle.html" target="_blank" rel="noopener noreferrer"><strong>Open full-screen version &#8599;</strong></a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>STRIALO</strong> — AI Products &amp; Practical Business Solutions · Product Showroom
+      </div>
+      <div class="footer-links">
+        <a href="/">Main Website</a>
+        <a href="/showroom/">Showroom</a>
+        <a href="/showroom/intelligence/">Intelligence</a>
+        <a href="/showroom/support-agent/">Support Agent</a>
+        <a href="/showroom/sales-agent/">Sales Agent</a>
+        <a href="mailto:hello@strialo.com">hello@strialo.com</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/showroom/showroom.js" defer></script>
+</body>
+</html>
