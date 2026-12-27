@@ -8,10 +8,19 @@
 
 # Self-contained offline demo bundles use inline script/style and embedded data: screenshots, with zero external network calls.
 # Detach the inherited /showroom/* CSP before applying each demo-specific CSP so Cloudflare does not combine both policies.
+# Match both .html and Cloudflare Workers Static Assets pretty-URL paths (after 307 redirect from bundle.html -> bundle).
 /showroom/demos/support-agent/bundle.html
   ! Content-Security-Policy
   Content-Security-Policy: default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; object-src 'none'; base-uri 'none'; frame-ancestors 'self'
 
+/showroom/demos/support-agent/bundle
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; object-src 'none'; base-uri 'none'; frame-ancestors 'self'
+
 /showroom/demos/sales-agent/bundle.html
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; object-src 'none'; base-uri 'none'; frame-ancestors 'self'
+
+/showroom/demos/sales-agent/bundle
   ! Content-Security-Policy
   Content-Security-Policy: default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; object-src 'none'; base-uri 'none'; frame-ancestors 'self'
