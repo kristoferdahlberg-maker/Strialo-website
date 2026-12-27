@@ -1116,6 +1116,16 @@ img {
     grid-template-columns: 1fr;
   }
 
+  .hero-artwork-band {
+    background: radial-gradient(ellipse 75% 120% at 50% 45%, rgba(20, 96, 168, 0.24) 0%, #020714 72%);
+    padding: 8px 0 0;
+  }
+
+  .hero-artwork-img {
+    min-height: 138px;
+    object-position: 50% center;
+  }
+
   .demo-iframe {
     height: 70vh;
     min-height: 520px;
@@ -1136,6 +1146,20 @@ img {
     overflow-x: auto;
     border-right: 0;
     border-bottom: 1px solid rgba(64, 156, 255, 0.14);
+  }
+
+  .hero-artwork-band {
+    padding: 12px 0 4px;
+  }
+
+  .hero-artwork-img {
+    min-height: 106px;
+    max-height: 118px;
+    object-position: 51% center;
+  }
+
+  .hero-artwork-frame::after {
+    height: 26px;
   }
 
   .stat-grid {
