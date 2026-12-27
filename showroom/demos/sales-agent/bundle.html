@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>STRIALO Sales Agent — Interactive Workspace Demo</title>
+  <style>
+:root {
+  color-scheme: light;
+  background: var(--color-canvas, #f3f6f8);
+  color: var(--color-ink, #122033);
+  font-family: var(--font-sans, ui-sans-serif, "Segoe UI", Helvetica, Arial, sans-serif);
+  font-size: var(--size-md, 15px);
+  line-height: var(--leading-body, 1.45);
+}
+
+* { box-sizing: border-box; }
+
+html, body, #app { height: 100%; overflow: hidden; }
+#app { position: fixed; inset: 0; }
+
+body { margin: 0; }
+
+button, input, select, textarea { font: inherit; color: inherit; }
+
+:focus { outline: none; }
+
+:focus-visible {
+  outline: 2px solid var(--color-canvas);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--color-line-strong);
+}
+
+.skip {
+  position: absolute;
+  left: var(--space-s3);
+  top: -48px;
+  z-index: 40;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  padding: var(--space-s2) var(--space-s3);
+  border-radius: var(--radius-sm);
+}
+
+.skip:focus { top: var(--space-s3); }
+
+.shell {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  min-height: 100%;
+  height: 100%;
+}
+
+.rail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s1);
+  padding: var(--space-s5) var(--space-s3);
+  background: var(--color-navy);
+  color: var(--color-on-navy);
+}
+
+.brand {
+  margin: 0 0 var(--space-s4);
+  padding: 0 var(--space-s2);
+  font-size: var(--size-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+}
+
+.rail a {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s2);
+  min-height: 40px;
+  padding: var(--space-s2);
+  border-radius: var(--radius-md);
+  color: var(--color-on-navy-muted);
+  text-decoration: none;
+}
+
+.rail a:hover { color: var(--color-on-navy); background: var(--color-navy-raised); }
+.rail a[aria-current="page"] {
+  background: var(--color-navy-raised);
+  color: var(--color-on-navy);
+  box-shadow: inset 2px 0 0 var(--color-accent);
+  font-weight: var(--weight-semibold);
+}
+.rail a[aria-current="page"]:hover { color: var(--color-on-navy); }
+
+.workspace {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--color-canvas);
+  border-top: 2px solid var(--color-accent);
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s3);
+  min-height: 56px;
+  padding: var(--space-s3) var(--space-s4);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.tenant {
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  font-weight: var(--weight-semibold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.role { margin: 0; color: var(--color-ink-muted); white-space: nowrap; }
+.topbar .btn { margin-left: auto; flex-shrink: 0; }
+.topbar .nav-toggle { display: none; margin-left: 0; }
+.backdrop { display: none; }
+
+main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  padding: var(--space-s4);
+}
+
+.work {
+  display: grid;
+  grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+  gap: var(--space-s4);
+  flex: 1;
+  min-height: 0;
+}
+
+.pane {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--elevation-raised);
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+}
+
+.pane-head, .detail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-s3);
+  padding: var(--space-s4);
+  border-bottom: 1px solid var(--color-line);
+}
+
+h1, h2, h3 { margin: 0; font-weight: var(--weight-semibold); letter-spacing: -0.02em; }
+h1 { font-size: var(--size-xl); line-height: var(--leading-tight); }
+h2 { font-size: var(--size-lg); }
+h3 { font-size: var(--size-md); }
+
+.filters {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-s3);
+  padding: var(--space-s4);
+}
+
+.field { display: grid; gap: var(--space-s1); }
+.field span {
+  color: var(--color-ink-muted);
+  font-size: var(--size-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+}
+
+input, select, textarea {
+  width: 100%;
+  min-height: 40px;
+  padding: var(--space-s2) var(--space-s3);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+textarea { min-height: 160px; resize: vertical; }
+input[type="color"] { padding: var(--space-s1); min-height: 40px; }
+input:hover, select:hover, textarea:hover { border-color: var(--color-line-strong); }
+input:disabled, select:disabled, textarea:disabled, input[readonly], textarea[readonly] {
+  background: var(--color-canvas);
+  color: var(--color-ink-muted);
+  cursor: default;
+}
+
+.conv-list { list-style: none; margin: 0; padding: 0 var(--space-s2) var(--space-s3); }
+
+.conv {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "name badge" "subject subject" "channel channel";
+  gap: 2px var(--space-s2);
+  width: 100%;
+  margin: 0;
+  padding: var(--space-s3);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.conv:hover { background: var(--color-canvas); }
+.conv[aria-current="true"], .conv[aria-current="true"]:hover { background: var(--color-info); }
+.conv-name { grid-area: name; font-weight: var(--weight-semibold); }
+.conv-subject { grid-area: subject; color: var(--color-ink-muted); }
+.conv-channel {
+  grid-area: channel;
+  color: var(--color-ink-muted);
+  font-size: var(--size-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+}
+.conv .badge { grid-area: badge; align-self: start; }
+
+.detail { display: grid; grid-template-columns: minmax(0, 1fr) 280px; min-height: 420px; }
+.transcript { padding: var(--space-s4); }
+.run-pane {
+  display: grid;
+  align-content: start;
+  gap: var(--space-s3);
+  padding: var(--space-s4);
+  border-left: 1px solid var(--color-line);
+}
+
+.thread { display: grid; gap: var(--space-s2); }
+.bubble, .note {
+  max-width: 46ch;
+  padding: var(--space-s3);
+  border-radius: var(--radius-md);
+}
+.bubble p, .note p, .meta, .state p { margin: 0; }
+.who {
+  display: block;
+  margin-bottom: var(--space-s1);
+  color: var(--color-ink-muted);
+  font-size: var(--size-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+}
+.bubble.customer { background: var(--color-canvas); }
+.bubble.agent, .bubble.staff {
+  margin-left: var(--space-s6);
+  background: var(--color-surface);
+  box-shadow: var(--elevation-overlay);
+}
+.note {
+  border: 1px dashed var(--color-line);
+  background: transparent;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-s2);
+  min-height: 36px;
+  padding: var(--space-s2) var(--space-s3);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background: transparent;
+  font-size: var(--size-sm);
+  font-weight: var(--weight-semibold);
+  line-height: 1.2;
+  cursor: pointer;
+}
+.btn:disabled { cursor: default; opacity: 0.55; }
+.btn-primary { background: var(--color-navy); color: var(--color-on-navy); border-color: var(--color-line-strong); }
+.btn-primary:hover:not(:disabled) { background: var(--color-navy-raised); }
+.btn-secondary { background: var(--color-surface); color: var(--color-ink); border-color: var(--color-line); }
+.btn-secondary:hover:not(:disabled) { border-color: var(--color-line-strong); }
+.btn-quiet { color: var(--color-ink); }
+.btn-quiet:hover:not(:disabled) { background: var(--color-canvas); }
+.btn-danger { background: var(--color-danger); color: var(--color-danger-ink); }
+.btn-danger:hover:not(:disabled) { filter: brightness(0.96); }
+.row { display: flex; flex-wrap: wrap; gap: var(--space-s2); }
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--radius-pill);
+  padding: 2px var(--space-s2);
+  font-size: var(--size-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  background: var(--color-info);
+}
+.badge-pending { color: var(--color-warning-ink); background: var(--color-warning); }
+.badge-resolved { color: var(--color-success-ink); background: var(--color-success); }
+.badge-escalated { color: var(--color-danger-ink); background: var(--color-danger); }
+.badge-neutral { color: var(--color-ink); background: var(--color-canvas); }
+
+.data-table { width: 100%; border-collapse: collapse; font-size: var(--size-sm); }
+.data-table caption {
+  padding: var(--space-s3) 0;
+  text-align: left;
+  font-weight: var(--weight-semibold);
+}
+.data-table th, .data-table td {
+  padding: var(--space-s2) var(--space-s2) var(--space-s2) 0;
+  border-bottom: 1px solid var(--color-line);
+  text-align: left;
+}
+.data-table th {
+  color: var(--color-ink-muted);
+  font-size: var(--size-xs);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+}
+
+.approval {
+  padding: var(--space-s4);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--elevation-overlay);
+}
+.approval .meta { margin-top: var(--space-s2); color: var(--color-ink-muted); font-size: var(--size-sm); }
+.approval .row { margin-top: var(--space-s3); }
+
+.result {
+  display: grid;
+  gap: var(--space-s2);
+  padding: var(--space-s3);
+  border-radius: var(--radius-md);
+  background: var(--color-canvas);
+}
+.result ol, .sources { margin: 0; padding-left: 1.2rem; }
+.result li, .sources li { margin: 2px 0; color: var(--color-ink-muted); font-size: var(--size-sm); }
+.result h4 { margin: var(--space-s2) 0 0; font-size: var(--size-sm); }
+.timeline summary { cursor: pointer; font-weight: var(--weight-semibold); }
+.editor, .settings { display: grid; gap: var(--space-s3); align-content: start; }
+.editor { padding: var(--space-s4); }
+.settings { flex: 1; min-height: 0; overflow: auto; padding-bottom: var(--space-s4); }
+.settings-card {
+  display: grid;
+  gap: var(--space-s3);
+  padding: var(--space-s4);
+  align-content: start;
+  height: auto;
+  min-height: auto;
+  overflow: visible;
+}
+.settings-card h2 { margin: 0; }
+.settings-card caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.editor .btn { justify-self: start; }
+.accent-preview {
+  padding: var(--space-s3);
+  border-top: 2px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+
+.state { padding: var(--space-s5); }
+.state-error p { color: var(--color-danger-ink); }
+.hint { margin: 0; color: var(--color-ink-muted); font-size: var(--size-sm); }
+
+.login {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  min-height: 0;
+  overflow: auto;
+  padding: var(--space-s5);
+}
+.login form {
+  width: min(420px, 100%);
+  display: grid;
+  gap: var(--space-s3);
+  padding: var(--space-s5);
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--elevation-overlay);
+}
+.kicker {
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-size: var(--size-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+}
+
+.toasts {
+  position: fixed;
+  right: var(--space-s4);
+  bottom: var(--space-s4);
+  display: grid;
+  gap: var(--space-s2);
+  z-index: 50;
+}
+.toast {
+  margin: 0;
+  max-width: 320px;
+  padding: var(--space-s3) var(--space-s4);
+  border-radius: var(--radius-md);
+  background: var(--color-navy);
+  color: var(--color-on-navy);
+  box-shadow: var(--elevation-overlay);
+}
+.toast-error { background: var(--color-danger); color: var(--color-danger-ink); }
+
+.placeholder { max-width: 62ch; }
+
+.analytics { display: grid; gap: var(--space-s3); align-content: start; flex: 1; min-height: 0; overflow: auto; padding-bottom: var(--space-s4); }
+.analytics .filters { grid-template-columns: minmax(0, 16rem) minmax(0, 16rem) auto; align-items: end; padding: 0; }
+.analytics .filters .btn { justify-self: start; }
+.analytics caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-s3); }
+.metric {
+  display: grid;
+  gap: var(--space-s2);
+  padding: var(--space-s4);
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  border-top: 2px solid var(--color-accent);
+}
+.metric h2 { margin: 0; font-size: var(--size-sm); font-weight: var(--weight-semibold); }
+.metric strong { color: var(--color-ink); font-size: 1.6rem; line-height: 1.1; }
+.analytics-columns { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-s3); }
+.bars { display: grid; gap: var(--space-s2); }
+.bar-row { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr) 2rem; gap: var(--space-s2); align-items: center; font-size: var(--size-sm); }
+.bar { height: 8px; background: var(--color-line); border-radius: 99px; overflow: hidden; }
+.bar span { display: block; height: 100%; background: var(--color-ink); border-radius: 99px; }
+.trend { width: 100%; height: 180px; display: block; }
+.table-scroll { overflow-x: auto; max-width: 100%; }
+.table-scroll:focus-visible { outline-offset: 4px; }
+.theme-proof { display: grid; gap: var(--space-s2); }
+.theme-proof h3 { margin: 0; font-size: var(--size-md); }
+
+@media (max-width: 1100px) and (min-width: 721px) {
+  .shell { grid-template-columns: 72px minmax(0, 1fr); }
+  .metrics { grid-template-columns: 1fr 1fr; }
+  .rail { padding-inline: var(--space-s2); }
+  .brand { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .rail .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .rail a { justify-content: center; }
+  .detail { grid-template-columns: 1fr; }
+  .run-pane { border-left: 0; border-top: 1px solid var(--color-line); }
+}
+
+@media (max-width: 800px) {
+  main { overflow: auto; }
+  .work, .detail, .filters, .metrics, .analytics-columns { grid-template-columns: 1fr; }
+  .analytics .filters { grid-template-columns: 1fr; }
+  .analytics .filters .btn { justify-self: stretch; }
+  .editor .btn { justify-self: stretch; }
+  .work { flex: none; height: auto; align-content: start; }
+  .pane { overflow: visible; height: auto; }
+  .run-pane { border-left: 0; border-top: 1px solid var(--color-line); }
+  .bubble.agent, .bubble.staff { margin-left: var(--space-s4); }
+}
+
+@media (max-width: 720px) {
+  .shell { grid-template-columns: minmax(0, 1fr); }
+  .topbar .nav-toggle { display: inline-flex; }
+  .rail {
+    position: fixed;
+    z-index: 20;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: min(280px, 86vw);
+    transform: translateX(-105%);
+    transition: transform 160ms ease;
+  }
+  .shell[data-nav="open"] .rail { transform: none; }
+  .shell[data-nav="open"] .backdrop {
+    display: block;
+    position: fixed;
+    z-index: 15;
+    inset: 0;
+    border: 0;
+    background: color-mix(in srgb, var(--color-navy) 45%, transparent);
+    cursor: pointer;
+  }
+  .topbar { padding-inline: var(--space-s3); }
+  main { padding: var(--space-s3); }
+  .audit-table, .audit-table thead, .audit-table tbody, .audit-table tr, .audit-table td { display: block; }
+  .audit-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .audit-table tr { padding: var(--space-s3) 0; border-bottom: 1px solid var(--color-line); }
+  .audit-table td {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    gap: var(--space-s2);
+    border: 0;
+    padding: 2px 0;
+  }
+  .audit-table td::before {
+    content: attr(data-label);
+    color: var(--color-ink-muted);
+    font-size: var(--size-xs);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rail { transition: none; }
+}
+
+/* STRIALO Sales Agent — M4 Workspace UI Styles (extends @strialo/design lattice.css) */
+
+.ws-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-s3, 12px);
+  margin-bottom: var(--space-s4, 16px);
+}
+
+.ws-header h1 {
+  margin: 0;
+  font-size: var(--size-xl, 22px);
+  font-weight: var(--weight-semibold, 600);
+}
+
+.ws-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-s3, 12px);
+  margin-bottom: var(--space-s4, 16px);
+}
+
+.ws-inbox-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: var(--space-s4, 16px);
+}
+
+.ws-signal-card {
+  background: var(--color-surface, #ffffff);
+  border: 1px solid var(--color-line, #d8e1e8);
+  border-radius: var(--radius-md, 8px);
+  padding: var(--space-s4, 16px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s2, 8px);
+}
+
+.ws-signal-card[data-severity="critical"] { border-left: 4px solid var(--color-danger, #b42318); }
+.ws-signal-card[data-severity="high"] { border-left: 4px solid var(--color-warning, #b54708); }
+.ws-signal-card[data-severity="medium"] { border-left: 4px solid var(--color-navy, #0b1f33); }
+.ws-signal-card[data-severity="low"] { border-left: 4px solid var(--color-line-strong, #8ea0b5); }
+
+.ws-signal-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-s2, 8px);
+  font-size: var(--size-xs, 12px);
+  color: var(--color-ink-muted, #475467);
+}
+
+.ws-evidence {
+  background: var(--color-canvas, #f3f6f8);
+  border-radius: var(--radius-sm, 4px);
+  padding: var(--space-s2, 8px) var(--space-s3, 12px);
+  font-size: var(--size-xs, 12px);
+  font-family: var(--font-mono, ui-monospace, monospace);
+}
+
+.ws-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s2, 8px);
+  margin-top: var(--space-s2, 8px);
+}
+
+.ws-pipeline-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-s4, 16px);
+  align-items: start;
+}
+
+.ws-stage-col {
+  background: var(--color-surface, #ffffff);
+  border: 1px solid var(--color-line, #d8e1e8);
+  border-radius: var(--radius-md, 8px);
+  padding: var(--space-s3, 12px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s2, 8px);
+}
+
+.ws-deal-card {
+  background: var(--color-canvas, #f3f6f8);
+  border-radius: var(--radius-sm, 4px);
+  padding: var(--space-s3, 12px);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ws-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+@media (max-width: 1100px) {
+  .ws-inbox-list { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+  .ws-pipeline-board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 720px) {
+  .ws-header { flex-direction: column; align-items: stretch; }
+  .ws-inbox-list { grid-template-columns: 1fr; }
+  .ws-pipeline-board { grid-template-columns: 1fr; }
+}
+
+    .demo-banner {
+      background: #0b1f33;
+      color: #f8fafc;
+      padding: 8px 16px;
+      font-size: 12px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .demo-banner-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+    }
+    .demo-banner-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #f59e0b;
+      display: inline-block;
+    }
+    .demo-banner-right {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      color: #cbd5e1;
+      font-size: 11px;
+    }
+    .demo-reset {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .demo-reset:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+    .demo-toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: #111827;
+      color: #f9fafb;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.24);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 100;
+      max-width: 360px;
+    }
+    .demo-toast.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-banner" role="note">
+    <span class="demo-banner-left"><span class="demo-banner-dot" aria-hidden="true"></span>Simulated Demo · Fictional In-Memory Data (No Live Database)</span>
+    <span class="demo-banner-right">
+      <span>@strialo/web (M4 workspace UI · M5 backend AI gateway not wired in browser) · Resets on refresh</span>
+      <button type="button" class="demo-reset" id="reset-demo-btn">Reset data</button>
+    </span>
+  </div>
+  <div id="workspace-mount"></div>
+  <div class="demo-toast" id="demo-toast" role="status" aria-live="polite"></div>
+  <script>(()=>{var w=class extends Error{code;details;constructor(t,n,a){super(n),this.name="DomainError",this.code=t,a!==void 0&&(this.details=a)}};var he=["viewer","sales_rep","sales_manager","tenant_admin"];var be={viewer:["lead.read","opportunity.read"],sales_rep:["lead.read","lead.write","opportunity.read","opportunity.write","activity.write","draft.create","draft.self_approve"],sales_manager:["lead.read","lead.write","opportunity.read","opportunity.write","activity.write","csv.import","duplicate.merge","draft.create","draft.approve","draft.self_approve","rules.manage","audit.read"],tenant_admin:["lead.read","lead.write","opportunity.read","opportunity.write","activity.write","csv.import","csv.rollback","duplicate.merge","draft.create","draft.approve","draft.self_approve","rules.manage","audit.read","audit.verify","tenant.settings","membership.manage","secrets.manage","gdpr.export","gdpr.erase"]};function _e(e){return he.includes(e)}function j(e,t){return _e(e)?be[e].includes(t):!1}var kt=10*1024*1024;var ne=["rule.stage_inactivity","rule.close_date_overdue","rule.close_date_soon_no_activity","rule.missing_primary_contact","rule.high_value_no_next_step","rule.overdue_task_on_open_deal"];var ae={"rule.stage_inactivity":{ruleId:"rule.stage_inactivity",signalType:"stage_inactivity",defaultSeverity:"high",title:"Deal inactive past stage threshold",description:"Open deal has no logged activity within its pipeline stage's inactivity threshold."},"rule.close_date_overdue":{ruleId:"rule.close_date_overdue",signalType:"close_date_overdue",defaultSeverity:"critical",title:"Expected close date overdue",description:"Open deal's expected close date is earlier than today in the tenant's timezone."},"rule.close_date_soon_no_activity":{ruleId:"rule.close_date_soon_no_activity",signalType:"close_date_soon_no_activity",defaultSeverity:"high",title:"Closing soon with no recent activity",description:"Open deal is scheduled to close within 7 local days with no activity in the last 5 local days."},"rule.missing_primary_contact":{ruleId:"rule.missing_primary_contact",signalType:"missing_primary_contact",defaultSeverity:"medium",title:"Missing primary contact",description:"Open deal has no live primary contact assigned."},"rule.high_value_no_next_step":{ruleId:"rule.high_value_no_next_step",signalType:"high_value_no_next_step",defaultSeverity:"high",title:"High-value deal has no scheduled next step",description:"Open deal at or above \u20AC15,000 has no upcoming incomplete activity with a due date."},"rule.overdue_task_on_open_deal":{ruleId:"rule.overdue_task_on_open_deal",signalType:"overdue_task_on_open_deal",defaultSeverity:"medium",title:"Overdue follow-up task on open deal",description:"Open deal has at least one incomplete activity whose due date is in the past in the tenant's timezone."}};function oe(e,t){let n=e instanceof Date?e:new Date(e);if(Number.isNaN(n.getTime()))throw new w("invalid_input","Invalid timestamp for local calendar date conversion.");let a=new Intl.DateTimeFormat("en-CA",{timeZone:t,year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(n),i=a.find(l=>l.type==="year")?.value??"1970",g=a.find(l=>l.type==="month")?.value??"01",b=a.find(l=>l.type==="day")?.value??"01";return i+"-"+g+"-"+b}var Ee='ui-sans-serif, "Segoe UI", Helvetica, Arial, sans-serif',ke='ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace',Ie={fontFamily:{sans:Ee,mono:ke},size:{xs:12,sm:13,md:15,lg:18,xl:24,display:32},weight:{regular:400,medium:500,semibold:600},lineHeight:{tight:1.2,body:1.45,relaxed:1.6},tracking:{normal:"0",wide:"0.04em"}},Te={s0:0,s1:4,s2:8,s3:12,s4:16,s5:24,s6:32,s7:40,s8:48},V={color:{canvas:"#F3F6F8",surface:"#FFFFFF",surfaceRaised:"#FFFFFF",ink:"#122033",inkMuted:"#5C6B7A",line:"#D5DEE6",lineStrong:"#0B1F33",accent:"#2EC5E0",accentInk:"#0B1F33",navy:"#0B1F33",navyDeep:"#071525",navyRaised:"#123049",onNavy:"#F3F6F8",onNavyMuted:"#D5DEE6",danger:"#F8E8E6",dangerInk:"#8C2F2F",warning:"#F4EBD8",warningInk:"#6B4E12",success:"#E5F2EC",successInk:"#1F6B45",info:"#E7F6F9"},type:Ie,space:Te,radius:{none:0,sm:2,md:6,lg:12,pill:999},elevation:{flat:"none",raised:"0 1px 2px rgba(11, 31, 51, 0.06)",overlay:"0 12px 32px rgba(11, 31, 51, 0.16)"}},ie={color:{canvas:"#071525",surface:"#0B1F33",surfaceRaised:"#123049",ink:"#E7EEF3",inkMuted:"#8AA0B3",line:"#1E3A52",lineStrong:"#2EC5E0",accent:"#7EE7F5",accentInk:"#071525",navyRaised:"#123049",onNavy:"#F3F6F8",onNavyMuted:"#D5DEE6",danger:"#3A2226",dangerInk:"#F0B4AE",warning:"#3A3324",warningInk:"#E6D3A1",success:"#1C3330",successInk:"#B7E0CC",info:"#123049"},radius:{lg:4},elevation:{overlay:"0 16px 40px rgba(0, 0, 0, 0.45)"}},re={color:{accent:"#1F7A6A",accentInk:"#F3F6F8",info:"#E7F3F0"}};function W(e,...t){return t.reduce(Re,e)}var Ne=W(V,ie),De=W(V,re);function $(e){let t={};for(let[n,a]of Object.entries(e.color))t[`--color-${Le(n)}`]=a;t["--font-sans"]=e.type.fontFamily.sans,t["--font-mono"]=e.type.fontFamily.mono;for(let[n,a]of Object.entries(e.type.size))t[`--size-${n}`]=`${a}px`;for(let[n,a]of Object.entries(e.type.weight))t[`--weight-${n}`]=String(a);for(let[n,a]of Object.entries(e.type.lineHeight))t[`--leading-${n}`]=String(a);for(let[n,a]of Object.entries(e.type.tracking))t[`--tracking-${n}`]=a;for(let[n,a]of Object.entries(e.space))t[`--space-${n}`]=`${a}px`;for(let[n,a]of Object.entries(e.radius))t[`--radius-${n}`]=`${a}px`;for(let[n,a]of Object.entries(e.elevation))t[`--elevation-${n}`]=a;return t}function Le(e){return e.replace(/[A-Z]/g,t=>`-${t.toLowerCase()}`)}function Re(e,t){return{color:{...e.color,...t.color},type:{fontFamily:{...e.type.fontFamily,...t.type?.fontFamily},size:{...e.type.size,...t.type?.size},weight:{...e.type.weight,...t.type?.weight},lineHeight:{...e.type.lineHeight,...t.type?.lineHeight},tracking:{...e.type.tracking,...t.type?.tracking}},space:{...e.space,...t.space},radius:{...e.radius,...t.radius},elevation:{...e.elevation,...t.elevation}}}var se={color:{navy:"#0B1F33",accent:"#2EC5E0"}},X=W(V,se);function Q(e,t){for(let[n,a]of Object.entries($(t)))e.style.setProperty(n,a);e.style.colorScheme=Oe(t.color.canvas)<.4?"dark":"light"}function Oe(e){let t=[0,2,4].map(g=>{let b=Number.parseInt(e.slice(1+g,3+g),16)/255;return b<=.04045?b/12.92:((b+.055)/1.055)**2.4}),n=t[0]??0,a=t[1]??0,i=t[2]??0;return .2126*n+.7152*a+.0722*i}var le="http://www.w3.org/2000/svg";function I(e){let t=document.createElement("button");return t.type=e.type??"button",t.className=`btn btn-${e.variant??"primary"}`,t.textContent=e.label,e.disabled&&(t.disabled=!0),e.onClick&&t.addEventListener("click",e.onClick),t}function Z(e){let t=document.createElement("label");t.className="field";let n=document.createElement("span");n.textContent=e.label;let a=document.createElement("select");a.name=e.name;for(let i of e.options){let g=document.createElement("option");g.value=i.value,g.textContent=i.label,e.value!==void 0&&i.value===e.value&&(g.selected=!0),a.append(g)}return t.append(n,a),t}function ue(e){return e==="open"||e==="pending"||e==="resolved"||e==="escalated"?e:"neutral"}function pe(e){return e==="open"?"Open":e==="pending"?"Pending":e==="resolved"?"Resolved":e==="escalated"?"Escalated":e}function q(e){let t=document.createElement("span");return t.className=`badge badge-${ue(e)}`,t.textContent=pe(e),t}function O(e){let t=document.createElement("table");t.className=e.className?`data-table ${e.className}`:"data-table";let n=document.createElement("caption");n.textContent=e.caption;let a=document.createElement("thead"),i=document.createElement("tr");for(let b of e.columns){let l=document.createElement("th");l.scope="col",l.textContent=b.label,i.append(l)}a.append(i);let g=document.createElement("tbody");for(let b of e.rows){let l=document.createElement("tr");for(let E of e.columns){let h=document.createElement("td");h.dataset.label=E.label,h.textContent=b[E.key]??"",l.append(h)}g.append(l)}return t.append(n,a,g),t}function k(e){return me("empty","status",e)}function H(e){return me("error","alert",e)}function ee(e){let t=document.createElement("div");t.className="shell";let n=document.createElement("a");n.className="skip",n.href="#main",n.textContent="Skip to content";let a=document.createElement("button");a.type="button",a.className="backdrop",a.setAttribute("aria-label","Close navigation");let i=document.createElement("nav");i.className="rail",i.id="primary-nav",i.setAttribute("aria-label","Primary");let g=document.createElement("p");g.className="brand",g.textContent=e.productName,i.append(g);let b=[];for(let d of e.nav){let c=document.createElement("a");c.href=d.href,c.dataset.nav=d.id,c.append(de(d.id),ce(d.label)),d.id===e.currentId&&c.setAttribute("aria-current","page"),b.push(c),i.append(c)}let l=document.createElement("div");l.className="workspace";let E=document.createElement("header");E.className="topbar";let h=document.createElement("button");h.type="button",h.className="nav-toggle btn btn-secondary",h.setAttribute("aria-controls","primary-nav"),h.setAttribute("aria-expanded","false"),h.append(de("menu"),ce("Menu"));let N=document.createElement("p");N.className="tenant",N.textContent=e.tenantName;let D=document.createElement("p");D.className="role",D.textContent=e.roleLabel;let J=I({label:"Log out",variant:"quiet",onClick:e.onLogout});E.append(h,N,D,J);let L=document.createElement("main");L.id="main",L.tabIndex=-1,l.append(E,L);let A=document.createElement("div");A.className="toasts",A.setAttribute("aria-live","polite"),t.append(n,a,i,l,A);let _=!1,R=typeof window.matchMedia=="function"?window.matchMedia("(max-width: 720px)"):null,s=d=>{_=d,t.dataset.nav=_?"open":"closed",h.setAttribute("aria-expanded",_?"true":"false");let c=R?.matches??!1;i.inert=c&&!_,_&&c&&b[0]?.focus(),!_&&c&&i.contains(document.activeElement)&&h.focus()},r=d=>{d.key==="Escape"&&s(!1)},m=()=>s(!_),f=()=>s(!1),u=d=>{let c=d.target;c instanceof Element&&c.closest("a")&&s(!1)},p=()=>s(!1);return h.addEventListener("click",m),a.addEventListener("click",f),i.addEventListener("click",u),document.addEventListener("keydown",r),R?.addEventListener("change",p),s(!1),{root:t,main:L,setCurrent(d){for(let c of b)c.dataset.nav===d?c.setAttribute("aria-current","page"):c.removeAttribute("aria-current")},setSession(d,c){N.textContent=d,D.textContent=c},setNavOpen:s,showToast(d,c="info"){let C=document.createElement("p");C.className=c==="error"?"toast toast-error":"toast",C.setAttribute("role",c==="error"?"alert":"status"),C.textContent=d,A.append(C),window.setTimeout(()=>C.remove(),6e3)},destroy(){h.removeEventListener("click",m),a.removeEventListener("click",f),i.removeEventListener("click",u),document.removeEventListener("keydown",r),R?.removeEventListener("change",p)}}}function me(e,t,n){let a=document.createElement("div");a.className=`state state-${e}`,a.setAttribute("role",t);let i=document.createElement("p");return i.textContent=n,a.append(i),a}function ce(e){let t=document.createElement("span");return t.className="label",t.textContent=e,t}function de(e){let t={inbox:"M4 7h16v11H4zM4 7l8 6 8-6",knowledge:"M6 4h8a4 4 0 0 1 4 4v12H10a4 4 0 0 0-4 4V4z",analytics:"M5 19V10M12 19V5M19 19v-7",settings:"M4 8h16M4 16h16M9 8a1.5 1.5 0 1 1 0 .01M15 16a1.5 1.5 0 1 1 0 .01",menu:"M4 7h16M4 12h16M4 17h16"},n=document.createElementNS(le,"svg");n.setAttribute("viewBox","0 0 24 24"),n.setAttribute("width","20"),n.setAttribute("height","20"),n.setAttribute("aria-hidden","true");let a=document.createElementNS(le,"path");return a.setAttribute("d",t[e]??t.menu??""),a.setAttribute("fill","none"),a.setAttribute("stroke","currentColor"),a.setAttribute("stroke-width","1.5"),a.setAttribute("stroke-linecap","round"),a.setAttribute("stroke-linejoin","round"),n.append(a),n}var Fe=[{id:"inbox",label:"Needs Attention",href:"#inbox"},{id:"pipeline",label:"Pipeline",href:"#pipeline"},{id:"people",label:"Leads & Contacts",href:"#people"},{id:"companies",label:"Companies",href:"#companies"},{id:"activities",label:"Activities",href:"#activities"}];function F(e,t="EUR"){let n=e/100;return new Intl.NumberFormat("en-IE",{style:"currency",currency:t,maximumFractionDigits:0}).format(n)}function fe(e,t){if(!e)return"\u2014";let n=new Date(e);if(Number.isNaN(n.getTime()))return e;let a=oe(n,t),i=new Intl.DateTimeFormat("en-GB",{timeZone:t,hour:"2-digit",minute:"2-digit",hour12:!1}).format(n);return a+" "+i+" ("+t+")"}function Pe(e,t){let n=String(t.tenantTimezone??"UTC");switch(e){case"rule.stage_inactivity":return"Stage '"+String(t.stageKey)+"' inactive "+String(t.daysSinceLastActivity)+"d (threshold "+String(t.thresholdDays)+"d; evaluated "+String(t.evaluatedLocalDate)+" "+n+")";case"rule.close_date_overdue":return"Expected close "+String(t.expectedCloseDate)+" is overdue by "+String(t.daysOverdue)+"d (evaluated "+String(t.evaluatedLocalDate)+" "+n+")";case"rule.close_date_soon_no_activity":return"Closes in "+String(t.daysUntilClose)+"d ("+String(t.expectedCloseDate)+") with no activity for "+String(t.daysSinceLastActivity)+"d ("+n+")";case"rule.missing_primary_contact":return"No live primary contact on open deal in stage '"+String(t.stageKey)+"' ("+String(t.evaluatedLocalDate)+" "+n+")";case"rule.high_value_no_next_step":return"High-value deal ("+F(Number(t.amountCents??0),String(t.currency??"EUR"))+" >= "+F(Number(t.highValueThresholdCents??15e5),String(t.currency??"EUR"))+") has 0 upcoming scheduled activities ("+n+")";case"rule.overdue_task_on_open_deal":return String(t.overdueActivityCount)+" overdue task(s), oldest due "+String(t.oldestDueLocalDate)+" ("+String(t.maxDaysOverdue)+"d overdue; "+n+")"}}async function ye(e){Q(document.documentElement,X);let t=e.initialView??"inbox",n="all",a="active",i=null,g=j(e.actor.roleKey,"opportunity.write"),b=j(e.actor.roleKey,"rules.manage"),l=ee({productName:"STRIALO Sales",tenantName:"Loading...",roleLabel:e.actor.roleKey,nav:Fe,currentId:t,onLogout:e.onLogout??(()=>{})}),E=Array.from(l.root.querySelectorAll("nav a"));for(let s of E)s.addEventListener("click",r=>{r.preventDefault();let m=(s.getAttribute("href")??"#inbox").replace(/^#/,"");R(m)});function h(s){let r=document.createElement("section");r.dataset.view="inbox";let m=document.createElement("div");m.className="ws-header";let f=document.createElement("h1");f.textContent="Needs Attention Inbox",m.append(f),b&&e.provider.evaluateRules&&m.append(I({label:"Re-evaluate Rules",variant:"secondary",onClick:()=>{e.provider.evaluateRules?.(e.actor).then(()=>_())}})),r.append(m);let u=document.createElement("div");u.className="ws-toolbar";let p=Z({label:"Rule",name:"ruleFilter",value:n,options:[{value:"all",label:"All 6 deterministic rules"},...ne.map(o=>({value:o,label:ae[o].title}))]});p.querySelector("select")?.addEventListener("change",o=>{n=o.target.value,A()});let d=Z({label:"Status",name:"statusFilter",value:a,options:[{value:"active",label:"Active (Open / Acknowledged / Snoozed)"},{value:"open",label:"Open"},{value:"acknowledged",label:"Acknowledged"},{value:"snoozed",label:"Snoozed"},{value:"resolved",label:"Resolved"},{value:"dismissed",label:"Dismissed"}]});d.querySelector("select")?.addEventListener("change",o=>{a=o.target.value,A()}),u.append(p,d),r.append(u);let c=s.signals.filter(o=>n!=="all"&&o.ruleId!==n?!1:a==="active"?o.status==="open"||o.status==="acknowledged"||o.status==="snoozed":o.status===a);if(c.length===0)return r.append(k("No deals currently match the selected attention filters.")),r;let C=document.createElement("div");C.className="ws-inbox-list";for(let o of c){let v=document.createElement("article");v.className="ws-signal-card",v.dataset.signalId=o.id,v.dataset.ruleId=o.ruleId,v.dataset.severity=o.severity;let x=document.createElement("div");x.className="ws-signal-meta";let z=q(o.severity==="critical"?"escalated":o.status),M=document.createElement("span");M.textContent=o.ruleId+" \xB7 "+o.severity.toUpperCase(),x.append(z,M);let K=document.createElement("h2");K.style.margin="0",K.style.fontSize="16px",K.textContent=o.opportunityTitle+" \u2014 "+o.ruleTitle;let Y=document.createElement("div");Y.className="ws-signal-meta",Y.textContent=(o.accountName??"No company")+" \xB7 "+o.opportunityStageKey+" \xB7 "+F(o.opportunityAmountCents,o.opportunityCurrency)+" \xB7 Evaluated "+fe(o.evaluatedAt,s.tenantTimezone);let U=document.createElement("div");if(U.className="ws-evidence",U.dataset.testid="signal-evidence",U.textContent=Pe(o.ruleId,o.evidenceJson),v.append(x,K,Y,U),g&&e.provider.transitionSignal&&o.status!=="resolved"){let B=document.createElement("div");B.className="ws-actions",o.status==="open"&&B.append(I({label:"Acknowledge",variant:"secondary",onClick:()=>{e.provider.transitionSignal?.(e.actor,o.id,"acknowledged").then(()=>_())}})),B.append(I({label:"Resolve",variant:"primary",onClick:()=>{e.provider.transitionSignal?.(e.actor,o.id,"resolved").then(()=>_())}}),I({label:"Dismiss",variant:"quiet",onClick:()=>{e.provider.transitionSignal?.(e.actor,o.id,"dismissed").then(()=>_())}})),v.append(B)}C.append(v)}return r.append(C),r}function N(s){let r=document.createElement("section");r.dataset.view="pipeline";let m=document.createElement("h1");if(m.textContent="Pipeline",r.append(m),s.stages.length===0)return r.append(k("No pipeline stages configured.")),r;let f=document.createElement("div");f.className="ws-pipeline-board";let u=[...s.stages].sort((p,d)=>p.displayOrder-d.displayOrder);for(let p of u){let d=document.createElement("div");d.className="ws-stage-col",d.dataset.stageKey=p.stageKey;let c=s.opportunities.filter(v=>v.stageKey===p.stageKey),C=c.reduce((v,x)=>v+x.amountCents,0),o=document.createElement("h2");o.style.margin="0",o.style.fontSize="15px",o.textContent=p.label+" ("+c.length+") \xB7 "+F(C),d.append(o);for(let v of c){let x=document.createElement("div");x.className="ws-deal-card";let z=document.createElement("strong");z.textContent=v.title;let M=document.createElement("span");M.textContent=(v.accountName??"No company")+" \xB7 "+F(v.amountCents,v.currency)+(v.activeSignalCount>0?" \xB7 "+v.activeSignalCount+" signal(s)":""),x.append(z,M),d.append(x)}f.append(d)}return r.append(f),r}function D(s){let r=document.createElement("section");r.dataset.view="people";let m=document.createElement("h1");m.textContent="Leads & Contacts",r.append(m);let f=document.createElement("div");f.className="ws-table-wrap",f.append(s.leads.length>0?O({caption:"Leads",columns:[{key:"fullName",label:"Name"},{key:"email",label:"Email"},{key:"companyName",label:"Company"},{key:"status",label:"Status"},{key:"source",label:"Source"}],rows:s.leads.map(p=>({fullName:p.fullName,email:p.email??"\u2014",companyName:p.companyName??"\u2014",status:p.status,source:p.source??"\u2014"}))}):k("No leads yet."));let u=document.createElement("div");return u.className="ws-table-wrap",u.append(s.contacts.length>0?O({caption:"Contacts",columns:[{key:"fullName",label:"Name"},{key:"email",label:"Email"},{key:"title",label:"Title"},{key:"accountName",label:"Company"}],rows:s.contacts.map(p=>({fullName:p.fullName,email:p.email??"\u2014",title:p.title??"\u2014",accountName:p.accountName??"\u2014"}))}):k("No contacts yet.")),r.append(f,u),r}function J(s){let r=document.createElement("section");r.dataset.view="companies";let m=document.createElement("h1");m.textContent="Companies",r.append(m);let f=document.createElement("div");return f.className="ws-table-wrap",f.append(s.companies.length>0?O({caption:"Companies",columns:[{key:"name",label:"Company"},{key:"domain",label:"Domain"},{key:"industry",label:"Industry"},{key:"openDealCount",label:"Open Deals"},{key:"openPipeline",label:"Open Pipeline"}],rows:s.companies.map(u=>({name:u.name,domain:u.domain??"\u2014",industry:u.industry??"\u2014",openDealCount:String(u.openDealCount),openPipeline:F(u.openPipelineCents,u.currency)}))}):k("No companies yet.")),r.append(f),r}function L(s){let r=document.createElement("section");r.dataset.view="activities";let m=document.createElement("h1");m.textContent="Activities",r.append(m);let f=document.createElement("div");return f.className="ws-table-wrap",f.append(s.activities.length>0?O({caption:"Activities ("+s.tenantTimezone+")",columns:[{key:"activityType",label:"Type"},{key:"subject",label:"Subject"},{key:"opportunityTitle",label:"Deal"},{key:"contactName",label:"Contact"},{key:"dueAt",label:"Due"},{key:"status",label:"Status"}],rows:s.activities.map(u=>({activityType:u.activityType,subject:u.subject,opportunityTitle:u.opportunityTitle??"\u2014",contactName:u.contactName??"\u2014",dueAt:fe(u.dueAt,s.tenantTimezone),status:u.completedAt?"Completed":"Open"}))}):k("No activities logged yet.")),r.append(f),r}function A(){if(l.main.innerHTML="",!i){l.main.append(H("Workspace data unavailable."));return}l.setSession(i.tenantName+" ("+i.tenantTimezone+")",e.actor.roleKey),l.setCurrent(t),t==="inbox"?l.main.append(h(i)):t==="pipeline"?l.main.append(N(i)):t==="people"?l.main.append(D(i)):t==="companies"?l.main.append(J(i)):l.main.append(L(i))}async function _(){try{i=await e.provider.loadSnapshot(e.actor),A()}catch{l.main.innerHTML="",l.main.append(H("Failed to load workspace data."))}}async function R(s){t=s,A()}return await _(),{shell:l,currentView:()=>t,navigate:R,refresh:_,destroy:()=>l.destroy()}}var T="Europe/Madrid",P="2026-12-24T09:00:00.000Z",te="2026-12-24";function ve(){return{tenantName:"Nordwind Industrial (Demo)",tenantTimezone:T,stages:[{stageKey:"qualification",label:"Qualification",displayOrder:1,isClosed:!1},{stageKey:"discovery",label:"Discovery",displayOrder:2,isClosed:!1},{stageKey:"proposal",label:"Proposal",displayOrder:3,isClosed:!1},{stageKey:"negotiation",label:"Negotiation",displayOrder:4,isClosed:!1},{stageKey:"closed_won",label:"Closed Won",displayOrder:5,isClosed:!0}],opportunities:[{id:"opp-1",title:"Annual Fleet Routing License",stageKey:"proposal",amountCents:28e5,currency:"EUR",expectedCloseDate:"2027-01-18",accountName:"Nordwind Logistics GmbH",primaryContactName:"Henrik Lindholm",activeSignalCount:1},{id:"opp-2",title:"Warehouse Telemetry Rollout",stageKey:"negotiation",amountCents:42e5,currency:"EUR",expectedCloseDate:"2026-12-10",accountName:"Solvik Robotics AB",primaryContactName:"Astrid Nyman",activeSignalCount:1},{id:"opp-3",title:"Diagnostic Portal Expansion",stageKey:"negotiation",amountCents:195e4,currency:"EUR",expectedCloseDate:"2026-12-30",accountName:"Bellavista MedTech S.r.l.",primaryContactName:"Marco Conti",activeSignalCount:1},{id:"opp-4",title:"Automated Line Sensor Pack",stageKey:"discovery",amountCents:14e5,currency:"EUR",expectedCloseDate:"2027-02-05",accountName:"Kaldora Packaging B.V.",primaryContactName:null,activeSignalCount:1},{id:"opp-5",title:"Multi-Depot Dispatch Suite",stageKey:"proposal",amountCents:31e5,currency:"EUR",expectedCloseDate:"2027-01-29",accountName:"Helvetia Rail Systems AG",primaryContactName:"Lukas Meyer",activeSignalCount:1},{id:"opp-6",title:"Grid Forecasting Pilot",stageKey:"qualification",amountCents:98e4,currency:"EUR",expectedCloseDate:"2027-02-19",accountName:"Almeria Solar Grid S.L.",primaryContactName:"Sofia Ortega",activeSignalCount:1},{id:"opp-7",title:"Core Platform Renewal",stageKey:"closed_won",amountCents:24e5,currency:"EUR",expectedCloseDate:"2026-12-15",accountName:"Bellavista MedTech S.r.l.",primaryContactName:"Marco Conti",activeSignalCount:0}],signals:[{id:"sig-1",opportunityId:"opp-1",opportunityTitle:"Annual Fleet Routing License",opportunityStageKey:"proposal",opportunityAmountCents:28e5,opportunityCurrency:"EUR",opportunityExpectedCloseDate:"2027-01-18",accountName:"Nordwind Logistics GmbH",primaryContactName:"Henrik Lindholm",ruleId:"rule.stage_inactivity",ruleTitle:"Stage Inactivity",ruleDescription:"Open deal has stayed in the current stage with no recent logged activity.",severity:"high",status:"open",evaluatedAt:P,evidenceJson:{stageKey:"proposal",daysSinceLastActivity:16,thresholdDays:10,evaluatedLocalDate:te,tenantTimezone:T}},{id:"sig-2",opportunityId:"opp-2",opportunityTitle:"Warehouse Telemetry Rollout",opportunityStageKey:"negotiation",opportunityAmountCents:42e5,opportunityCurrency:"EUR",opportunityExpectedCloseDate:"2026-12-10",accountName:"Solvik Robotics AB",primaryContactName:"Astrid Nyman",ruleId:"rule.close_date_overdue",ruleTitle:"Close Date Overdue",ruleDescription:"Expected close date has passed while the opportunity remains open.",severity:"critical",status:"open",evaluatedAt:P,evidenceJson:{expectedCloseDate:"2026-12-10",daysOverdue:14,evaluatedLocalDate:te,tenantTimezone:T}},{id:"sig-3",opportunityId:"opp-3",opportunityTitle:"Diagnostic Portal Expansion",opportunityStageKey:"negotiation",opportunityAmountCents:195e4,opportunityCurrency:"EUR",opportunityExpectedCloseDate:"2026-12-30",accountName:"Bellavista MedTech S.r.l.",primaryContactName:"Marco Conti",ruleId:"rule.close_date_soon_no_activity",ruleTitle:"Closing Soon Without Activity",ruleDescription:"Expected close date is approaching with no recent outreach or update.",severity:"high",status:"open",evaluatedAt:P,evidenceJson:{expectedCloseDate:"2026-12-30",daysUntilClose:6,daysSinceLastActivity:9,tenantTimezone:T}},{id:"sig-4",opportunityId:"opp-4",opportunityTitle:"Automated Line Sensor Pack",opportunityStageKey:"discovery",opportunityAmountCents:14e5,opportunityCurrency:"EUR",opportunityExpectedCloseDate:"2027-02-05",accountName:"Kaldora Packaging B.V.",primaryContactName:null,ruleId:"rule.missing_primary_contact",ruleTitle:"Missing Primary Contact",ruleDescription:"Open opportunity has no live primary contact assigned.",severity:"medium",status:"open",evaluatedAt:P,evidenceJson:{stageKey:"discovery",evaluatedLocalDate:te,tenantTimezone:T}},{id:"sig-5",opportunityId:"opp-5",opportunityTitle:"Multi-Depot Dispatch Suite",opportunityStageKey:"proposal",opportunityAmountCents:31e5,opportunityCurrency:"EUR",opportunityExpectedCloseDate:"2027-01-29",accountName:"Helvetia Rail Systems AG",primaryContactName:"Lukas Meyer",ruleId:"rule.high_value_no_next_step",ruleTitle:"High-Value Deal Without Next Step",ruleDescription:"High-value open opportunity has no upcoming scheduled activity.",severity:"high",status:"acknowledged",evaluatedAt:P,evidenceJson:{amountCents:31e5,highValueThresholdCents:15e5,currency:"EUR",tenantTimezone:T}},{id:"sig-6",opportunityId:"opp-6",opportunityTitle:"Grid Forecasting Pilot",opportunityStageKey:"qualification",opportunityAmountCents:98e4,opportunityCurrency:"EUR",opportunityExpectedCloseDate:"2027-02-19",accountName:"Almeria Solar Grid S.L.",primaryContactName:"Sofia Ortega",ruleId:"rule.overdue_task_on_open_deal",ruleTitle:"Overdue Task on Open Deal",ruleDescription:"Open opportunity carries one or more overdue follow-up tasks.",severity:"medium",status:"open",evaluatedAt:P,evidenceJson:{overdueActivityCount:2,oldestDueLocalDate:"2026-12-17",maxDaysOverdue:7,tenantTimezone:T}}],leads:[{id:"lead-1",fullName:"Clara Vermeer",email:"clara.vermeer@example.test",companyName:"Kaldora Packaging B.V.",status:"qualified",source:"csv_import"},{id:"lead-2",fullName:"Jonas Berg",email:"jonas.berg@example.test",companyName:"Fjordline Cold Storage",status:"new",source:"inbound_web"},{id:"lead-3",fullName:"Elena Moretti",email:"elena.moretti@example.test",companyName:"Adriatica Pharma S.p.A.",status:"contacted",source:"event_referral"},{id:"lead-4",fullName:"Tomasz Nowak",email:"tomasz.nowak@example.test",companyName:"Vistula Freight Sp. z o.o.",status:"qualified",source:"csv_import"}],contacts:[{id:"con-1",fullName:"Henrik Lindholm",email:"henrik.lindholm@example.test",title:"VP Operations",accountName:"Nordwind Logistics GmbH"},{id:"con-2",fullName:"Astrid Nyman",email:"astrid.nyman@example.test",title:"Head of Warehouse Automation",accountName:"Solvik Robotics AB"},{id:"con-3",fullName:"Marco Conti",email:"marco.conti@example.test",title:"Director of Clinical IT",accountName:"Bellavista MedTech S.r.l."},{id:"con-4",fullName:"Lukas Meyer",email:"lukas.meyer@example.test",title:"Dispatch Program Lead",accountName:"Helvetia Rail Systems AG"},{id:"con-5",fullName:"Sofia Ortega",email:"sofia.ortega@example.test",title:"Grid Analytics Manager",accountName:"Almeria Solar Grid S.L."}],companies:[{id:"co-1",name:"Nordwind Logistics GmbH",domain:"nordwind.example.test",industry:"Logistics",openDealCount:1,openPipelineCents:28e5,currency:"EUR"},{id:"co-2",name:"Solvik Robotics AB",domain:"solvik.example.test",industry:"Industrial Automation",openDealCount:1,openPipelineCents:42e5,currency:"EUR"},{id:"co-3",name:"Bellavista MedTech S.r.l.",domain:"bellavista.example.test",industry:"Medical Devices",openDealCount:1,openPipelineCents:195e4,currency:"EUR"},{id:"co-4",name:"Kaldora Packaging B.V.",domain:"kaldora.example.test",industry:"Packaging",openDealCount:1,openPipelineCents:14e5,currency:"EUR"},{id:"co-5",name:"Helvetia Rail Systems AG",domain:"helvetia-rail.example.test",industry:"Rail & Transit",openDealCount:1,openPipelineCents:31e5,currency:"EUR"},{id:"co-6",name:"Almeria Solar Grid S.L.",domain:"almeria-grid.example.test",industry:"Energy",openDealCount:1,openPipelineCents:98e4,currency:"EUR"}],activities:[{id:"act-1",activityType:"task",subject:"Send revised SLA addendum to legal",opportunityTitle:"Warehouse Telemetry Rollout",contactName:"Astrid Nyman",dueAt:"2026-12-19T15:00:00.000Z",completedAt:null,createdAt:"2026-12-12T09:30:00.000Z"},{id:"act-2",activityType:"task",subject:"Share pilot metering checklist",opportunityTitle:"Grid Forecasting Pilot",contactName:"Sofia Ortega",dueAt:"2026-12-17T10:00:00.000Z",completedAt:null,createdAt:"2026-12-10T11:15:00.000Z"},{id:"act-3",activityType:"call",subject:"Quarterly scoping call",opportunityTitle:"Diagnostic Portal Expansion",contactName:"Marco Conti",dueAt:"2026-12-15T14:00:00.000Z",completedAt:"2026-12-15T14:40:00.000Z",createdAt:"2026-12-08T08:45:00.000Z"},{id:"act-4",activityType:"email",subject:"Proposal deck follow-up",opportunityTitle:"Annual Fleet Routing License",contactName:"Henrik Lindholm",dueAt:"2026-12-08T09:00:00.000Z",completedAt:"2026-12-08T09:20:00.000Z",createdAt:"2026-12-07T16:10:00.000Z"},{id:"act-5",activityType:"task",subject:"Confirm technical contact for discovery",opportunityTitle:"Automated Line Sensor Pack",contactName:null,dueAt:"2026-12-28T13:00:00.000Z",completedAt:null,createdAt:"2026-12-21T10:00:00.000Z"}]}}var S=ve();function ge(){let e=new Map;for(let t of S.signals)(t.status==="open"||t.status==="acknowledged"||t.status==="snoozed")&&e.set(t.opportunityId,(e.get(t.opportunityId)??0)+1);S={...S,opportunities:S.opportunities.map(t=>({...t,activeSignalCount:e.get(t.id)??0}))}}function G(e){let t=document.getElementById("demo-toast");t&&(t.textContent=e,t.classList.add("visible"),window.clearTimeout(window.__demoToast),window.__demoToast=window.setTimeout(()=>{t.classList.remove("visible")},3200))}var Me={async loadSnapshot(){return S},async transitionSignal(e,t,n){S={...S,signals:S.signals.map(a=>a.id===t?{...a,status:n}:a)},ge(),G(`Signal updated to "${n}" in browser memory (resets on refresh).`)},async evaluateRules(){let e=new Date().toISOString();S={...S,signals:S.signals.map(t=>({...t,evaluatedAt:e}))},ge(),G("Simulated rule re-evaluation completed across 6 deterministic rules.")}},ze={tenantId:"00000000-0000-4000-8000-000000000001",userId:"00000000-0000-4000-8000-000000000002",roleKey:"tenant_admin"};async function Ke(){let e=document.getElementById("workspace-mount");if(!e)return;let t=await ye({actor:ze,provider:Me,initialView:location.hash.replace(/^#/,"")||"inbox",onLogout:()=>G("Static demo mode \u2014 no live session to sign out of.")});e.innerHTML="",e.append(t.shell.root),document.getElementById("reset-demo-btn")?.addEventListener("click",()=>{S=ve(),t.refresh(),G("Demo data reset to the 6 fictional attention scenarios.")})}Ke();})();
+</script>
+</body>
+</html>
