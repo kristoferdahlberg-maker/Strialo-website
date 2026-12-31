@@ -114,12 +114,18 @@ img {
 }
 
 .brand-mark {
-  width: 30px;
-  height: 30px;
+  width: 32px;
+  height: 32px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   filter: drop-shadow(0 0 8px rgba(30, 227, 255, 0.55));
+}
+
+.brand-mark img {
+  display: block;
+  width: 32px;
+  height: 32px;
 }
 
 .nav-links {
