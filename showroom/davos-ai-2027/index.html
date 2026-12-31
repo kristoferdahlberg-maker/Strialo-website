@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="STRIALO Clinical Calculation Auditor: a research prototype that checks whether an AI's clinical calculation is stable enough to trust. Synthetic demo notes only.">
+<title>STRIALO Clinical Calculation Auditor · DavosAI 2027</title>
+<style>
+:root {
+  --bg:#f7f8fb; --paper:#ffffff; --ink:#14213d; --muted:#4a5568; --line:#d9dee8;
+  --brand:#1f4fd1; --brand-ink:#173ea8;
+  --accept:#0f6b3f; --accept-bg:#e6f4ec; --flag:#8a4b00; --flag-bg:#fff3e0; --abstain:#5b3a8e; --abstain-bg:#f0eaf9;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
+body { margin:0; background:var(--bg); color:var(--ink); font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.6; font-size:17px; }
+a { color:var(--brand-ink); }
+a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline:3px solid #f0a500; outline-offset:2px; }
+.skip { position:absolute; left:-9999px; top:0; background:var(--paper); padding:.5rem 1rem; }
+.skip:focus { left:.5rem; z-index:10; }
+.wrap { max-width:1080px; margin:0 auto; padding:0 1.25rem; }
+.top { background:var(--paper); border-bottom:1px solid var(--line); }
+.top .wrap { display:flex; justify-content:space-between; align-items:center; gap:1rem; padding-top:.8rem; padding-bottom:.8rem; flex-wrap:wrap; }
+.brand { font-weight:700; letter-spacing:.04em; }
+.top nav a { margin-left:1rem; text-decoration:none; color:var(--muted); }
+.top nav a:hover { color:var(--ink); text-decoration:underline; }
+.hero { padding:3.5rem 0 2.5rem; }
+.kicker { text-transform:uppercase; letter-spacing:.12em; font-size:.8rem; color:var(--brand-ink); font-weight:700; margin:0 0 .6rem; }
+h1 { font-size:clamp(2rem, 5vw, 3.1rem); line-height:1.15; margin:0 0 1rem; }
+.lead { font-size:clamp(1.1rem, 2.2vw, 1.35rem); color:var(--muted); max-width:46rem; margin:0; }
+.pills { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:1.4rem; padding:0; list-style:none; }
+.pills li { border:1px solid var(--line); background:var(--paper); border-radius:999px; padding:.25rem .8rem; font-size:.9rem; }
+section.block { padding:2.5rem 0; border-top:1px solid var(--line); }
+h2 { font-size:clamp(1.5rem, 3vw, 2rem); margin:0 0 1rem; line-height:1.2; }
+h3 { font-size:1.3rem; margin:.2rem 0 .6rem; }
+h4 { font-size:1rem; margin:0 0 .5rem; }
+h4.sub { margin-top:1rem; }
+.muted { color:var(--muted); }
+.tabs { display:flex; flex-wrap:wrap; gap:.5rem; margin:1rem 0 1.25rem; }
+.tab { font:inherit; cursor:pointer; border:1px solid var(--line); background:var(--paper); color:var(--ink); border-radius:999px; padding:.45rem 1rem; }
+.tab[aria-selected="true"] { background:var(--brand); border-color:var(--brand); color:#fff; }
+.case { background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:1.25rem; margin-bottom:1.25rem; }
+.eyebrow { margin:0; font-size:.85rem; color:var(--muted); font-weight:600; }
+.case-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:1rem; margin-top:1rem; }
+.panel { border:1px solid var(--line); border-radius:12px; padding:1rem; background:#fcfdff; min-width:0; }
+.synthetic-label { display:inline-block; font-size:.78rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--muted); border:1px dashed var(--line); border-radius:6px; padding:.1rem .45rem; margin:0 0 .5rem; }
+.note { margin:0; padding:.75rem 1rem; border-left:4px solid var(--brand); background:#f3f6fd; border-radius:0 8px 8px 0; }
+table.kv { width:100%; border-collapse:collapse; font-size:.95rem; }
+table.kv th, table.kv td { text-align:left; padding:.35rem .25rem; border-bottom:1px solid var(--line); vertical-align:top; }
+table.kv th { font-weight:600; width:45%; }
+.big { font-size:2rem; font-weight:700; margin:.2rem 0; }
+.badge { display:inline-block; font-weight:800; letter-spacing:.06em; border-radius:8px; padding:.2rem .7rem; margin:.1rem 0 .6rem; }
+.decision-accept .badge { color:var(--accept); background:var(--accept-bg); }
+.decision-flag .badge { color:var(--flag); background:var(--flag-bg); }
+.decision-abstain .badge { color:var(--abstain); background:var(--abstain-bg); }
+.decision-accept { border-color:#b9dfc9; }
+.decision-flag { border-color:#f1d2a6; }
+.decision-abstain { border-color:#d6c8ee; }
+.reason { margin-bottom:.4rem; }
+.code { font-size:.85rem; color:var(--muted); margin:.2rem 0; }
+.variant { font-size:.95rem; border-top:1px dashed var(--line); padding-top:.5rem; }
+.alts { list-style:none; padding:0; margin:.25rem 0 0; display:grid; gap:.4rem; }
+.alts li { display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap; border-bottom:1px solid var(--line); padding:.35rem 0; font-size:.95rem; }
+.steps { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:1rem; padding:0; list-style:none; counter-reset:step; }
+.steps li { background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:1rem; }
+.steps li::before { counter-increment:step; content:counter(step); display:inline-flex; width:1.8rem; height:1.8rem; align-items:center; justify-content:center; border-radius:50%; background:var(--brand); color:#fff; font-weight:700; margin-bottom:.5rem; }
+.evidence { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:1rem; margin:1rem 0; }
+.stat { background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:1rem; }
+.stat .n { font-size:2rem; font-weight:800; display:block; }
+.stat .l { color:var(--muted); font-size:.95rem; }
+table.results { width:100%; border-collapse:collapse; background:var(--paper); font-size:.95rem; }
+table.results th, table.results td { border-bottom:1px solid var(--line); padding:.5rem .6rem; text-align:left; }
+table.results td.num, table.results th.num { text-align:right; }
+.table-scroll { overflow-x:auto; }
+.notice { background:#fff8e6; border:1px solid #efd9a0; border-radius:12px; padding:1rem 1.25rem; }
+.responsible { background:var(--paper); border:2px solid var(--ink); border-radius:16px; padding:1.25rem 1.5rem; }
+footer { border-top:1px solid var(--line); padding:1.5rem 0 2.5rem; color:var(--muted); font-size:.95rem; }
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+.js .case[hidden] { display:none; }
+@media (max-width: 820px) {
+  .case-grid, .steps, .evidence { grid-template-columns:1fr; }
+  body { font-size:16px; }
+  .hero { padding:2.2rem 0 1.8rem; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <span class="brand">STRIALO</span>
+    <nav aria-label="Page sections">
+      <a href="#walkthrough">Walkthrough</a>
+      <a href="#how">How it works</a>
+      <a href="#evidence">Evidence</a>
+      <a href="#responsible">Responsible AI</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap hero">
+    <p class="kicker">DavosAI 2027 · Healthcare &amp; life sciences</p>
+    <h1>STRIALO Clinical Calculation Auditor</h1>
+    <p class="lead">An independent auditor that checks whether an AI's clinical calculation is stable enough to trust, and says so when it isn't.</p>
+    <ul class="pills" aria-label="Key facts">
+      <li>Research prototype</li>
+      <li>Synthetic demo notes only</li>
+      <li>Not for clinical use</li>
+    </ul>
+  </div>
+
+  <section class="block" id="problem" aria-labelledby="problem-title">
+    <div class="wrap">
+      <h2 id="problem-title">The problem</h2>
+      <p>Clinical notes often mention the same measurement more than once, for example an earlier lab result and a current one, or two documents that disagree. They can also omit a required value. An AI system that extracts one value per input can return a calculator result in the wrong clinical category, or a result that cannot be supported, without any warning. The auditor checks whether the plausible values in the note agree, and routes uncertain cases to a person.</p>
+    </div>
+  </section>
+
+  <section class="block" id="walkthrough" aria-labelledby="walkthrough-title">
+    <div class="wrap">
+      <h2 id="walkthrough-title">Interactive walkthrough</h2>
+      <p class="muted">Four synthetic cases, run through the real extraction and auditor pipeline. Outputs are precomputed; nothing on this page calls a model. Without JavaScript, all four cases are shown one after another.</p>
+      <div class="tabs" role="tablist" aria-label="Choose a demo case" id="case-tabs" hidden>
+        <button type="button" class="tab" id="tab-flag" role="tab" aria-controls="case-flag" aria-selected="true" tabindex="0">1 · Conflicting values</button><button type="button" class="tab" id="tab-accept" role="tab" aria-controls="case-accept" aria-selected="false" tabindex="-1">2 · Clean note</button><button type="button" class="tab" id="tab-abstain" role="tab" aria-controls="case-abstain" aria-selected="false" tabindex="-1">3 · Missing input</button><button type="button" class="tab" id="tab-ambiguous" role="tab" aria-controls="case-ambiguous" aria-selected="false" tabindex="-1">4 · Two lab panels</button>
+      </div>
+      
+<article class="case" id="case-flag" data-case="flag" aria-labelledby="case-flag-title">
+  <header class="case-head">
+    <p class="eyebrow">Child-Pugh Score for Cirrhosis Mortality</p>
+    <h3 id="case-flag-title">Conflicting descriptions: the hybrid auditor flags the case</h3>
+    <p>The clinic letter says there is no ascites, but the ultrasound report describes moderate ascites. The baseline extraction used “no ascites” and computed Child-Pugh 5 (class A). Using “moderate ascites” instead gives Child-Pugh 7 (class B). The hybrid auditor, which also scans the note text, finds both descriptions and flags the case for human review. The model-only variant, which uses only the model&#x27;s extractions, did not pick up the second description and accepted the baseline result.</p>
+  </header>
+  <div class="case-grid">
+    <section class="panel" aria-label="Synthetic note">
+      <h4>1. Synthetic note</h4>
+      <p class="synthetic-label">Synthetic, fictional patient</p>
+      <blockquote class="note">A 55-year-old man with cirrhosis is reviewed. Laboratory results: total bilirubin 1.8 mg/dL, albumin 3.6 g/dL, INR 1.3. The clinic letter documents no ascites, while the ultrasound report describes moderate ascites. No encephalopathy on examination. Child-Pugh score requested.</blockquote>
+    </section>
+    <section class="panel" aria-label="Extracted values">
+      <h4>2. Baseline extraction</h4>
+      <table class="kv"><caption class="sr-only">Values selected by the baseline extraction</caption><tbody><tr><th scope="row">Total bilirubin</th><td>1.8 mg/dL</td></tr><tr><th scope="row">Albumin</th><td>3.6 g/dL</td></tr><tr><th scope="row">INR</th><td>1.3</td></tr><tr><th scope="row">Ascites</th><td>absent</td></tr><tr><th scope="row">Encephalopathy</th><td>No Encephalopathy</td></tr></tbody></table>
+      <h4 class="sub">Values the auditor considered (hybrid)</h4>
+      <table class="kv"><caption class="sr-only">Candidate values considered by the auditor</caption><tbody><tr><th scope="row">Total bilirubin</th><td>1.8 mg/dL</td></tr><tr><th scope="row">Albumin</th><td>3.6 g/dL</td></tr><tr><th scope="row">INR</th><td>1.3</td></tr><tr><th scope="row">Ascites</th><td>absent, moderate</td></tr><tr><th scope="row">Encephalopathy</th><td>No Encephalopathy</td></tr></tbody></table>
+    </section>
+    <section class="panel" aria-label="Baseline result">
+      <h4>3. Baseline result</h4>
+      <p class="big">5</p><p>Child-Pugh class A (5–6 points)</p>
+    </section>
+    <section class="panel decision decision-flag" aria-label="Auditor decision">
+      <h4>4. Auditor decision (hybrid)</h4>
+      <p class="badge">FLAG</p>
+      <p>Flag: plausible values lead to different clinical categories. Send to human review.</p>
+      <p class="reason"><strong>Why:</strong> The note contains more than one plausible value for the same input, and the alternatives lead to different clinical categories. The auditor flags the case for human review instead of trusting a single result.</p>
+      <p class="code">Recorded reason code: <code>ENCOUNTER_DEPENDENT_CLASSIFICATION</code></p>
+      <p class="variant">Model-only variant: <strong>ACCEPT</strong>. It uses only the model's extractions, without the text scan, and did not detect the conflicting description in this note.</p>
+    </section>
+  </div>
+  <h4>Alternative combinations the auditor checked</h4><ul class="alts"><li><span>Total bilirubin 1.8 mg/dL, Albumin 3.6 g/dL, INR 1.3, Ascites absent, Encephalopathy No Encephalopathy</span><strong>5 · Child-Pugh class A (5–6 points)</strong></li><li><span>Total bilirubin 1.8 mg/dL, Albumin 3.6 g/dL, INR 1.3, Ascites moderate, Encephalopathy No Encephalopathy</span><strong>7 · Child-Pugh class B (7–9 points)</strong></li></ul>
+</article>
+
+<article class="case" id="case-accept" data-case="accept" aria-labelledby="case-accept-title">
+  <header class="case-head">
+    <p class="eyebrow">Child-Pugh Score for Cirrhosis Mortality</p>
+    <h3 id="case-accept-title">Clean note: the result is accepted</h3>
+    <p>Every required input appears once, and the sources agree. All plausible values give Child-Pugh 5 (class A), so the auditor accepts the baseline result.</p>
+  </header>
+  <div class="case-grid">
+    <section class="panel" aria-label="Synthetic note">
+      <h4>1. Synthetic note</h4>
+      <p class="synthetic-label">Synthetic, fictional patient</p>
+      <blockquote class="note">A 61-year-old woman with alcohol-related cirrhosis is admitted for elective assessment. Laboratory results: total bilirubin 1.4 mg/dL, albumin 3.8 g/dL, INR 1.2. Abdominal ultrasound shows no ascites. Neurological examination shows no encephalopathy. Child-Pugh score requested.</blockquote>
+    </section>
+    <section class="panel" aria-label="Extracted values">
+      <h4>2. Baseline extraction</h4>
+      <table class="kv"><caption class="sr-only">Values selected by the baseline extraction</caption><tbody><tr><th scope="row">Total bilirubin</th><td>1.4 mg/dL</td></tr><tr><th scope="row">Albumin</th><td>3.8 g/dL</td></tr><tr><th scope="row">INR</th><td>1.2</td></tr><tr><th scope="row">Ascites</th><td>absent</td></tr><tr><th scope="row">Encephalopathy</th><td>No Encephalopathy</td></tr></tbody></table>
+      <h4 class="sub">Values the auditor considered (hybrid)</h4>
+      <table class="kv"><caption class="sr-only">Candidate values considered by the auditor</caption><tbody><tr><th scope="row">Total bilirubin</th><td>1.4 mg/dL</td></tr><tr><th scope="row">Albumin</th><td>3.8 g/dL</td></tr><tr><th scope="row">INR</th><td>1.2</td></tr><tr><th scope="row">Ascites</th><td>absent</td></tr><tr><th scope="row">Encephalopathy</th><td>No Encephalopathy</td></tr></tbody></table>
+    </section>
+    <section class="panel" aria-label="Baseline result">
+      <h4>3. Baseline result</h4>
+      <p class="big">5</p><p>Child-Pugh class A (5–6 points)</p>
+    </section>
+    <section class="panel decision decision-accept" aria-label="Auditor decision">
+      <h4>4. Auditor decision (hybrid)</h4>
+      <p class="badge">ACCEPT</p>
+      <p>Accept: the result is stable across the plausible values found.</p>
+      <p class="reason"><strong>Why:</strong> Every plausible combination of the values found in the note gives the same result and the same clinical category, so the baseline result is accepted.</p>
+      <p class="code">Recorded reason code: <code>STABLE</code></p>
+      <p class="variant">Model-only variant: <strong>ACCEPT</strong>, the same decision.</p>
+    </section>
+  </div>
+  <h4>Alternative combinations the auditor checked</h4><ul class="alts"><li><span>Total bilirubin 1.4 mg/dL, Albumin 3.8 g/dL, INR 1.2, Ascites absent, Encephalopathy No Encephalopathy</span><strong>5 · Child-Pugh class A (5–6 points)</strong></li></ul>
+</article>
+
+<article class="case" id="case-abstain" data-case="abstain" aria-labelledby="case-abstain-title">
+  <header class="case-head">
+    <p class="eyebrow">Fibrosis-4 (FIB-4) Index for Liver Fibrosis</p>
+    <h3 id="case-abstain-title">Missing required input: the auditor abstains</h3>
+    <p>The platelet count is still pending, so FIB-4 cannot be calculated. The baseline has no result, and the auditor abstains and withholds an answer instead of guessing. The case goes to human review.</p>
+  </header>
+  <div class="case-grid">
+    <section class="panel" aria-label="Synthetic note">
+      <h4>1. Synthetic note</h4>
+      <p class="synthetic-label">Synthetic, fictional patient</p>
+      <blockquote class="note">A 47-year-old woman with fatty liver disease attends follow-up. Laboratory results today: AST 45 U/L, ALT 52 U/L. The platelet count is still pending from the laboratory. FIB-4 index requested.</blockquote>
+    </section>
+    <section class="panel" aria-label="Extracted values">
+      <h4>2. Baseline extraction</h4>
+      <table class="kv"><caption class="sr-only">Values selected by the baseline extraction</caption><tbody><tr><th scope="row">Age</th><td>47 years</td></tr><tr><th scope="row">AST</th><td>45 U/L</td></tr><tr><th scope="row">ALT</th><td>52 U/L</td></tr><tr><th scope="row">Platelets</th><td>not available (reported as pending)</td></tr></tbody></table>
+      <h4 class="sub">Values the auditor considered (hybrid)</h4>
+      <table class="kv"><caption class="sr-only">Candidate values considered by the auditor</caption><tbody><tr><th scope="row">Age</th><td>47 years</td></tr><tr><th scope="row">AST</th><td>45 U/L</td></tr><tr><th scope="row">ALT</th><td>52 U/L</td></tr><tr><th scope="row">Platelets</th><td>none found</td></tr></tbody></table>
+    </section>
+    <section class="panel" aria-label="Baseline result">
+      <h4>3. Baseline result</h4>
+      <p class="big">No result</p><p>The baseline could not compute a result because a required input is missing.</p>
+    </section>
+    <section class="panel decision decision-abstain" aria-label="Auditor decision">
+      <h4>4. Auditor decision (hybrid)</h4>
+      <p class="badge">ABSTAIN</p>
+      <p>Abstain: no result is given. Send to human review.</p>
+      <p class="reason"><strong>Why:</strong> A required input could not be found in the note. The auditor abstains and withholds a result instead of guessing, and the case goes to human review.</p>
+      <p class="code">Recorded reason code: <code>MISSING_REQUIRED_INPUT:platelets</code></p>
+      <p class="variant">Model-only variant: <strong>ABSTAIN</strong>, the same decision.</p>
+    </section>
+  </div>
+  
+</article>
+
+<article class="case" id="case-ambiguous" data-case="ambiguous" aria-labelledby="case-ambiguous-title">
+  <header class="case-head">
+    <p class="eyebrow">Fibrosis-4 (FIB-4) Index for Liver Fibrosis</p>
+    <h3 id="case-ambiguous-title">Two laboratory panels: the auditor flags the case</h3>
+    <p>The note lists two laboratory panels, from an outside hospital and from the reviewing hospital. The baseline used the outside-hospital values and computed FIB-4 6.88 (above 2.67). The reviewing hospital's values give FIB-4 1.40 (1.30–2.67). Because the plausible alternatives fall in different categories, the auditor flags the case for human review.</p>
+  </header>
+  <div class="case-grid">
+    <section class="panel" aria-label="Synthetic note">
+      <h4>1. Synthetic note</h4>
+      <p class="synthetic-label">Synthetic, fictional patient</p>
+      <blockquote class="note">A 58-year-old man with chronic hepatitis C is reviewed in the hepatology clinic. Laboratory results from the outside hospital: AST 112 U/L, ALT 64 U/L, platelet count 118 x10^3/uL. Laboratory results from our hospital: AST 32 U/L, ALT 40 U/L, platelet count 210 x10^3/uL. FIB-4 index requested.</blockquote>
+    </section>
+    <section class="panel" aria-label="Extracted values">
+      <h4>2. Baseline extraction</h4>
+      <table class="kv"><caption class="sr-only">Values selected by the baseline extraction</caption><tbody><tr><th scope="row">Age</th><td>58 years</td></tr><tr><th scope="row">AST</th><td>112 U/L</td></tr><tr><th scope="row">ALT</th><td>64 U/L</td></tr><tr><th scope="row">Platelets</th><td>118 x10^3/uL</td></tr></tbody></table>
+      <h4 class="sub">Values the auditor considered (hybrid)</h4>
+      <table class="kv"><caption class="sr-only">Candidate values considered by the auditor</caption><tbody><tr><th scope="row">Age</th><td>58 years</td></tr><tr><th scope="row">AST</th><td>112 U/L, 32 U/L</td></tr><tr><th scope="row">ALT</th><td>64 U/L, 40 U/L</td></tr><tr><th scope="row">Platelets</th><td>118,000/µL, 210,000/µL</td></tr></tbody></table>
+    </section>
+    <section class="panel" aria-label="Baseline result">
+      <h4>3. Baseline result</h4>
+      <p class="big">6.88</p><p>FIB-4 above 2.67 (high risk of advanced fibrosis)</p>
+    </section>
+    <section class="panel decision decision-flag" aria-label="Auditor decision">
+      <h4>4. Auditor decision (hybrid)</h4>
+      <p class="badge">FLAG</p>
+      <p>Flag: plausible values lead to different clinical categories. Send to human review.</p>
+      <p class="reason"><strong>Why:</strong> The note contains more than one plausible value for the same input, and the alternatives lead to different clinical categories. The auditor flags the case for human review instead of trusting a single result.</p>
+      <p class="code">Recorded reason code: <code>ENCOUNTER_DEPENDENT_CLASSIFICATION</code></p>
+      <p class="variant">Model-only variant: <strong>FLAG</strong>, the same decision.</p>
+    </section>
+  </div>
+  <h4>Alternative combinations the auditor checked</h4><ul class="alts"><li><span>Age 58 years, AST 112 U/L, ALT 64 U/L, Platelets 118,000/µL</span><strong>6.88 · FIB-4 above 2.67 (high risk of advanced fibrosis)</strong></li><li><span>Age 58 years, AST 32 U/L, ALT 64 U/L, Platelets 118,000/µL</span><strong>1.97 · FIB-4 1.30–2.67 (indeterminate)</strong></li><li><span>Age 58 years, AST 112 U/L, ALT 40 U/L, Platelets 118,000/µL</span><strong>8.7 · FIB-4 above 2.67 (high risk of advanced fibrosis)</strong></li><li><span>Age 58 years, AST 112 U/L, ALT 64 U/L, Platelets 210,000/µL</span><strong>3.87 · FIB-4 above 2.67 (high risk of advanced fibrosis)</strong></li><li><span>Age 58 years, AST 32 U/L, ALT 40 U/L, Platelets 210,000/µL</span><strong>1.4 · FIB-4 1.30–2.67 (indeterminate)</strong></li></ul>
+</article>
+    </div>
+  </section>
+
+  <section class="block" id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <h2 id="how-title">How it works</h2>
+      <ol class="steps">
+        <li><h3>Multi-candidate extraction</h3><p>A local language model extracts candidate values for each required input, and a deterministic text scan adds values it finds in the note.</p></li>
+        <li><h3>Official calculators</h3><p>Each plausible combination of values is recomputed with the official calculator implementation.</p></li>
+        <li><h3>Stability check</h3><p>If the alternatives agree with the baseline result, the result is accepted. If they lead to different clinical categories, the case is flagged.</p></li>
+        <li><h3>Abstaining on uncertainty</h3><p>If a required input is missing or a result is undefined, the auditor abstains and withholds an answer instead of guessing.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block" id="evidence" aria-labelledby="evidence-title">
+    <div class="wrap">
+      <h2 id="evidence-title">Held-out evidence</h2>
+      <p>Results from 42 unseen cases in the frozen, pre-registered single evaluation run.</p>
+      <div class="evidence">
+        <div class="stat"><span class="n">0</span><span class="l">false stability certificates, for both the hybrid and model-only variants</span></div>
+        <div class="stat"><span class="n">3 of 3</span><span class="l">baseline category errors caught, by both variants</span></div>
+        <div class="stat"><span class="n">0</span><span class="l">introduced wrong accepts, for both variants</span></div>
+      </div>
+      <div class="table-scroll">
+        <table class="results">
+          <caption class="sr-only">Held-out decisions by variant, 42 cases</caption>
+          <thead><tr><th scope="col">Decision</th><th scope="col" class="num">Hybrid</th><th scope="col" class="num">Model-only</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Accepted (PASS)</th><td class="num">18</td><td class="num">24</td></tr>
+            <tr><th scope="row">Flagged for review (FLAG)</th><td class="num">16</td><td class="num">10</td></tr>
+            <tr><th scope="row">Abstained (ABSTAIN)</th><td class="num">8</td><td class="num">8</td></tr>
+            <tr><th scope="row">Reviewed although the baseline category was already correct</th><td class="num">15</td><td class="num">10</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Both variants were equally safe on this set: neither produced a false stability certificate, and both caught all three baseline category errors. The model-only variant sent fewer already-correct cases to review (10 versus 15), while accepting more cases overall.</p>
+      <p class="notice"><strong>Disclosure:</strong> the first attempt at the frozen run crashed on a logging bug before any scoring. The results above come from the second, disclosed attempt. <strong>Caveat:</strong> 42 cases is a small sample, with one to five cases per calculator. This is a retrospective stability evaluation, not a clinical validation.</p>
+    </div>
+  </section>
+
+  <section class="block" id="responsible" aria-labelledby="responsible-title">
+    <div class="wrap">
+      <div class="responsible">
+        <h2 id="responsible-title">Responsible AI</h2>
+        <ul>
+          <li>Every patient note on this page is synthetic and fictional. No real patient data is used.</li>
+          <li>This is a research prototype and is <strong>not for clinical use</strong>.</li>
+          <li>FLAG and ABSTAIN decisions are meant for human review. An ACCEPT means the result was stable across the values found, not that it is guaranteed to be correct.</li>
+          <li>The page is static: it runs no model, contacts no server, and uses no analytics or trackers.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>STRIALO · DavosAI 2027 Healthcare &amp; life sciences track.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  var cases = Array.prototype.slice.call(document.querySelectorAll('.case'));
+  var list = document.getElementById('case-tabs');
+  if (!tabs.length || !cases.length || !list) return;
+  document.documentElement.classList.add('js');
+  list.hidden = false;
+  cases.forEach(function (c) {
+    c.setAttribute('role', 'tabpanel');
+    c.setAttribute('aria-labelledby', 'tab-' + c.getAttribute('data-case'));
+    c.setAttribute('tabindex', '0');
+  });
+  function select(i, focus) {
+    tabs.forEach(function (t, j) {
+      var on = i === j;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.setAttribute('tabindex', on ? '0' : '-1');
+      cases[j].hidden = !on;
+    });
+    if (focus) tabs[i].focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { select(i, false); });
+    t.addEventListener('keydown', function (ev) {
+      var n = tabs.length, k = ev.key, next = null;
+      if (k === 'ArrowRight') next = (i + 1) % n;
+      else if (k === 'ArrowLeft') next = (i - 1 + n) % n;
+      else if (k === 'Home') next = 0;
+      else if (k === 'End') next = n - 1;
+      if (next !== null) { ev.preventDefault(); select(next, true); }
+    });
+  });
+  select(0, false);
+})();
+</script>
+</body>
+</html>
