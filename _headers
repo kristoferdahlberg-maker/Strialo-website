@@ -24,3 +24,13 @@
 /showroom/demos/sales-agent/bundle
   ! Content-Security-Policy
   Content-Security-Policy: default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; object-src 'none'; base-uri 'none'; frame-ancestors 'self'
+
+# STRIALO Clinical Calculation Auditor — self-contained static research demo.
+# This page contains inline CSS and JavaScript and makes no external requests.
+/showroom/davos-ai-2027/index.html
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; object-src 'none'; base-uri 'none'; frame-ancestors 'self'
+
+/showroom/davos-ai-2027/
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; object-src 'none'; base-uri 'none'; frame-ancestors 'self'
